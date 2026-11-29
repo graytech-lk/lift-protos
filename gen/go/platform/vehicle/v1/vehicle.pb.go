@@ -58,8 +58,18 @@ type Vehicle struct {
 	CreatedTime                  *timestamppb.Timestamp `protobuf:"bytes,31,opt,name=created_time,json=createdTime,proto3" json:"created_time,omitempty"`
 	UpdatedTime                  *timestamppb.Timestamp `protobuf:"bytes,32,opt,name=updated_time,json=updatedTime,proto3" json:"updated_time,omitempty"`
 	Status                       string                 `protobuf:"bytes,33,opt,name=status,proto3" json:"status,omitempty"`
-	unknownFields                protoimpl.UnknownFields
-	sizeCache                    protoimpl.SizeCache
+	// LIFT-2240 cab number, e.g. "MV-T-0020"; empty until the vehicle is
+	// approved and its preferred sub-category has a cab code. Internal: shown
+	// in the admin panel only.
+	CabNumber string `protobuf:"bytes,34,opt,name=cab_number,json=cabNumber,proto3" json:"cab_number,omitempty"`
+	// The sub-category cab code in the number, e.g. "MV".
+	CabCategoryCode string `protobuf:"bytes,35,opt,name=cab_category_code,json=cabCategoryCode,proto3" json:"cab_category_code,omitempty"`
+	// "C" (LIFT's own fleet), "T" (another fleet) or "P" (personal driver).
+	CabFleetType string `protobuf:"bytes,36,opt,name=cab_fleet_type,json=cabFleetType,proto3" json:"cab_fleet_type,omitempty"`
+	// The sequence as a number, for sorting (20 for MV-T-0020).
+	CabSequence   int64 `protobuf:"varint,37,opt,name=cab_sequence,json=cabSequence,proto3" json:"cab_sequence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Vehicle) Reset() {
@@ -321,6 +331,34 @@ func (x *Vehicle) GetStatus() string {
 		return x.Status
 	}
 	return ""
+}
+
+func (x *Vehicle) GetCabNumber() string {
+	if x != nil {
+		return x.CabNumber
+	}
+	return ""
+}
+
+func (x *Vehicle) GetCabCategoryCode() string {
+	if x != nil {
+		return x.CabCategoryCode
+	}
+	return ""
+}
+
+func (x *Vehicle) GetCabFleetType() string {
+	if x != nil {
+		return x.CabFleetType
+	}
+	return ""
+}
+
+func (x *Vehicle) GetCabSequence() int64 {
+	if x != nil {
+		return x.CabSequence
+	}
+	return 0
 }
 
 // Pagination contains pagination metadata for list responses
@@ -923,11 +961,122 @@ func (x *DeleteDriverVehiclesResponse) GetVehicles() []*Vehicle {
 	return nil
 }
 
+// RefreshCabLettersRequest asks platform to recompute the C/T letter of a
+// fleet's numbered vehicles, after the fleet owner's own-fleet flag changed.
+// The sequence is kept; each change is recorded in the cab number history.
+type RefreshCabLettersRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The fleet id (the fleet owner's phone number) whose vehicles to update.
+	FleetId string `protobuf:"bytes,1,opt,name=fleet_id,json=fleetId,proto3" json:"fleet_id,omitempty"`
+	// The fleet owner's new own-fleet flag: true gives C, false gives T.
+	OwnFleet bool `protobuf:"varint,2,opt,name=own_fleet,json=ownFleet,proto3" json:"own_fleet,omitempty"`
+	// Who made the change, for the history (admin user id or name).
+	Actor         string `protobuf:"bytes,3,opt,name=actor,proto3" json:"actor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RefreshCabLettersRequest) Reset() {
+	*x = RefreshCabLettersRequest{}
+	mi := &file_platform_vehicle_v1_vehicle_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RefreshCabLettersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RefreshCabLettersRequest) ProtoMessage() {}
+
+func (x *RefreshCabLettersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_platform_vehicle_v1_vehicle_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RefreshCabLettersRequest.ProtoReflect.Descriptor instead.
+func (*RefreshCabLettersRequest) Descriptor() ([]byte, []int) {
+	return file_platform_vehicle_v1_vehicle_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *RefreshCabLettersRequest) GetFleetId() string {
+	if x != nil {
+		return x.FleetId
+	}
+	return ""
+}
+
+func (x *RefreshCabLettersRequest) GetOwnFleet() bool {
+	if x != nil {
+		return x.OwnFleet
+	}
+	return false
+}
+
+func (x *RefreshCabLettersRequest) GetActor() string {
+	if x != nil {
+		return x.Actor
+	}
+	return ""
+}
+
+type RefreshCabLettersResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// How many vehicles changed letter.
+	Updated       int32 `protobuf:"varint,1,opt,name=updated,proto3" json:"updated,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RefreshCabLettersResponse) Reset() {
+	*x = RefreshCabLettersResponse{}
+	mi := &file_platform_vehicle_v1_vehicle_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RefreshCabLettersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RefreshCabLettersResponse) ProtoMessage() {}
+
+func (x *RefreshCabLettersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_platform_vehicle_v1_vehicle_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RefreshCabLettersResponse.ProtoReflect.Descriptor instead.
+func (*RefreshCabLettersResponse) Descriptor() ([]byte, []int) {
+	return file_platform_vehicle_v1_vehicle_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *RefreshCabLettersResponse) GetUpdated() int32 {
+	if x != nil {
+		return x.Updated
+	}
+	return 0
+}
+
 var File_platform_vehicle_v1_vehicle_proto protoreflect.FileDescriptor
 
 const file_platform_vehicle_v1_vehicle_proto_rawDesc = "" +
 	"\n" +
-	"!platform/vehicle/v1/vehicle.proto\x12\x18lift.platform.vehicle.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xae\v\n" +
+	"!platform/vehicle/v1/vehicle.proto\x12\x18lift.platform.vehicle.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc2\f\n" +
 	"\aVehicle\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12%\n" +
 	"\x0evehicle_number\x18\x02 \x01(\tR\rvehicleNumber\x12)\n" +
@@ -963,7 +1112,12 @@ const file_platform_vehicle_v1_vehicle_proto_rawDesc = "" +
 	"\x14vehicle_owner_mobile\x18\x1e \x01(\tR\x12vehicleOwnerMobile\x12=\n" +
 	"\fcreated_time\x18\x1f \x01(\v2\x1a.google.protobuf.TimestampR\vcreatedTime\x12=\n" +
 	"\fupdated_time\x18  \x01(\v2\x1a.google.protobuf.TimestampR\vupdatedTime\x12\x16\n" +
-	"\x06status\x18! \x01(\tR\x06status\"\xab\x01\n" +
+	"\x06status\x18! \x01(\tR\x06status\x12\x1d\n" +
+	"\n" +
+	"cab_number\x18\" \x01(\tR\tcabNumber\x12*\n" +
+	"\x11cab_category_code\x18# \x01(\tR\x0fcabCategoryCode\x12$\n" +
+	"\x0ecab_fleet_type\x18$ \x01(\tR\fcabFleetType\x12!\n" +
+	"\fcab_sequence\x18% \x01(\x03R\vcabSequence\"\xab\x01\n" +
 	"\n" +
 	"Pagination\x12\x1f\n" +
 	"\vpage_number\x18\x01 \x01(\x05R\n" +
@@ -1003,14 +1157,21 @@ const file_platform_vehicle_v1_vehicle_proto_rawDesc = "" +
 	"\bfleet_id\x18\x02 \x01(\tR\afleetId\x12\x17\n" +
 	"\adry_run\x18\x03 \x01(\bR\x06dryRun\"]\n" +
 	"\x1cDeleteDriverVehiclesResponse\x12=\n" +
-	"\bvehicles\x18\x01 \x03(\v2!.lift.platform.vehicle.v1.VehicleR\bvehicles2\xe6\x04\n" +
+	"\bvehicles\x18\x01 \x03(\v2!.lift.platform.vehicle.v1.VehicleR\bvehicles\"h\n" +
+	"\x18RefreshCabLettersRequest\x12\x19\n" +
+	"\bfleet_id\x18\x01 \x01(\tR\afleetId\x12\x1b\n" +
+	"\town_fleet\x18\x02 \x01(\bR\bownFleet\x12\x14\n" +
+	"\x05actor\x18\x03 \x01(\tR\x05actor\"5\n" +
+	"\x19RefreshCabLettersResponse\x12\x18\n" +
+	"\aupdated\x18\x01 \x01(\x05R\aupdated2\xe4\x05\n" +
 	"\x0eVehicleService\x12g\n" +
 	"\n" +
 	"GetVehicle\x12+.lift.platform.vehicle.v1.GetVehicleRequest\x1a,.lift.platform.vehicle.v1.GetVehicleResponse\x12p\n" +
 	"\rUpdateVehicle\x12..lift.platform.vehicle.v1.UpdateVehicleRequest\x1a/.lift.platform.vehicle.v1.UpdateVehicleResponse\x12s\n" +
 	"\x0eGetAllVehicles\x12/.lift.platform.vehicle.v1.GetAllVehiclesRequest\x1a0.lift.platform.vehicle.v1.GetAllVehiclesResponse\x12|\n" +
 	"\x11ListFleetVehicles\x122.lift.platform.vehicle.v1.ListFleetVehiclesRequest\x1a3.lift.platform.vehicle.v1.ListFleetVehiclesResponse\x12\x85\x01\n" +
-	"\x14DeleteDriverVehicles\x125.lift.platform.vehicle.v1.DeleteDriverVehiclesRequest\x1a6.lift.platform.vehicle.v1.DeleteDriverVehiclesResponseBIZGgithub.com/graytech-lk/lift-protos/gen/go/platform/vehicle/v1;vehiclev1b\x06proto3"
+	"\x14DeleteDriverVehicles\x125.lift.platform.vehicle.v1.DeleteDriverVehiclesRequest\x1a6.lift.platform.vehicle.v1.DeleteDriverVehiclesResponse\x12|\n" +
+	"\x11RefreshCabLetters\x122.lift.platform.vehicle.v1.RefreshCabLettersRequest\x1a3.lift.platform.vehicle.v1.RefreshCabLettersResponseBIZGgithub.com/graytech-lk/lift-protos/gen/go/platform/vehicle/v1;vehiclev1b\x06proto3"
 
 var (
 	file_platform_vehicle_v1_vehicle_proto_rawDescOnce sync.Once
@@ -1024,7 +1185,7 @@ func file_platform_vehicle_v1_vehicle_proto_rawDescGZIP() []byte {
 	return file_platform_vehicle_v1_vehicle_proto_rawDescData
 }
 
-var file_platform_vehicle_v1_vehicle_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_platform_vehicle_v1_vehicle_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_platform_vehicle_v1_vehicle_proto_goTypes = []any{
 	(*Vehicle)(nil),                      // 0: lift.platform.vehicle.v1.Vehicle
 	(*Pagination)(nil),                   // 1: lift.platform.vehicle.v1.Pagination
@@ -1038,11 +1199,13 @@ var file_platform_vehicle_v1_vehicle_proto_goTypes = []any{
 	(*ListFleetVehiclesResponse)(nil),    // 9: lift.platform.vehicle.v1.ListFleetVehiclesResponse
 	(*DeleteDriverVehiclesRequest)(nil),  // 10: lift.platform.vehicle.v1.DeleteDriverVehiclesRequest
 	(*DeleteDriverVehiclesResponse)(nil), // 11: lift.platform.vehicle.v1.DeleteDriverVehiclesResponse
-	(*timestamppb.Timestamp)(nil),        // 12: google.protobuf.Timestamp
+	(*RefreshCabLettersRequest)(nil),     // 12: lift.platform.vehicle.v1.RefreshCabLettersRequest
+	(*RefreshCabLettersResponse)(nil),    // 13: lift.platform.vehicle.v1.RefreshCabLettersResponse
+	(*timestamppb.Timestamp)(nil),        // 14: google.protobuf.Timestamp
 }
 var file_platform_vehicle_v1_vehicle_proto_depIdxs = []int32{
-	12, // 0: lift.platform.vehicle.v1.Vehicle.created_time:type_name -> google.protobuf.Timestamp
-	12, // 1: lift.platform.vehicle.v1.Vehicle.updated_time:type_name -> google.protobuf.Timestamp
+	14, // 0: lift.platform.vehicle.v1.Vehicle.created_time:type_name -> google.protobuf.Timestamp
+	14, // 1: lift.platform.vehicle.v1.Vehicle.updated_time:type_name -> google.protobuf.Timestamp
 	0,  // 2: lift.platform.vehicle.v1.GetVehicleResponse.vehicle:type_name -> lift.platform.vehicle.v1.Vehicle
 	0,  // 3: lift.platform.vehicle.v1.UpdateVehicleRequest.vehicle:type_name -> lift.platform.vehicle.v1.Vehicle
 	0,  // 4: lift.platform.vehicle.v1.UpdateVehicleResponse.vehicle:type_name -> lift.platform.vehicle.v1.Vehicle
@@ -1055,13 +1218,15 @@ var file_platform_vehicle_v1_vehicle_proto_depIdxs = []int32{
 	6,  // 11: lift.platform.vehicle.v1.VehicleService.GetAllVehicles:input_type -> lift.platform.vehicle.v1.GetAllVehiclesRequest
 	8,  // 12: lift.platform.vehicle.v1.VehicleService.ListFleetVehicles:input_type -> lift.platform.vehicle.v1.ListFleetVehiclesRequest
 	10, // 13: lift.platform.vehicle.v1.VehicleService.DeleteDriverVehicles:input_type -> lift.platform.vehicle.v1.DeleteDriverVehiclesRequest
-	3,  // 14: lift.platform.vehicle.v1.VehicleService.GetVehicle:output_type -> lift.platform.vehicle.v1.GetVehicleResponse
-	5,  // 15: lift.platform.vehicle.v1.VehicleService.UpdateVehicle:output_type -> lift.platform.vehicle.v1.UpdateVehicleResponse
-	7,  // 16: lift.platform.vehicle.v1.VehicleService.GetAllVehicles:output_type -> lift.platform.vehicle.v1.GetAllVehiclesResponse
-	9,  // 17: lift.platform.vehicle.v1.VehicleService.ListFleetVehicles:output_type -> lift.platform.vehicle.v1.ListFleetVehiclesResponse
-	11, // 18: lift.platform.vehicle.v1.VehicleService.DeleteDriverVehicles:output_type -> lift.platform.vehicle.v1.DeleteDriverVehiclesResponse
-	14, // [14:19] is the sub-list for method output_type
-	9,  // [9:14] is the sub-list for method input_type
+	12, // 14: lift.platform.vehicle.v1.VehicleService.RefreshCabLetters:input_type -> lift.platform.vehicle.v1.RefreshCabLettersRequest
+	3,  // 15: lift.platform.vehicle.v1.VehicleService.GetVehicle:output_type -> lift.platform.vehicle.v1.GetVehicleResponse
+	5,  // 16: lift.platform.vehicle.v1.VehicleService.UpdateVehicle:output_type -> lift.platform.vehicle.v1.UpdateVehicleResponse
+	7,  // 17: lift.platform.vehicle.v1.VehicleService.GetAllVehicles:output_type -> lift.platform.vehicle.v1.GetAllVehiclesResponse
+	9,  // 18: lift.platform.vehicle.v1.VehicleService.ListFleetVehicles:output_type -> lift.platform.vehicle.v1.ListFleetVehiclesResponse
+	11, // 19: lift.platform.vehicle.v1.VehicleService.DeleteDriverVehicles:output_type -> lift.platform.vehicle.v1.DeleteDriverVehiclesResponse
+	13, // 20: lift.platform.vehicle.v1.VehicleService.RefreshCabLetters:output_type -> lift.platform.vehicle.v1.RefreshCabLettersResponse
+	15, // [15:21] is the sub-list for method output_type
+	9,  // [9:15] is the sub-list for method input_type
 	9,  // [9:9] is the sub-list for extension type_name
 	9,  // [9:9] is the sub-list for extension extendee
 	0,  // [0:9] is the sub-list for field type_name
@@ -1078,7 +1243,7 @@ func file_platform_vehicle_v1_vehicle_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_platform_vehicle_v1_vehicle_proto_rawDesc), len(file_platform_vehicle_v1_vehicle_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

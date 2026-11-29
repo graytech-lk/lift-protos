@@ -24,6 +24,7 @@ const (
 	VehicleService_GetAllVehicles_FullMethodName       = "/lift.platform.vehicle.v1.VehicleService/GetAllVehicles"
 	VehicleService_ListFleetVehicles_FullMethodName    = "/lift.platform.vehicle.v1.VehicleService/ListFleetVehicles"
 	VehicleService_DeleteDriverVehicles_FullMethodName = "/lift.platform.vehicle.v1.VehicleService/DeleteDriverVehicles"
+	VehicleService_RefreshCabLetters_FullMethodName    = "/lift.platform.vehicle.v1.VehicleService/RefreshCabLetters"
 )
 
 // VehicleServiceClient is the client API for VehicleService service.
@@ -44,6 +45,9 @@ type VehicleServiceClient interface {
 	// transaction. FailedPrecondition when one of them is assigned to another
 	// driver; nothing is deleted then.
 	DeleteDriverVehicles(ctx context.Context, in *DeleteDriverVehiclesRequest, opts ...grpc.CallOption) (*DeleteDriverVehiclesResponse, error)
+	// RefreshCabLetters recomputes the C/T cab letter of a fleet's vehicles
+	// (LIFT-2240). Idempotent: vehicles already on the right letter are left.
+	RefreshCabLetters(ctx context.Context, in *RefreshCabLettersRequest, opts ...grpc.CallOption) (*RefreshCabLettersResponse, error)
 }
 
 type vehicleServiceClient struct {
@@ -104,6 +108,16 @@ func (c *vehicleServiceClient) DeleteDriverVehicles(ctx context.Context, in *Del
 	return out, nil
 }
 
+func (c *vehicleServiceClient) RefreshCabLetters(ctx context.Context, in *RefreshCabLettersRequest, opts ...grpc.CallOption) (*RefreshCabLettersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RefreshCabLettersResponse)
+	err := c.cc.Invoke(ctx, VehicleService_RefreshCabLetters_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // VehicleServiceServer is the server API for VehicleService service.
 // All implementations must embed UnimplementedVehicleServiceServer
 // for forward compatibility.
@@ -122,6 +136,9 @@ type VehicleServiceServer interface {
 	// transaction. FailedPrecondition when one of them is assigned to another
 	// driver; nothing is deleted then.
 	DeleteDriverVehicles(context.Context, *DeleteDriverVehiclesRequest) (*DeleteDriverVehiclesResponse, error)
+	// RefreshCabLetters recomputes the C/T cab letter of a fleet's vehicles
+	// (LIFT-2240). Idempotent: vehicles already on the right letter are left.
+	RefreshCabLetters(context.Context, *RefreshCabLettersRequest) (*RefreshCabLettersResponse, error)
 	mustEmbedUnimplementedVehicleServiceServer()
 }
 
@@ -146,6 +163,9 @@ func (UnimplementedVehicleServiceServer) ListFleetVehicles(context.Context, *Lis
 }
 func (UnimplementedVehicleServiceServer) DeleteDriverVehicles(context.Context, *DeleteDriverVehiclesRequest) (*DeleteDriverVehiclesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteDriverVehicles not implemented")
+}
+func (UnimplementedVehicleServiceServer) RefreshCabLetters(context.Context, *RefreshCabLettersRequest) (*RefreshCabLettersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RefreshCabLetters not implemented")
 }
 func (UnimplementedVehicleServiceServer) mustEmbedUnimplementedVehicleServiceServer() {}
 func (UnimplementedVehicleServiceServer) testEmbeddedByValue()                        {}
@@ -258,6 +278,24 @@ func _VehicleService_DeleteDriverVehicles_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VehicleService_RefreshCabLetters_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RefreshCabLettersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VehicleServiceServer).RefreshCabLetters(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VehicleService_RefreshCabLetters_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VehicleServiceServer).RefreshCabLetters(ctx, req.(*RefreshCabLettersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // VehicleService_ServiceDesc is the grpc.ServiceDesc for VehicleService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -284,6 +322,10 @@ var VehicleService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteDriverVehicles",
 			Handler:    _VehicleService_DeleteDriverVehicles_Handler,
+		},
+		{
+			MethodName: "RefreshCabLetters",
+			Handler:    _VehicleService_RefreshCabLetters_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

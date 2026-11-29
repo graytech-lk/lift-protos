@@ -41,6 +41,16 @@ message Vehicle {
   google.protobuf.Timestamp created_time = 31;
   google.protobuf.Timestamp updated_time = 32;
   string status = 33;
+  // LIFT-2240 cab number, e.g. "MV-T-0020"; empty until the vehicle is
+  // approved and its preferred sub-category has a cab code. Internal: shown
+  // in the admin panel only.
+  string cab_number = 34;
+  // The sub-category cab code in the number, e.g. "MV".
+  string cab_category_code = 35;
+  // "C" (LIFT's own fleet), "T" (another fleet) or "P" (personal driver).
+  string cab_fleet_type = 36;
+  // The sequence as a number, for sorting (20 for MV-T-0020).
+  int64 cab_sequence = 37;
 }
 
 // Pagination contains pagination metadata for list responses
@@ -119,6 +129,23 @@ message DeleteDriverVehiclesResponse {
   repeated Vehicle vehicles = 1;
 }
 
+// RefreshCabLettersRequest asks platform to recompute the C/T letter of a
+// fleet's numbered vehicles, after the fleet owner's own-fleet flag changed.
+// The sequence is kept; each change is recorded in the cab number history.
+message RefreshCabLettersRequest {
+  // The fleet id (the fleet owner's phone number) whose vehicles to update.
+  string fleet_id = 1;
+  // The fleet owner's new own-fleet flag: true gives C, false gives T.
+  bool own_fleet = 2;
+  // Who made the change, for the history (admin user id or name).
+  string actor = 3;
+}
+
+message RefreshCabLettersResponse {
+  // How many vehicles changed letter.
+  int32 updated = 1;
+}
+
 // VehicleService provides vehicle-related operations
 service VehicleService {
   // GetVehicle retrieves a single vehicle by its ID
@@ -133,5 +160,8 @@ service VehicleService {
   // transaction. FailedPrecondition when one of them is assigned to another
   // driver; nothing is deleted then.
   rpc DeleteDriverVehicles(DeleteDriverVehiclesRequest) returns (DeleteDriverVehiclesResponse);
+  // RefreshCabLetters recomputes the C/T cab letter of a fleet's vehicles
+  // (LIFT-2240). Idempotent: vehicles already on the right letter are left.
+  rpc RefreshCabLetters(RefreshCabLettersRequest) returns (RefreshCabLettersResponse);
 }
 
