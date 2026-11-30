@@ -67,7 +67,15 @@ type Vehicle struct {
 	// "C" (LIFT's own fleet), "T" (another fleet) or "P" (personal driver).
 	CabFleetType string `protobuf:"bytes,36,opt,name=cab_fleet_type,json=cabFleetType,proto3" json:"cab_fleet_type,omitempty"`
 	// The sequence as a number, for sorting (20 for MV-T-0020).
-	CabSequence   int64 `protobuf:"varint,37,opt,name=cab_sequence,json=cabSequence,proto3" json:"cab_sequence,omitempty"`
+	CabSequence int64 `protobuf:"varint,37,opt,name=cab_sequence,json=cabSequence,proto3" json:"cab_sequence,omitempty"`
+	// The vehicle's permanent ID, e.g. "0000001": seven digits or more, one
+	// counter for all vehicles, issued with its first cab number and never
+	// changed or reused (the cab number changes with the category; this
+	// doesn't). Empty until the first cab number. Not shown on screens.
+	CabUid string `protobuf:"bytes,38,opt,name=cab_uid,json=cabUid,proto3" json:"cab_uid,omitempty"`
+	// cab_uid and cab_number joined, e.g. "0000001_L-P-0001"; empty without
+	// both.
+	CabFullNumber string `protobuf:"bytes,39,opt,name=cab_full_number,json=cabFullNumber,proto3" json:"cab_full_number,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -359,6 +367,20 @@ func (x *Vehicle) GetCabSequence() int64 {
 		return x.CabSequence
 	}
 	return 0
+}
+
+func (x *Vehicle) GetCabUid() string {
+	if x != nil {
+		return x.CabUid
+	}
+	return ""
+}
+
+func (x *Vehicle) GetCabFullNumber() string {
+	if x != nil {
+		return x.CabFullNumber
+	}
+	return ""
 }
 
 // Pagination contains pagination metadata for list responses
@@ -1076,7 +1098,7 @@ var File_platform_vehicle_v1_vehicle_proto protoreflect.FileDescriptor
 
 const file_platform_vehicle_v1_vehicle_proto_rawDesc = "" +
 	"\n" +
-	"!platform/vehicle/v1/vehicle.proto\x12\x18lift.platform.vehicle.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc2\f\n" +
+	"!platform/vehicle/v1/vehicle.proto\x12\x18lift.platform.vehicle.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\x83\r\n" +
 	"\aVehicle\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12%\n" +
 	"\x0evehicle_number\x18\x02 \x01(\tR\rvehicleNumber\x12)\n" +
@@ -1117,7 +1139,9 @@ const file_platform_vehicle_v1_vehicle_proto_rawDesc = "" +
 	"cab_number\x18\" \x01(\tR\tcabNumber\x12*\n" +
 	"\x11cab_category_code\x18# \x01(\tR\x0fcabCategoryCode\x12$\n" +
 	"\x0ecab_fleet_type\x18$ \x01(\tR\fcabFleetType\x12!\n" +
-	"\fcab_sequence\x18% \x01(\x03R\vcabSequence\"\xab\x01\n" +
+	"\fcab_sequence\x18% \x01(\x03R\vcabSequence\x12\x17\n" +
+	"\acab_uid\x18& \x01(\tR\x06cabUid\x12&\n" +
+	"\x0fcab_full_number\x18' \x01(\tR\rcabFullNumber\"\xab\x01\n" +
 	"\n" +
 	"Pagination\x12\x1f\n" +
 	"\vpage_number\x18\x01 \x01(\x05R\n" +

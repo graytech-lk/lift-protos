@@ -51,6 +51,14 @@ message Vehicle {
   string cab_fleet_type = 36;
   // The sequence as a number, for sorting (20 for MV-T-0020).
   int64 cab_sequence = 37;
+  // The vehicle's permanent ID, e.g. "0000001": seven digits or more, one
+  // counter for all vehicles, issued with its first cab number and never
+  // changed or reused (the cab number changes with the category; this
+  // doesn't). Empty until the first cab number. Not shown on screens.
+  string cab_uid = 38;
+  // cab_uid and cab_number joined, e.g. "0000001_L-P-0001"; empty without
+  // both.
+  string cab_full_number = 39;
 }
 
 // Pagination contains pagination metadata for list responses
