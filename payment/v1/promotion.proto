@@ -162,6 +162,46 @@ message RefundPromotionResponse {
   PromotionPrice price = 1;
 }
 
+// LIFT-2514: the offers list for one customer, worked out with what only
+// lift-operations-service knows (whether they have finished a ride), so the
+// list never shows an offer the booking would refuse.
+message ListPromotionOffersRequest {
+  string channel = 1;      // app | hotline
+  // Empty lists the offers for no particular customer.
+  string customer_id = 2;
+  // 0 when the customer has never finished a ride; first-ride offers are
+  // left out otherwise.
+  int32 completed_rides = 3;
+}
+
+// One live campaign in the offers list: a display summary. The booking quote
+// still decides whether it applies.
+message PromotionOffer {
+  string campaign_id = 1;
+  string code = 2;            // blank unless promo_type is code
+  string promo_type = 3;      // code | automatic | first_ride
+  string customer_label = 4;
+  string discount_type = 5;
+  double discount_value = 6;
+  int32 cap_per_booking = 7;
+  int32 minimum_fare = 8;
+  string payment_method = 9;
+  repeated string booking_types = 10;
+  string days_of_week = 11;
+  string time_range = 12;
+  google.protobuf.Timestamp end_time = 13; // unset when the campaign has no end
+  string banner_image_url = 14;
+  double min_route_distance_km = 15;
+  bool round_trip_only = 16;
+  // Uses left for this customer; unset when there is no per-customer limit
+  // or no customer was given.
+  optional int32 uses_left = 17;
+}
+
+message ListPromotionOffersResponse {
+  repeated PromotionOffer offers = 1;
+}
+
 service PromotionService {
   // Price a booking; holds nothing.
   rpc QuotePromotion(QuotePromotionRequest) returns (QuotePromotionResponse);
@@ -180,4 +220,6 @@ service PromotionService {
   rpc RefundPromotion(RefundPromotionRequest) returns (RefundPromotionResponse);
   // A booking's promotion (support view, receipts). NOT_FOUND when none.
   rpc GetPromotionRedemption(GetPromotionRedemptionRequest) returns (GetPromotionRedemptionResponse);
+  // The live offers for a channel, narrowed to one customer (LIFT-2514).
+  rpc ListPromotionOffers(ListPromotionOffersRequest) returns (ListPromotionOffersResponse);
 }
