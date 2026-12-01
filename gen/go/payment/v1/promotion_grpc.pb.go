@@ -26,6 +26,7 @@ const (
 	PromotionService_RecheckPromotion_FullMethodName       = "/lift.payment.v1.PromotionService/RecheckPromotion"
 	PromotionService_RefundPromotion_FullMethodName        = "/lift.payment.v1.PromotionService/RefundPromotion"
 	PromotionService_GetPromotionRedemption_FullMethodName = "/lift.payment.v1.PromotionService/GetPromotionRedemption"
+	PromotionService_ListPromotionOffers_FullMethodName    = "/lift.payment.v1.PromotionService/ListPromotionOffers"
 )
 
 // PromotionServiceClient is the client API for PromotionService service.
@@ -49,6 +50,8 @@ type PromotionServiceClient interface {
 	RefundPromotion(ctx context.Context, in *RefundPromotionRequest, opts ...grpc.CallOption) (*RefundPromotionResponse, error)
 	// A booking's promotion (support view, receipts). NOT_FOUND when none.
 	GetPromotionRedemption(ctx context.Context, in *GetPromotionRedemptionRequest, opts ...grpc.CallOption) (*GetPromotionRedemptionResponse, error)
+	// The live offers for a channel, narrowed to one customer (LIFT-2514).
+	ListPromotionOffers(ctx context.Context, in *ListPromotionOffersRequest, opts ...grpc.CallOption) (*ListPromotionOffersResponse, error)
 }
 
 type promotionServiceClient struct {
@@ -129,6 +132,16 @@ func (c *promotionServiceClient) GetPromotionRedemption(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *promotionServiceClient) ListPromotionOffers(ctx context.Context, in *ListPromotionOffersRequest, opts ...grpc.CallOption) (*ListPromotionOffersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPromotionOffersResponse)
+	err := c.cc.Invoke(ctx, PromotionService_ListPromotionOffers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PromotionServiceServer is the server API for PromotionService service.
 // All implementations must embed UnimplementedPromotionServiceServer
 // for forward compatibility.
@@ -150,6 +163,8 @@ type PromotionServiceServer interface {
 	RefundPromotion(context.Context, *RefundPromotionRequest) (*RefundPromotionResponse, error)
 	// A booking's promotion (support view, receipts). NOT_FOUND when none.
 	GetPromotionRedemption(context.Context, *GetPromotionRedemptionRequest) (*GetPromotionRedemptionResponse, error)
+	// The live offers for a channel, narrowed to one customer (LIFT-2514).
+	ListPromotionOffers(context.Context, *ListPromotionOffersRequest) (*ListPromotionOffersResponse, error)
 	mustEmbedUnimplementedPromotionServiceServer()
 }
 
@@ -180,6 +195,9 @@ func (UnimplementedPromotionServiceServer) RefundPromotion(context.Context, *Ref
 }
 func (UnimplementedPromotionServiceServer) GetPromotionRedemption(context.Context, *GetPromotionRedemptionRequest) (*GetPromotionRedemptionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPromotionRedemption not implemented")
+}
+func (UnimplementedPromotionServiceServer) ListPromotionOffers(context.Context, *ListPromotionOffersRequest) (*ListPromotionOffersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPromotionOffers not implemented")
 }
 func (UnimplementedPromotionServiceServer) mustEmbedUnimplementedPromotionServiceServer() {}
 func (UnimplementedPromotionServiceServer) testEmbeddedByValue()                          {}
@@ -328,6 +346,24 @@ func _PromotionService_GetPromotionRedemption_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PromotionService_ListPromotionOffers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPromotionOffersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PromotionServiceServer).ListPromotionOffers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PromotionService_ListPromotionOffers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PromotionServiceServer).ListPromotionOffers(ctx, req.(*ListPromotionOffersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PromotionService_ServiceDesc is the grpc.ServiceDesc for PromotionService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -362,6 +398,10 @@ var PromotionService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetPromotionRedemption",
 			Handler:    _PromotionService_GetPromotionRedemption_Handler,
+		},
+		{
+			MethodName: "ListPromotionOffers",
+			Handler:    _PromotionService_ListPromotionOffers_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
