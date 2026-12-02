@@ -172,6 +172,11 @@ message ListPromotionOffersRequest {
   // 0 when the customer has never finished a ride; first-ride offers are
   // left out otherwise.
   int32 completed_rides = 3;
+  // LIFT-2541: also list the customer's offers they can't use (used, ended
+  // or not eligible, see PromotionOffer.state), sorted for the customer app:
+  // usable first by display_order then newest, then the rest. Off, the list
+  // is the usable offers only, as before.
+  bool with_states = 4;
 }
 
 // One live campaign in the offers list: a display summary. The booking quote
@@ -196,6 +201,13 @@ message PromotionOffer {
   // Uses left for this customer; unset when there is no per-customer limit
   // or no customer was given.
   optional int32 uses_left = 17;
+  // LIFT-2541 (with_states only): available | used | ended | not_eligible.
+  string state = 18;
+  // When it became used or ended; unset for available and not_eligible.
+  // Used and ended offers are listed for 7 days from then.
+  google.protobuf.Timestamp state_since = 19;
+  // The admin's Order no.: 1 or more lists it first, lowest first; 0 = none.
+  int32 display_order = 20;
 }
 
 message ListPromotionOffersResponse {
