@@ -208,6 +208,9 @@ message PromotionOffer {
   google.protobuf.Timestamp state_since = 19;
   // The admin's Order no.: 1 or more lists it first, lowest first; 0 = none.
   int32 display_order = 20;
+  // LIFT-2557: the ride types (service sub-category ids) it is limited to;
+  // empty = every ride type.
+  repeated string vehicle_categories = 21;
 }
 
 message ListPromotionOffersResponse {
