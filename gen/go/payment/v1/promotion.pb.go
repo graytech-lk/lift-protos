@@ -1425,9 +1425,12 @@ type PromotionOffer struct {
 	// Used and ended offers are listed for 7 days from then.
 	StateSince *timestamppb.Timestamp `protobuf:"bytes,19,opt,name=state_since,json=stateSince,proto3" json:"state_since,omitempty"`
 	// The admin's Order no.: 1 or more lists it first, lowest first; 0 = none.
-	DisplayOrder  int32 `protobuf:"varint,20,opt,name=display_order,json=displayOrder,proto3" json:"display_order,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	DisplayOrder int32 `protobuf:"varint,20,opt,name=display_order,json=displayOrder,proto3" json:"display_order,omitempty"`
+	// LIFT-2557: the ride types (service sub-category ids) it is limited to;
+	// empty = every ride type.
+	VehicleCategories []string `protobuf:"bytes,21,rep,name=vehicle_categories,json=vehicleCategories,proto3" json:"vehicle_categories,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *PromotionOffer) Reset() {
@@ -1600,6 +1603,13 @@ func (x *PromotionOffer) GetDisplayOrder() int32 {
 	return 0
 }
 
+func (x *PromotionOffer) GetVehicleCategories() []string {
+	if x != nil {
+		return x.VehicleCategories
+	}
+	return nil
+}
+
 type ListPromotionOffersResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Offers        []*PromotionOffer      `protobuf:"bytes,1,rep,name=offers,proto3" json:"offers,omitempty"`
@@ -1759,7 +1769,7 @@ const file_payment_v1_promotion_proto_rawDesc = "" +
 	"customerId\x12'\n" +
 	"\x0fcompleted_rides\x18\x03 \x01(\x05R\x0ecompletedRides\x12\x1f\n" +
 	"\vwith_states\x18\x04 \x01(\bR\n" +
-	"withStates\"\x93\x06\n" +
+	"withStates\"\xc2\x06\n" +
 	"\x0ePromotionOffer\x12\x1f\n" +
 	"\vcampaign_id\x18\x01 \x01(\tR\n" +
 	"campaignId\x12\x12\n" +
@@ -1786,7 +1796,8 @@ const file_payment_v1_promotion_proto_rawDesc = "" +
 	"\x05state\x18\x12 \x01(\tR\x05state\x12;\n" +
 	"\vstate_since\x18\x13 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"stateSince\x12#\n" +
-	"\rdisplay_order\x18\x14 \x01(\x05R\fdisplayOrderB\f\n" +
+	"\rdisplay_order\x18\x14 \x01(\x05R\fdisplayOrder\x12-\n" +
+	"\x12vehicle_categories\x18\x15 \x03(\tR\x11vehicleCategoriesB\f\n" +
 	"\n" +
 	"_uses_left\"V\n" +
 	"\x1bListPromotionOffersResponse\x127\n" +
