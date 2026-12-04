@@ -93,6 +93,17 @@ message PromotionPrice {
   double payable = 7;
   // Set by Hold (and returned by Finalize, Release and Recheck).
   PromotionRedemption redemption = 8;
+  // LIFT-2556: when no offer applies, an automatic offer that missed only
+  // on its route rules (minimum trip distance, round trips only), with the
+  // reason, so the customer sees why. Unset otherwise.
+  PromotionOfferNote offer_note = 9;
+}
+
+// An automatic offer that didn't apply to this trip, and why (LIFT-2556).
+message PromotionOfferNote {
+  string campaign_id = 1;
+  string customer_label = 2;  // e.g. "30% off round trips of 60 km+"
+  PromotionReason reason = 3; // e.g. route_distance / "This offer is for trips of 60 km or more"
 }
 
 message QuotePromotionRequest {
