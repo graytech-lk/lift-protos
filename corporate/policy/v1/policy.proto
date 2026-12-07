@@ -121,10 +121,25 @@ message ListServiceSubCategoriesResponse {
   repeated ServiceSubCategoryOption items = 1;
 }
 
+// LIFT-2550: the ride types (service sub-category ids) LIFT allows a company
+// to use for company-account hires.
+message GetCorporateRideTypesRequest {
+  string corporate_id = 1;
+}
+
+message GetCorporateRideTypesResponse {
+  // False: the company may use every ride type (set up before this setting).
+  // True: only sub_category_ids, which may be empty (nothing allowed yet).
+  bool restricted = 1;
+  repeated string sub_category_ids = 2;
+}
+
 service CorporatePolicyService {
   rpc GetCorporatePolicyById(GetCorporatePolicyByIdRequest) returns (GetCorporatePolicyByIdResponse);
   rpc ValidateServiceRequestWithPolicy(ValidateServiceRequestWithPolicyRequest) returns (ValidateServiceRequestWithPolicyResponse);
   // Aggregates platform ServiceSubCategoryService.GetAllServiceSubCategories (all pages).
   rpc ListServiceSubCategories(ListServiceSubCategoriesRequest) returns (ListServiceSubCategoriesResponse);
+  // LIFT-2550: the ride types the company may use for company-account hires.
+  rpc GetCorporateRideTypes(GetCorporateRideTypesRequest) returns (GetCorporateRideTypesResponse);
 }
 

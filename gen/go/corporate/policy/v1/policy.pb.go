@@ -925,6 +925,106 @@ func (x *ListServiceSubCategoriesResponse) GetItems() []*ServiceSubCategoryOptio
 	return nil
 }
 
+// LIFT-2550: the ride types (service sub-category ids) LIFT allows a company
+// to use for company-account hires.
+type GetCorporateRideTypesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CorporateId   string                 `protobuf:"bytes,1,opt,name=corporate_id,json=corporateId,proto3" json:"corporate_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCorporateRideTypesRequest) Reset() {
+	*x = GetCorporateRideTypesRequest{}
+	mi := &file_corporate_policy_v1_policy_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCorporateRideTypesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCorporateRideTypesRequest) ProtoMessage() {}
+
+func (x *GetCorporateRideTypesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_corporate_policy_v1_policy_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCorporateRideTypesRequest.ProtoReflect.Descriptor instead.
+func (*GetCorporateRideTypesRequest) Descriptor() ([]byte, []int) {
+	return file_corporate_policy_v1_policy_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *GetCorporateRideTypesRequest) GetCorporateId() string {
+	if x != nil {
+		return x.CorporateId
+	}
+	return ""
+}
+
+type GetCorporateRideTypesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// False: the company may use every ride type (set up before this setting).
+	// True: only sub_category_ids, which may be empty (nothing allowed yet).
+	Restricted     bool     `protobuf:"varint,1,opt,name=restricted,proto3" json:"restricted,omitempty"`
+	SubCategoryIds []string `protobuf:"bytes,2,rep,name=sub_category_ids,json=subCategoryIds,proto3" json:"sub_category_ids,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetCorporateRideTypesResponse) Reset() {
+	*x = GetCorporateRideTypesResponse{}
+	mi := &file_corporate_policy_v1_policy_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCorporateRideTypesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCorporateRideTypesResponse) ProtoMessage() {}
+
+func (x *GetCorporateRideTypesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_corporate_policy_v1_policy_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCorporateRideTypesResponse.ProtoReflect.Descriptor instead.
+func (*GetCorporateRideTypesResponse) Descriptor() ([]byte, []int) {
+	return file_corporate_policy_v1_policy_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *GetCorporateRideTypesResponse) GetRestricted() bool {
+	if x != nil {
+		return x.Restricted
+	}
+	return false
+}
+
+func (x *GetCorporateRideTypesResponse) GetSubCategoryIds() []string {
+	if x != nil {
+		return x.SubCategoryIds
+	}
+	return nil
+}
+
 var File_corporate_policy_v1_policy_proto protoreflect.FileDescriptor
 
 const file_corporate_policy_v1_policy_proto_rawDesc = "" +
@@ -1007,11 +1107,19 @@ const file_corporate_policy_v1_policy_proto_rawDesc = "" +
 	"\x1fListServiceSubCategoriesRequest\x12!\n" +
 	"\fcorporate_id\x18\x01 \x01(\tR\vcorporateId\"l\n" +
 	" ListServiceSubCategoriesResponse\x12H\n" +
-	"\x05items\x18\x01 \x03(\v22.lift.corporate.policy.v1.ServiceSubCategoryOptionR\x05items2\xe6\x03\n" +
+	"\x05items\x18\x01 \x03(\v22.lift.corporate.policy.v1.ServiceSubCategoryOptionR\x05items\"A\n" +
+	"\x1cGetCorporateRideTypesRequest\x12!\n" +
+	"\fcorporate_id\x18\x01 \x01(\tR\vcorporateId\"i\n" +
+	"\x1dGetCorporateRideTypesResponse\x12\x1e\n" +
+	"\n" +
+	"restricted\x18\x01 \x01(\bR\n" +
+	"restricted\x12(\n" +
+	"\x10sub_category_ids\x18\x02 \x03(\tR\x0esubCategoryIds2\xf1\x04\n" +
 	"\x16CorporatePolicyService\x12\x8b\x01\n" +
 	"\x16GetCorporatePolicyById\x127.lift.corporate.policy.v1.GetCorporatePolicyByIdRequest\x1a8.lift.corporate.policy.v1.GetCorporatePolicyByIdResponse\x12\xa9\x01\n" +
 	" ValidateServiceRequestWithPolicy\x12A.lift.corporate.policy.v1.ValidateServiceRequestWithPolicyRequest\x1aB.lift.corporate.policy.v1.ValidateServiceRequestWithPolicyResponse\x12\x91\x01\n" +
-	"\x18ListServiceSubCategories\x129.lift.corporate.policy.v1.ListServiceSubCategoriesRequest\x1a:.lift.corporate.policy.v1.ListServiceSubCategoriesResponseBQZOgithub.com/graytech-lk/lift-protos/gen/go/corporate/policy/v1;corporatepolicyv1b\x06proto3"
+	"\x18ListServiceSubCategories\x129.lift.corporate.policy.v1.ListServiceSubCategoriesRequest\x1a:.lift.corporate.policy.v1.ListServiceSubCategoriesResponse\x12\x88\x01\n" +
+	"\x15GetCorporateRideTypes\x126.lift.corporate.policy.v1.GetCorporateRideTypesRequest\x1a7.lift.corporate.policy.v1.GetCorporateRideTypesResponseBQZOgithub.com/graytech-lk/lift-protos/gen/go/corporate/policy/v1;corporatepolicyv1b\x06proto3"
 
 var (
 	file_corporate_policy_v1_policy_proto_rawDescOnce sync.Once
@@ -1025,7 +1133,7 @@ func file_corporate_policy_v1_policy_proto_rawDescGZIP() []byte {
 	return file_corporate_policy_v1_policy_proto_rawDescData
 }
 
-var file_corporate_policy_v1_policy_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_corporate_policy_v1_policy_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_corporate_policy_v1_policy_proto_goTypes = []any{
 	(*GetCorporatePolicyByIdRequest)(nil),            // 0: lift.corporate.policy.v1.GetCorporatePolicyByIdRequest
 	(*CorporatePolicySubLimitation)(nil),             // 1: lift.corporate.policy.v1.CorporatePolicySubLimitation
@@ -1039,8 +1147,10 @@ var file_corporate_policy_v1_policy_proto_goTypes = []any{
 	(*ServiceSubCategoryOption)(nil),                 // 9: lift.corporate.policy.v1.ServiceSubCategoryOption
 	(*ListServiceSubCategoriesRequest)(nil),          // 10: lift.corporate.policy.v1.ListServiceSubCategoriesRequest
 	(*ListServiceSubCategoriesResponse)(nil),         // 11: lift.corporate.policy.v1.ListServiceSubCategoriesResponse
-	nil,                                              // 12: lift.corporate.policy.v1.CorporatePolicy.LimitationsEntry
-	(*timestamppb.Timestamp)(nil),                    // 13: google.protobuf.Timestamp
+	(*GetCorporateRideTypesRequest)(nil),             // 12: lift.corporate.policy.v1.GetCorporateRideTypesRequest
+	(*GetCorporateRideTypesResponse)(nil),            // 13: lift.corporate.policy.v1.GetCorporateRideTypesResponse
+	nil,                                              // 14: lift.corporate.policy.v1.CorporatePolicy.LimitationsEntry
+	(*timestamppb.Timestamp)(nil),                    // 15: google.protobuf.Timestamp
 }
 var file_corporate_policy_v1_policy_proto_depIdxs = []int32{
 	1,  // 0: lift.corporate.policy.v1.CorporatePolicyLimitation.distance_limitation:type_name -> lift.corporate.policy.v1.CorporatePolicySubLimitation
@@ -1048,11 +1158,11 @@ var file_corporate_policy_v1_policy_proto_depIdxs = []int32{
 	1,  // 2: lift.corporate.policy.v1.CorporatePolicyLimitation.service_count_limitation:type_name -> lift.corporate.policy.v1.CorporatePolicySubLimitation
 	2,  // 3: lift.corporate.policy.v1.CorporatePolicyLimitation.start_locations_v2:type_name -> lift.corporate.policy.v1.PolicyLocation
 	2,  // 4: lift.corporate.policy.v1.CorporatePolicyLimitation.end_locations_v2:type_name -> lift.corporate.policy.v1.PolicyLocation
-	13, // 5: lift.corporate.policy.v1.CorporatePolicy.created_time:type_name -> google.protobuf.Timestamp
-	13, // 6: lift.corporate.policy.v1.CorporatePolicy.updated_time:type_name -> google.protobuf.Timestamp
-	12, // 7: lift.corporate.policy.v1.CorporatePolicy.limitations:type_name -> lift.corporate.policy.v1.CorporatePolicy.LimitationsEntry
+	15, // 5: lift.corporate.policy.v1.CorporatePolicy.created_time:type_name -> google.protobuf.Timestamp
+	15, // 6: lift.corporate.policy.v1.CorporatePolicy.updated_time:type_name -> google.protobuf.Timestamp
+	14, // 7: lift.corporate.policy.v1.CorporatePolicy.limitations:type_name -> lift.corporate.policy.v1.CorporatePolicy.LimitationsEntry
 	4,  // 8: lift.corporate.policy.v1.GetCorporatePolicyByIdResponse.policy:type_name -> lift.corporate.policy.v1.CorporatePolicy
-	13, // 9: lift.corporate.policy.v1.ValidateServiceRequestWithPolicyRequest.request_time:type_name -> google.protobuf.Timestamp
+	15, // 9: lift.corporate.policy.v1.ValidateServiceRequestWithPolicyRequest.request_time:type_name -> google.protobuf.Timestamp
 	2,  // 10: lift.corporate.policy.v1.ValidateServiceRequestWithPolicyRequest.start_location_v2:type_name -> lift.corporate.policy.v1.PolicyLocation
 	2,  // 11: lift.corporate.policy.v1.ValidateServiceRequestWithPolicyRequest.destination_locations_v2:type_name -> lift.corporate.policy.v1.PolicyLocation
 	9,  // 12: lift.corporate.policy.v1.ListServiceSubCategoriesResponse.items:type_name -> lift.corporate.policy.v1.ServiceSubCategoryOption
@@ -1060,11 +1170,13 @@ var file_corporate_policy_v1_policy_proto_depIdxs = []int32{
 	0,  // 14: lift.corporate.policy.v1.CorporatePolicyService.GetCorporatePolicyById:input_type -> lift.corporate.policy.v1.GetCorporatePolicyByIdRequest
 	6,  // 15: lift.corporate.policy.v1.CorporatePolicyService.ValidateServiceRequestWithPolicy:input_type -> lift.corporate.policy.v1.ValidateServiceRequestWithPolicyRequest
 	10, // 16: lift.corporate.policy.v1.CorporatePolicyService.ListServiceSubCategories:input_type -> lift.corporate.policy.v1.ListServiceSubCategoriesRequest
-	5,  // 17: lift.corporate.policy.v1.CorporatePolicyService.GetCorporatePolicyById:output_type -> lift.corporate.policy.v1.GetCorporatePolicyByIdResponse
-	7,  // 18: lift.corporate.policy.v1.CorporatePolicyService.ValidateServiceRequestWithPolicy:output_type -> lift.corporate.policy.v1.ValidateServiceRequestWithPolicyResponse
-	11, // 19: lift.corporate.policy.v1.CorporatePolicyService.ListServiceSubCategories:output_type -> lift.corporate.policy.v1.ListServiceSubCategoriesResponse
-	17, // [17:20] is the sub-list for method output_type
-	14, // [14:17] is the sub-list for method input_type
+	12, // 17: lift.corporate.policy.v1.CorporatePolicyService.GetCorporateRideTypes:input_type -> lift.corporate.policy.v1.GetCorporateRideTypesRequest
+	5,  // 18: lift.corporate.policy.v1.CorporatePolicyService.GetCorporatePolicyById:output_type -> lift.corporate.policy.v1.GetCorporatePolicyByIdResponse
+	7,  // 19: lift.corporate.policy.v1.CorporatePolicyService.ValidateServiceRequestWithPolicy:output_type -> lift.corporate.policy.v1.ValidateServiceRequestWithPolicyResponse
+	11, // 20: lift.corporate.policy.v1.CorporatePolicyService.ListServiceSubCategories:output_type -> lift.corporate.policy.v1.ListServiceSubCategoriesResponse
+	13, // 21: lift.corporate.policy.v1.CorporatePolicyService.GetCorporateRideTypes:output_type -> lift.corporate.policy.v1.GetCorporateRideTypesResponse
+	18, // [18:22] is the sub-list for method output_type
+	14, // [14:18] is the sub-list for method input_type
 	14, // [14:14] is the sub-list for extension type_name
 	14, // [14:14] is the sub-list for extension extendee
 	0,  // [0:14] is the sub-list for field type_name
@@ -1081,7 +1193,7 @@ func file_corporate_policy_v1_policy_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_corporate_policy_v1_policy_proto_rawDesc), len(file_corporate_policy_v1_policy_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   13,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

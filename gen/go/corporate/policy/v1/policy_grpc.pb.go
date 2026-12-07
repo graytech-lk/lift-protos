@@ -22,6 +22,7 @@ const (
 	CorporatePolicyService_GetCorporatePolicyById_FullMethodName           = "/lift.corporate.policy.v1.CorporatePolicyService/GetCorporatePolicyById"
 	CorporatePolicyService_ValidateServiceRequestWithPolicy_FullMethodName = "/lift.corporate.policy.v1.CorporatePolicyService/ValidateServiceRequestWithPolicy"
 	CorporatePolicyService_ListServiceSubCategories_FullMethodName         = "/lift.corporate.policy.v1.CorporatePolicyService/ListServiceSubCategories"
+	CorporatePolicyService_GetCorporateRideTypes_FullMethodName            = "/lift.corporate.policy.v1.CorporatePolicyService/GetCorporateRideTypes"
 )
 
 // CorporatePolicyServiceClient is the client API for CorporatePolicyService service.
@@ -32,6 +33,8 @@ type CorporatePolicyServiceClient interface {
 	ValidateServiceRequestWithPolicy(ctx context.Context, in *ValidateServiceRequestWithPolicyRequest, opts ...grpc.CallOption) (*ValidateServiceRequestWithPolicyResponse, error)
 	// Aggregates platform ServiceSubCategoryService.GetAllServiceSubCategories (all pages).
 	ListServiceSubCategories(ctx context.Context, in *ListServiceSubCategoriesRequest, opts ...grpc.CallOption) (*ListServiceSubCategoriesResponse, error)
+	// LIFT-2550: the ride types the company may use for company-account hires.
+	GetCorporateRideTypes(ctx context.Context, in *GetCorporateRideTypesRequest, opts ...grpc.CallOption) (*GetCorporateRideTypesResponse, error)
 }
 
 type corporatePolicyServiceClient struct {
@@ -72,6 +75,16 @@ func (c *corporatePolicyServiceClient) ListServiceSubCategories(ctx context.Cont
 	return out, nil
 }
 
+func (c *corporatePolicyServiceClient) GetCorporateRideTypes(ctx context.Context, in *GetCorporateRideTypesRequest, opts ...grpc.CallOption) (*GetCorporateRideTypesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCorporateRideTypesResponse)
+	err := c.cc.Invoke(ctx, CorporatePolicyService_GetCorporateRideTypes_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CorporatePolicyServiceServer is the server API for CorporatePolicyService service.
 // All implementations must embed UnimplementedCorporatePolicyServiceServer
 // for forward compatibility.
@@ -80,6 +93,8 @@ type CorporatePolicyServiceServer interface {
 	ValidateServiceRequestWithPolicy(context.Context, *ValidateServiceRequestWithPolicyRequest) (*ValidateServiceRequestWithPolicyResponse, error)
 	// Aggregates platform ServiceSubCategoryService.GetAllServiceSubCategories (all pages).
 	ListServiceSubCategories(context.Context, *ListServiceSubCategoriesRequest) (*ListServiceSubCategoriesResponse, error)
+	// LIFT-2550: the ride types the company may use for company-account hires.
+	GetCorporateRideTypes(context.Context, *GetCorporateRideTypesRequest) (*GetCorporateRideTypesResponse, error)
 	mustEmbedUnimplementedCorporatePolicyServiceServer()
 }
 
@@ -98,6 +113,9 @@ func (UnimplementedCorporatePolicyServiceServer) ValidateServiceRequestWithPolic
 }
 func (UnimplementedCorporatePolicyServiceServer) ListServiceSubCategories(context.Context, *ListServiceSubCategoriesRequest) (*ListServiceSubCategoriesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListServiceSubCategories not implemented")
+}
+func (UnimplementedCorporatePolicyServiceServer) GetCorporateRideTypes(context.Context, *GetCorporateRideTypesRequest) (*GetCorporateRideTypesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCorporateRideTypes not implemented")
 }
 func (UnimplementedCorporatePolicyServiceServer) mustEmbedUnimplementedCorporatePolicyServiceServer() {
 }
@@ -175,6 +193,24 @@ func _CorporatePolicyService_ListServiceSubCategories_Handler(srv interface{}, c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CorporatePolicyService_GetCorporateRideTypes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCorporateRideTypesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CorporatePolicyServiceServer).GetCorporateRideTypes(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CorporatePolicyService_GetCorporateRideTypes_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CorporatePolicyServiceServer).GetCorporateRideTypes(ctx, req.(*GetCorporateRideTypesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CorporatePolicyService_ServiceDesc is the grpc.ServiceDesc for CorporatePolicyService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -193,6 +229,10 @@ var CorporatePolicyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListServiceSubCategories",
 			Handler:    _CorporatePolicyService_ListServiceSubCategories_Handler,
+		},
+		{
+			MethodName: "GetCorporateRideTypes",
+			Handler:    _CorporatePolicyService_GetCorporateRideTypes_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
