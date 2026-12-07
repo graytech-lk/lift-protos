@@ -537,7 +537,11 @@ type PromotionPrice struct {
 	Discount        float64          `protobuf:"fixed64,6,opt,name=discount,proto3" json:"discount,omitempty"`
 	Payable         float64          `protobuf:"fixed64,7,opt,name=payable,proto3" json:"payable,omitempty"`
 	// Set by Hold (and returned by Finalize, Release and Recheck).
-	Redemption    *PromotionRedemption `protobuf:"bytes,8,opt,name=redemption,proto3" json:"redemption,omitempty"`
+	Redemption *PromotionRedemption `protobuf:"bytes,8,opt,name=redemption,proto3" json:"redemption,omitempty"`
+	// LIFT-2556: when no offer applies, an automatic offer that missed only
+	// on its route rules (minimum trip distance, round trips only), with the
+	// reason, so the customer sees why. Unset otherwise.
+	OfferNote     *PromotionOfferNote `protobuf:"bytes,9,opt,name=offer_note,json=offerNote,proto3" json:"offer_note,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -628,6 +632,74 @@ func (x *PromotionPrice) GetRedemption() *PromotionRedemption {
 	return nil
 }
 
+func (x *PromotionPrice) GetOfferNote() *PromotionOfferNote {
+	if x != nil {
+		return x.OfferNote
+	}
+	return nil
+}
+
+// An automatic offer that didn't apply to this trip, and why (LIFT-2556).
+type PromotionOfferNote struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CampaignId    string                 `protobuf:"bytes,1,opt,name=campaign_id,json=campaignId,proto3" json:"campaign_id,omitempty"`
+	CustomerLabel string                 `protobuf:"bytes,2,opt,name=customer_label,json=customerLabel,proto3" json:"customer_label,omitempty"` // e.g. "30% off round trips of 60 km+"
+	Reason        *PromotionReason       `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`                                    // e.g. route_distance / "This offer is for trips of 60 km or more"
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PromotionOfferNote) Reset() {
+	*x = PromotionOfferNote{}
+	mi := &file_payment_v1_promotion_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PromotionOfferNote) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PromotionOfferNote) ProtoMessage() {}
+
+func (x *PromotionOfferNote) ProtoReflect() protoreflect.Message {
+	mi := &file_payment_v1_promotion_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PromotionOfferNote.ProtoReflect.Descriptor instead.
+func (*PromotionOfferNote) Descriptor() ([]byte, []int) {
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *PromotionOfferNote) GetCampaignId() string {
+	if x != nil {
+		return x.CampaignId
+	}
+	return ""
+}
+
+func (x *PromotionOfferNote) GetCustomerLabel() string {
+	if x != nil {
+		return x.CustomerLabel
+	}
+	return ""
+}
+
+func (x *PromotionOfferNote) GetReason() *PromotionReason {
+	if x != nil {
+		return x.Reason
+	}
+	return nil
+}
+
 type QuotePromotionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Booking       *PromotionBooking      `protobuf:"bytes,1,opt,name=booking,proto3" json:"booking,omitempty"`
@@ -638,7 +710,7 @@ type QuotePromotionRequest struct {
 
 func (x *QuotePromotionRequest) Reset() {
 	*x = QuotePromotionRequest{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[6]
+	mi := &file_payment_v1_promotion_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -650,7 +722,7 @@ func (x *QuotePromotionRequest) String() string {
 func (*QuotePromotionRequest) ProtoMessage() {}
 
 func (x *QuotePromotionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[6]
+	mi := &file_payment_v1_promotion_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -663,7 +735,7 @@ func (x *QuotePromotionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuotePromotionRequest.ProtoReflect.Descriptor instead.
 func (*QuotePromotionRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{6}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *QuotePromotionRequest) GetBooking() *PromotionBooking {
@@ -691,7 +763,7 @@ type HoldPromotionRequest struct {
 
 func (x *HoldPromotionRequest) Reset() {
 	*x = HoldPromotionRequest{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[7]
+	mi := &file_payment_v1_promotion_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -703,7 +775,7 @@ func (x *HoldPromotionRequest) String() string {
 func (*HoldPromotionRequest) ProtoMessage() {}
 
 func (x *HoldPromotionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[7]
+	mi := &file_payment_v1_promotion_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -716,7 +788,7 @@ func (x *HoldPromotionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HoldPromotionRequest.ProtoReflect.Descriptor instead.
 func (*HoldPromotionRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{7}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *HoldPromotionRequest) GetServiceRequestId() string {
@@ -751,7 +823,7 @@ type FinalizePromotionRequest struct {
 
 func (x *FinalizePromotionRequest) Reset() {
 	*x = FinalizePromotionRequest{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[8]
+	mi := &file_payment_v1_promotion_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -763,7 +835,7 @@ func (x *FinalizePromotionRequest) String() string {
 func (*FinalizePromotionRequest) ProtoMessage() {}
 
 func (x *FinalizePromotionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[8]
+	mi := &file_payment_v1_promotion_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -776,7 +848,7 @@ func (x *FinalizePromotionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinalizePromotionRequest.ProtoReflect.Descriptor instead.
 func (*FinalizePromotionRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{8}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *FinalizePromotionRequest) GetServiceRequestId() string {
@@ -810,7 +882,7 @@ type ReleasePromotionRequest struct {
 
 func (x *ReleasePromotionRequest) Reset() {
 	*x = ReleasePromotionRequest{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[9]
+	mi := &file_payment_v1_promotion_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -822,7 +894,7 @@ func (x *ReleasePromotionRequest) String() string {
 func (*ReleasePromotionRequest) ProtoMessage() {}
 
 func (x *ReleasePromotionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[9]
+	mi := &file_payment_v1_promotion_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -835,7 +907,7 @@ func (x *ReleasePromotionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleasePromotionRequest.ProtoReflect.Descriptor instead.
 func (*ReleasePromotionRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{9}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ReleasePromotionRequest) GetServiceRequestId() string {
@@ -865,7 +937,7 @@ type RecheckPromotionRequest struct {
 
 func (x *RecheckPromotionRequest) Reset() {
 	*x = RecheckPromotionRequest{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[10]
+	mi := &file_payment_v1_promotion_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -877,7 +949,7 @@ func (x *RecheckPromotionRequest) String() string {
 func (*RecheckPromotionRequest) ProtoMessage() {}
 
 func (x *RecheckPromotionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[10]
+	mi := &file_payment_v1_promotion_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -890,7 +962,7 @@ func (x *RecheckPromotionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecheckPromotionRequest.ProtoReflect.Descriptor instead.
 func (*RecheckPromotionRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{10}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *RecheckPromotionRequest) GetServiceRequestId() string {
@@ -923,7 +995,7 @@ type RefundPromotionRequest struct {
 
 func (x *RefundPromotionRequest) Reset() {
 	*x = RefundPromotionRequest{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[11]
+	mi := &file_payment_v1_promotion_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -935,7 +1007,7 @@ func (x *RefundPromotionRequest) String() string {
 func (*RefundPromotionRequest) ProtoMessage() {}
 
 func (x *RefundPromotionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[11]
+	mi := &file_payment_v1_promotion_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -948,7 +1020,7 @@ func (x *RefundPromotionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundPromotionRequest.ProtoReflect.Descriptor instead.
 func (*RefundPromotionRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{11}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *RefundPromotionRequest) GetServiceRequestId() string {
@@ -967,7 +1039,7 @@ type GetPromotionRedemptionRequest struct {
 
 func (x *GetPromotionRedemptionRequest) Reset() {
 	*x = GetPromotionRedemptionRequest{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[12]
+	mi := &file_payment_v1_promotion_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -979,7 +1051,7 @@ func (x *GetPromotionRedemptionRequest) String() string {
 func (*GetPromotionRedemptionRequest) ProtoMessage() {}
 
 func (x *GetPromotionRedemptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[12]
+	mi := &file_payment_v1_promotion_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -992,7 +1064,7 @@ func (x *GetPromotionRedemptionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPromotionRedemptionRequest.ProtoReflect.Descriptor instead.
 func (*GetPromotionRedemptionRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{12}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetPromotionRedemptionRequest) GetServiceRequestId() string {
@@ -1012,7 +1084,7 @@ type GetPromotionRedemptionResponse struct {
 
 func (x *GetPromotionRedemptionResponse) Reset() {
 	*x = GetPromotionRedemptionResponse{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[13]
+	mi := &file_payment_v1_promotion_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1024,7 +1096,7 @@ func (x *GetPromotionRedemptionResponse) String() string {
 func (*GetPromotionRedemptionResponse) ProtoMessage() {}
 
 func (x *GetPromotionRedemptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[13]
+	mi := &file_payment_v1_promotion_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1037,7 +1109,7 @@ func (x *GetPromotionRedemptionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPromotionRedemptionResponse.ProtoReflect.Descriptor instead.
 func (*GetPromotionRedemptionResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{13}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetPromotionRedemptionResponse) GetRedemption() *PromotionRedemption {
@@ -1063,7 +1135,7 @@ type QuotePromotionResponse struct {
 
 func (x *QuotePromotionResponse) Reset() {
 	*x = QuotePromotionResponse{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[14]
+	mi := &file_payment_v1_promotion_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1075,7 +1147,7 @@ func (x *QuotePromotionResponse) String() string {
 func (*QuotePromotionResponse) ProtoMessage() {}
 
 func (x *QuotePromotionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[14]
+	mi := &file_payment_v1_promotion_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1088,7 +1160,7 @@ func (x *QuotePromotionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuotePromotionResponse.ProtoReflect.Descriptor instead.
 func (*QuotePromotionResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{14}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *QuotePromotionResponse) GetPrice() *PromotionPrice {
@@ -1107,7 +1179,7 @@ type HoldPromotionResponse struct {
 
 func (x *HoldPromotionResponse) Reset() {
 	*x = HoldPromotionResponse{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[15]
+	mi := &file_payment_v1_promotion_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1119,7 +1191,7 @@ func (x *HoldPromotionResponse) String() string {
 func (*HoldPromotionResponse) ProtoMessage() {}
 
 func (x *HoldPromotionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[15]
+	mi := &file_payment_v1_promotion_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1132,7 +1204,7 @@ func (x *HoldPromotionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HoldPromotionResponse.ProtoReflect.Descriptor instead.
 func (*HoldPromotionResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{15}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *HoldPromotionResponse) GetPrice() *PromotionPrice {
@@ -1151,7 +1223,7 @@ type FinalizePromotionResponse struct {
 
 func (x *FinalizePromotionResponse) Reset() {
 	*x = FinalizePromotionResponse{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[16]
+	mi := &file_payment_v1_promotion_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1163,7 +1235,7 @@ func (x *FinalizePromotionResponse) String() string {
 func (*FinalizePromotionResponse) ProtoMessage() {}
 
 func (x *FinalizePromotionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[16]
+	mi := &file_payment_v1_promotion_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1176,7 +1248,7 @@ func (x *FinalizePromotionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinalizePromotionResponse.ProtoReflect.Descriptor instead.
 func (*FinalizePromotionResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{16}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *FinalizePromotionResponse) GetPrice() *PromotionPrice {
@@ -1195,7 +1267,7 @@ type ReleasePromotionResponse struct {
 
 func (x *ReleasePromotionResponse) Reset() {
 	*x = ReleasePromotionResponse{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[17]
+	mi := &file_payment_v1_promotion_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1207,7 +1279,7 @@ func (x *ReleasePromotionResponse) String() string {
 func (*ReleasePromotionResponse) ProtoMessage() {}
 
 func (x *ReleasePromotionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[17]
+	mi := &file_payment_v1_promotion_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1220,7 +1292,7 @@ func (x *ReleasePromotionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleasePromotionResponse.ProtoReflect.Descriptor instead.
 func (*ReleasePromotionResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{17}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ReleasePromotionResponse) GetPrice() *PromotionPrice {
@@ -1239,7 +1311,7 @@ type RecheckPromotionResponse struct {
 
 func (x *RecheckPromotionResponse) Reset() {
 	*x = RecheckPromotionResponse{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[18]
+	mi := &file_payment_v1_promotion_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1251,7 +1323,7 @@ func (x *RecheckPromotionResponse) String() string {
 func (*RecheckPromotionResponse) ProtoMessage() {}
 
 func (x *RecheckPromotionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[18]
+	mi := &file_payment_v1_promotion_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1264,7 +1336,7 @@ func (x *RecheckPromotionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecheckPromotionResponse.ProtoReflect.Descriptor instead.
 func (*RecheckPromotionResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{18}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *RecheckPromotionResponse) GetPrice() *PromotionPrice {
@@ -1283,7 +1355,7 @@ type RefundPromotionResponse struct {
 
 func (x *RefundPromotionResponse) Reset() {
 	*x = RefundPromotionResponse{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[19]
+	mi := &file_payment_v1_promotion_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1295,7 +1367,7 @@ func (x *RefundPromotionResponse) String() string {
 func (*RefundPromotionResponse) ProtoMessage() {}
 
 func (x *RefundPromotionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[19]
+	mi := &file_payment_v1_promotion_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1308,7 +1380,7 @@ func (x *RefundPromotionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundPromotionResponse.ProtoReflect.Descriptor instead.
 func (*RefundPromotionResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{19}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *RefundPromotionResponse) GetPrice() *PromotionPrice {
@@ -1340,7 +1412,7 @@ type ListPromotionOffersRequest struct {
 
 func (x *ListPromotionOffersRequest) Reset() {
 	*x = ListPromotionOffersRequest{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[20]
+	mi := &file_payment_v1_promotion_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1352,7 +1424,7 @@ func (x *ListPromotionOffersRequest) String() string {
 func (*ListPromotionOffersRequest) ProtoMessage() {}
 
 func (x *ListPromotionOffersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[20]
+	mi := &file_payment_v1_promotion_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1365,7 +1437,7 @@ func (x *ListPromotionOffersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPromotionOffersRequest.ProtoReflect.Descriptor instead.
 func (*ListPromotionOffersRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{20}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListPromotionOffersRequest) GetChannel() string {
@@ -1432,7 +1504,7 @@ type PromotionOffer struct {
 
 func (x *PromotionOffer) Reset() {
 	*x = PromotionOffer{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[21]
+	mi := &file_payment_v1_promotion_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1444,7 +1516,7 @@ func (x *PromotionOffer) String() string {
 func (*PromotionOffer) ProtoMessage() {}
 
 func (x *PromotionOffer) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[21]
+	mi := &file_payment_v1_promotion_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1457,7 +1529,7 @@ func (x *PromotionOffer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromotionOffer.ProtoReflect.Descriptor instead.
 func (*PromotionOffer) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{21}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *PromotionOffer) GetCampaignId() string {
@@ -1609,7 +1681,7 @@ type ListPromotionOffersResponse struct {
 
 func (x *ListPromotionOffersResponse) Reset() {
 	*x = ListPromotionOffersResponse{}
-	mi := &file_payment_v1_promotion_proto_msgTypes[22]
+	mi := &file_payment_v1_promotion_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1621,7 +1693,7 @@ func (x *ListPromotionOffersResponse) String() string {
 func (*ListPromotionOffersResponse) ProtoMessage() {}
 
 func (x *ListPromotionOffersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_promotion_proto_msgTypes[22]
+	mi := &file_payment_v1_promotion_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1634,7 +1706,7 @@ func (x *ListPromotionOffersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPromotionOffersResponse.ProtoReflect.Descriptor instead.
 func (*ListPromotionOffersResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{22}
+	return file_payment_v1_promotion_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListPromotionOffersResponse) GetOffers() []*PromotionOffer {
@@ -1700,7 +1772,7 @@ const file_payment_v1_promotion_proto_rawDesc = "" +
 	"\x0efinal_discount\x18\b \x01(\x01R\rfinalDiscount\x12,\n" +
 	"\x12has_final_discount\x18\t \x01(\bR\x10hasFinalDiscount\x12%\n" +
 	"\x0erelease_reason\x18\n" +
-	" \x01(\tR\rreleaseReason\"\xfb\x02\n" +
+	" \x01(\tR\rreleaseReason\"\xbf\x03\n" +
 	"\x0ePromotionPrice\x12;\n" +
 	"\aapplied\x18\x01 \x01(\v2!.lift.payment.v1.AppliedPromotionR\aapplied\x12C\n" +
 	"\fcode_refusal\x18\x02 \x01(\v2 .lift.payment.v1.PromotionReasonR\vcodeRefusal\x12#\n" +
@@ -1711,7 +1783,14 @@ const file_payment_v1_promotion_proto_rawDesc = "" +
 	"\apayable\x18\a \x01(\x01R\apayable\x12D\n" +
 	"\n" +
 	"redemption\x18\b \x01(\v2$.lift.payment.v1.PromotionRedemptionR\n" +
-	"redemption\"s\n" +
+	"redemption\x12B\n" +
+	"\n" +
+	"offer_note\x18\t \x01(\v2#.lift.payment.v1.PromotionOfferNoteR\tofferNote\"\x96\x01\n" +
+	"\x12PromotionOfferNote\x12\x1f\n" +
+	"\vcampaign_id\x18\x01 \x01(\tR\n" +
+	"campaignId\x12%\n" +
+	"\x0ecustomer_label\x18\x02 \x01(\tR\rcustomerLabel\x128\n" +
+	"\x06reason\x18\x03 \x01(\v2 .lift.payment.v1.PromotionReasonR\x06reason\"s\n" +
 	"\x15QuotePromotionRequest\x12;\n" +
 	"\abooking\x18\x01 \x01(\v2!.lift.payment.v1.PromotionBookingR\abooking\x12\x1d\n" +
 	"\n" +
@@ -1813,7 +1892,7 @@ func file_payment_v1_promotion_proto_rawDescGZIP() []byte {
 	return file_payment_v1_promotion_proto_rawDescData
 }
 
-var file_payment_v1_promotion_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_payment_v1_promotion_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
 var file_payment_v1_promotion_proto_goTypes = []any{
 	(*PromotionLatLng)(nil),                // 0: lift.payment.v1.PromotionLatLng
 	(*PromotionBooking)(nil),               // 1: lift.payment.v1.PromotionBooking
@@ -1821,68 +1900,71 @@ var file_payment_v1_promotion_proto_goTypes = []any{
 	(*AppliedPromotion)(nil),               // 3: lift.payment.v1.AppliedPromotion
 	(*PromotionRedemption)(nil),            // 4: lift.payment.v1.PromotionRedemption
 	(*PromotionPrice)(nil),                 // 5: lift.payment.v1.PromotionPrice
-	(*QuotePromotionRequest)(nil),          // 6: lift.payment.v1.QuotePromotionRequest
-	(*HoldPromotionRequest)(nil),           // 7: lift.payment.v1.HoldPromotionRequest
-	(*FinalizePromotionRequest)(nil),       // 8: lift.payment.v1.FinalizePromotionRequest
-	(*ReleasePromotionRequest)(nil),        // 9: lift.payment.v1.ReleasePromotionRequest
-	(*RecheckPromotionRequest)(nil),        // 10: lift.payment.v1.RecheckPromotionRequest
-	(*RefundPromotionRequest)(nil),         // 11: lift.payment.v1.RefundPromotionRequest
-	(*GetPromotionRedemptionRequest)(nil),  // 12: lift.payment.v1.GetPromotionRedemptionRequest
-	(*GetPromotionRedemptionResponse)(nil), // 13: lift.payment.v1.GetPromotionRedemptionResponse
-	(*QuotePromotionResponse)(nil),         // 14: lift.payment.v1.QuotePromotionResponse
-	(*HoldPromotionResponse)(nil),          // 15: lift.payment.v1.HoldPromotionResponse
-	(*FinalizePromotionResponse)(nil),      // 16: lift.payment.v1.FinalizePromotionResponse
-	(*ReleasePromotionResponse)(nil),       // 17: lift.payment.v1.ReleasePromotionResponse
-	(*RecheckPromotionResponse)(nil),       // 18: lift.payment.v1.RecheckPromotionResponse
-	(*RefundPromotionResponse)(nil),        // 19: lift.payment.v1.RefundPromotionResponse
-	(*ListPromotionOffersRequest)(nil),     // 20: lift.payment.v1.ListPromotionOffersRequest
-	(*PromotionOffer)(nil),                 // 21: lift.payment.v1.PromotionOffer
-	(*ListPromotionOffersResponse)(nil),    // 22: lift.payment.v1.ListPromotionOffersResponse
-	(*timestamppb.Timestamp)(nil),          // 23: google.protobuf.Timestamp
+	(*PromotionOfferNote)(nil),             // 6: lift.payment.v1.PromotionOfferNote
+	(*QuotePromotionRequest)(nil),          // 7: lift.payment.v1.QuotePromotionRequest
+	(*HoldPromotionRequest)(nil),           // 8: lift.payment.v1.HoldPromotionRequest
+	(*FinalizePromotionRequest)(nil),       // 9: lift.payment.v1.FinalizePromotionRequest
+	(*ReleasePromotionRequest)(nil),        // 10: lift.payment.v1.ReleasePromotionRequest
+	(*RecheckPromotionRequest)(nil),        // 11: lift.payment.v1.RecheckPromotionRequest
+	(*RefundPromotionRequest)(nil),         // 12: lift.payment.v1.RefundPromotionRequest
+	(*GetPromotionRedemptionRequest)(nil),  // 13: lift.payment.v1.GetPromotionRedemptionRequest
+	(*GetPromotionRedemptionResponse)(nil), // 14: lift.payment.v1.GetPromotionRedemptionResponse
+	(*QuotePromotionResponse)(nil),         // 15: lift.payment.v1.QuotePromotionResponse
+	(*HoldPromotionResponse)(nil),          // 16: lift.payment.v1.HoldPromotionResponse
+	(*FinalizePromotionResponse)(nil),      // 17: lift.payment.v1.FinalizePromotionResponse
+	(*ReleasePromotionResponse)(nil),       // 18: lift.payment.v1.ReleasePromotionResponse
+	(*RecheckPromotionResponse)(nil),       // 19: lift.payment.v1.RecheckPromotionResponse
+	(*RefundPromotionResponse)(nil),        // 20: lift.payment.v1.RefundPromotionResponse
+	(*ListPromotionOffersRequest)(nil),     // 21: lift.payment.v1.ListPromotionOffersRequest
+	(*PromotionOffer)(nil),                 // 22: lift.payment.v1.PromotionOffer
+	(*ListPromotionOffersResponse)(nil),    // 23: lift.payment.v1.ListPromotionOffersResponse
+	(*timestamppb.Timestamp)(nil),          // 24: google.protobuf.Timestamp
 }
 var file_payment_v1_promotion_proto_depIdxs = []int32{
 	0,  // 0: lift.payment.v1.PromotionBooking.pickup:type_name -> lift.payment.v1.PromotionLatLng
 	0,  // 1: lift.payment.v1.PromotionBooking.dropoff:type_name -> lift.payment.v1.PromotionLatLng
-	23, // 2: lift.payment.v1.PromotionBooking.confirmation_time:type_name -> google.protobuf.Timestamp
-	23, // 3: lift.payment.v1.PromotionBooking.planned_pickup_time:type_name -> google.protobuf.Timestamp
+	24, // 2: lift.payment.v1.PromotionBooking.confirmation_time:type_name -> google.protobuf.Timestamp
+	24, // 3: lift.payment.v1.PromotionBooking.planned_pickup_time:type_name -> google.protobuf.Timestamp
 	3,  // 4: lift.payment.v1.PromotionPrice.applied:type_name -> lift.payment.v1.AppliedPromotion
 	2,  // 5: lift.payment.v1.PromotionPrice.code_refusal:type_name -> lift.payment.v1.PromotionReason
 	4,  // 6: lift.payment.v1.PromotionPrice.redemption:type_name -> lift.payment.v1.PromotionRedemption
-	1,  // 7: lift.payment.v1.QuotePromotionRequest.booking:type_name -> lift.payment.v1.PromotionBooking
-	1,  // 8: lift.payment.v1.HoldPromotionRequest.booking:type_name -> lift.payment.v1.PromotionBooking
-	1,  // 9: lift.payment.v1.RecheckPromotionRequest.booking:type_name -> lift.payment.v1.PromotionBooking
-	4,  // 10: lift.payment.v1.GetPromotionRedemptionResponse.redemption:type_name -> lift.payment.v1.PromotionRedemption
-	3,  // 11: lift.payment.v1.GetPromotionRedemptionResponse.terms:type_name -> lift.payment.v1.AppliedPromotion
-	5,  // 12: lift.payment.v1.QuotePromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
-	5,  // 13: lift.payment.v1.HoldPromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
-	5,  // 14: lift.payment.v1.FinalizePromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
-	5,  // 15: lift.payment.v1.ReleasePromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
-	5,  // 16: lift.payment.v1.RecheckPromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
-	5,  // 17: lift.payment.v1.RefundPromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
-	23, // 18: lift.payment.v1.PromotionOffer.end_time:type_name -> google.protobuf.Timestamp
-	23, // 19: lift.payment.v1.PromotionOffer.state_since:type_name -> google.protobuf.Timestamp
-	21, // 20: lift.payment.v1.ListPromotionOffersResponse.offers:type_name -> lift.payment.v1.PromotionOffer
-	6,  // 21: lift.payment.v1.PromotionService.QuotePromotion:input_type -> lift.payment.v1.QuotePromotionRequest
-	7,  // 22: lift.payment.v1.PromotionService.HoldPromotion:input_type -> lift.payment.v1.HoldPromotionRequest
-	8,  // 23: lift.payment.v1.PromotionService.FinalizePromotion:input_type -> lift.payment.v1.FinalizePromotionRequest
-	9,  // 24: lift.payment.v1.PromotionService.ReleasePromotion:input_type -> lift.payment.v1.ReleasePromotionRequest
-	10, // 25: lift.payment.v1.PromotionService.RecheckPromotion:input_type -> lift.payment.v1.RecheckPromotionRequest
-	11, // 26: lift.payment.v1.PromotionService.RefundPromotion:input_type -> lift.payment.v1.RefundPromotionRequest
-	12, // 27: lift.payment.v1.PromotionService.GetPromotionRedemption:input_type -> lift.payment.v1.GetPromotionRedemptionRequest
-	20, // 28: lift.payment.v1.PromotionService.ListPromotionOffers:input_type -> lift.payment.v1.ListPromotionOffersRequest
-	14, // 29: lift.payment.v1.PromotionService.QuotePromotion:output_type -> lift.payment.v1.QuotePromotionResponse
-	15, // 30: lift.payment.v1.PromotionService.HoldPromotion:output_type -> lift.payment.v1.HoldPromotionResponse
-	16, // 31: lift.payment.v1.PromotionService.FinalizePromotion:output_type -> lift.payment.v1.FinalizePromotionResponse
-	17, // 32: lift.payment.v1.PromotionService.ReleasePromotion:output_type -> lift.payment.v1.ReleasePromotionResponse
-	18, // 33: lift.payment.v1.PromotionService.RecheckPromotion:output_type -> lift.payment.v1.RecheckPromotionResponse
-	19, // 34: lift.payment.v1.PromotionService.RefundPromotion:output_type -> lift.payment.v1.RefundPromotionResponse
-	13, // 35: lift.payment.v1.PromotionService.GetPromotionRedemption:output_type -> lift.payment.v1.GetPromotionRedemptionResponse
-	22, // 36: lift.payment.v1.PromotionService.ListPromotionOffers:output_type -> lift.payment.v1.ListPromotionOffersResponse
-	29, // [29:37] is the sub-list for method output_type
-	21, // [21:29] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	6,  // 7: lift.payment.v1.PromotionPrice.offer_note:type_name -> lift.payment.v1.PromotionOfferNote
+	2,  // 8: lift.payment.v1.PromotionOfferNote.reason:type_name -> lift.payment.v1.PromotionReason
+	1,  // 9: lift.payment.v1.QuotePromotionRequest.booking:type_name -> lift.payment.v1.PromotionBooking
+	1,  // 10: lift.payment.v1.HoldPromotionRequest.booking:type_name -> lift.payment.v1.PromotionBooking
+	1,  // 11: lift.payment.v1.RecheckPromotionRequest.booking:type_name -> lift.payment.v1.PromotionBooking
+	4,  // 12: lift.payment.v1.GetPromotionRedemptionResponse.redemption:type_name -> lift.payment.v1.PromotionRedemption
+	3,  // 13: lift.payment.v1.GetPromotionRedemptionResponse.terms:type_name -> lift.payment.v1.AppliedPromotion
+	5,  // 14: lift.payment.v1.QuotePromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
+	5,  // 15: lift.payment.v1.HoldPromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
+	5,  // 16: lift.payment.v1.FinalizePromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
+	5,  // 17: lift.payment.v1.ReleasePromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
+	5,  // 18: lift.payment.v1.RecheckPromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
+	5,  // 19: lift.payment.v1.RefundPromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
+	24, // 20: lift.payment.v1.PromotionOffer.end_time:type_name -> google.protobuf.Timestamp
+	24, // 21: lift.payment.v1.PromotionOffer.state_since:type_name -> google.protobuf.Timestamp
+	22, // 22: lift.payment.v1.ListPromotionOffersResponse.offers:type_name -> lift.payment.v1.PromotionOffer
+	7,  // 23: lift.payment.v1.PromotionService.QuotePromotion:input_type -> lift.payment.v1.QuotePromotionRequest
+	8,  // 24: lift.payment.v1.PromotionService.HoldPromotion:input_type -> lift.payment.v1.HoldPromotionRequest
+	9,  // 25: lift.payment.v1.PromotionService.FinalizePromotion:input_type -> lift.payment.v1.FinalizePromotionRequest
+	10, // 26: lift.payment.v1.PromotionService.ReleasePromotion:input_type -> lift.payment.v1.ReleasePromotionRequest
+	11, // 27: lift.payment.v1.PromotionService.RecheckPromotion:input_type -> lift.payment.v1.RecheckPromotionRequest
+	12, // 28: lift.payment.v1.PromotionService.RefundPromotion:input_type -> lift.payment.v1.RefundPromotionRequest
+	13, // 29: lift.payment.v1.PromotionService.GetPromotionRedemption:input_type -> lift.payment.v1.GetPromotionRedemptionRequest
+	21, // 30: lift.payment.v1.PromotionService.ListPromotionOffers:input_type -> lift.payment.v1.ListPromotionOffersRequest
+	15, // 31: lift.payment.v1.PromotionService.QuotePromotion:output_type -> lift.payment.v1.QuotePromotionResponse
+	16, // 32: lift.payment.v1.PromotionService.HoldPromotion:output_type -> lift.payment.v1.HoldPromotionResponse
+	17, // 33: lift.payment.v1.PromotionService.FinalizePromotion:output_type -> lift.payment.v1.FinalizePromotionResponse
+	18, // 34: lift.payment.v1.PromotionService.ReleasePromotion:output_type -> lift.payment.v1.ReleasePromotionResponse
+	19, // 35: lift.payment.v1.PromotionService.RecheckPromotion:output_type -> lift.payment.v1.RecheckPromotionResponse
+	20, // 36: lift.payment.v1.PromotionService.RefundPromotion:output_type -> lift.payment.v1.RefundPromotionResponse
+	14, // 37: lift.payment.v1.PromotionService.GetPromotionRedemption:output_type -> lift.payment.v1.GetPromotionRedemptionResponse
+	23, // 38: lift.payment.v1.PromotionService.ListPromotionOffers:output_type -> lift.payment.v1.ListPromotionOffersResponse
+	31, // [31:39] is the sub-list for method output_type
+	23, // [23:31] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_payment_v1_promotion_proto_init() }
@@ -1890,14 +1972,14 @@ func file_payment_v1_promotion_proto_init() {
 	if File_payment_v1_promotion_proto != nil {
 		return
 	}
-	file_payment_v1_promotion_proto_msgTypes[21].OneofWrappers = []any{}
+	file_payment_v1_promotion_proto_msgTypes[22].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_payment_v1_promotion_proto_rawDesc), len(file_payment_v1_promotion_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   23,
+			NumMessages:   24,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
