@@ -47,6 +47,11 @@ message PromotionBooking {
   // payments decides from it and the pickup/drop-off whether it is a round
   // trip.
   int32 destination_count = 15;
+  // LIFT-2626: an open hire (dispatcher-booked, pickup only). Its fare,
+  // drop-off and distance are known only at trip end: Quote and Hold check
+  // the rest, hold the use with no amount yet, and Finalize checks the
+  // drop-off zone, minimum distance and minimum fare on the finished trip.
+  bool open_hire = 16;
 }
 
 message PromotionReason {
@@ -69,6 +74,12 @@ message AppliedPromotion {
   // so the customer app can show them for any applied code (one that isn't
   // in the offers list too).
   PromotionOffer conditions = 11;
+  // LIFT-2626: on an open hire the saving is worked out on the final fare at
+  // trip end; discount is 0 until then.
+  bool settles_at_trip_end = 12;
+  // LIFT-2626: the conditions still to be checked when an open hire ends, in
+  // English, e.g. "Drop-off in Colombo 07", "Trips of 10 km or more".
+  repeated string trip_end_checks = 13;
 }
 
 message PromotionRedemption {
@@ -125,6 +136,12 @@ message FinalizePromotionRequest {
   string service_request_id = 1;
   double ride_fare = 2;        // final eligible fare
   double excluded_charges = 3;
+  // LIFT-2626: for an open hire, where it ended and the distance driven, for
+  // the drop-off zone and minimum distance checks. Ignored for other trips.
+  // When a check fails the use is released with no discount and the reply's
+  // code_refusal says why.
+  PromotionLatLng dropoff = 4;
+  double route_distance_km = 5;
 }
 
 message ReleasePromotionRequest {
