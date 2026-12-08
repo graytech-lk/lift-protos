@@ -304,6 +304,10 @@ type AppliedPromotion struct {
 	CapPerBooking int32                  `protobuf:"varint,8,opt,name=cap_per_booking,json=capPerBooking,proto3" json:"cap_per_booking,omitempty"` // 0 = no cap
 	Discount      float64                `protobuf:"fixed64,9,opt,name=discount,proto3" json:"discount,omitempty"`                                 // this booking's saving
 	MaxDiscount   float64                `protobuf:"fixed64,10,opt,name=max_discount,json=maxDiscount,proto3" json:"max_discount,omitempty"`       // the most it could save if the fare rises
+	// LIFT-2622: the campaign's conditions, shaped like an offers-list entry,
+	// so the customer app can show them for any applied code (one that isn't
+	// in the offers list too).
+	Conditions    *PromotionOffer `protobuf:"bytes,11,opt,name=conditions,proto3" json:"conditions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -406,6 +410,13 @@ func (x *AppliedPromotion) GetMaxDiscount() float64 {
 		return x.MaxDiscount
 	}
 	return 0
+}
+
+func (x *AppliedPromotion) GetConditions() *PromotionOffer {
+	if x != nil {
+		return x.Conditions
+	}
+	return nil
 }
 
 type PromotionRedemption struct {
@@ -1501,8 +1512,14 @@ type PromotionOffer struct {
 	// LIFT-2557: the ride types (service sub-category ids) it is limited to;
 	// empty = every ride type.
 	VehicleCategories []string `protobuf:"bytes,21,rep,name=vehicle_categories,json=vehicleCategories,proto3" json:"vehicle_categories,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// LIFT-2622: what the customer app's conditions sheet shows on top.
+	StartTime *timestamppb.Timestamp `protobuf:"bytes,22,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	// Uses allowed per customer; 0 = no per-customer limit.
+	MaxUsesPerCustomer int32 `protobuf:"varint,23,opt,name=max_uses_per_customer,json=maxUsesPerCustomer,proto3" json:"max_uses_per_customer,omitempty"`
+	// Only the campaign's approved customers can use it.
+	ApprovedCustomersOnly bool `protobuf:"varint,24,opt,name=approved_customers_only,json=approvedCustomersOnly,proto3" json:"approved_customers_only,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
 func (x *PromotionOffer) Reset() {
@@ -1682,6 +1699,27 @@ func (x *PromotionOffer) GetVehicleCategories() []string {
 	return nil
 }
 
+func (x *PromotionOffer) GetStartTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartTime
+	}
+	return nil
+}
+
+func (x *PromotionOffer) GetMaxUsesPerCustomer() int32 {
+	if x != nil {
+		return x.MaxUsesPerCustomer
+	}
+	return 0
+}
+
+func (x *PromotionOffer) GetApprovedCustomersOnly() bool {
+	if x != nil {
+		return x.ApprovedCustomersOnly
+	}
+	return false
+}
+
 type ListPromotionOffersResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Offers        []*PromotionOffer      `protobuf:"bytes,1,rep,name=offers,proto3" json:"offers,omitempty"`
@@ -1754,7 +1792,7 @@ const file_payment_v1_promotion_proto_rawDesc = "" +
 	"\x11destination_count\x18\x0f \x01(\x05R\x10destinationCount\"?\n" +
 	"\x0fPromotionReason\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"\xda\x02\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"\x9b\x03\n" +
 	"\x10AppliedPromotion\x12\x1f\n" +
 	"\vcampaign_id\x18\x01 \x01(\tR\n" +
 	"campaignId\x12\x18\n" +
@@ -1768,7 +1806,10 @@ const file_payment_v1_promotion_proto_rawDesc = "" +
 	"\x0fcap_per_booking\x18\b \x01(\x05R\rcapPerBooking\x12\x1a\n" +
 	"\bdiscount\x18\t \x01(\x01R\bdiscount\x12!\n" +
 	"\fmax_discount\x18\n" +
-	" \x01(\x01R\vmaxDiscount\"\x81\x03\n" +
+	" \x01(\x01R\vmaxDiscount\x12?\n" +
+	"\n" +
+	"conditions\x18\v \x01(\v2\x1f.lift.payment.v1.PromotionOfferR\n" +
+	"conditions\"\x81\x03\n" +
 	"\x13PromotionRedemption\x12#\n" +
 	"\rredemption_id\x18\x01 \x01(\tR\fredemptionId\x12\x1f\n" +
 	"\vcampaign_id\x18\x02 \x01(\tR\n" +
@@ -1848,7 +1889,7 @@ const file_payment_v1_promotion_proto_rawDesc = "" +
 	"customerId\x12'\n" +
 	"\x0fcompleted_rides\x18\x03 \x01(\x05R\x0ecompletedRides\x12\x1f\n" +
 	"\vwith_states\x18\x04 \x01(\bR\n" +
-	"withStates\"\xc2\x06\n" +
+	"withStates\"\xe8\a\n" +
 	"\x0ePromotionOffer\x12\x1f\n" +
 	"\vcampaign_id\x18\x01 \x01(\tR\n" +
 	"campaignId\x12\x12\n" +
@@ -1876,7 +1917,11 @@ const file_payment_v1_promotion_proto_rawDesc = "" +
 	"\vstate_since\x18\x13 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"stateSince\x12#\n" +
 	"\rdisplay_order\x18\x14 \x01(\x05R\fdisplayOrder\x12-\n" +
-	"\x12vehicle_categories\x18\x15 \x03(\tR\x11vehicleCategoriesB\f\n" +
+	"\x12vehicle_categories\x18\x15 \x03(\tR\x11vehicleCategories\x129\n" +
+	"\n" +
+	"start_time\x18\x16 \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x121\n" +
+	"\x15max_uses_per_customer\x18\x17 \x01(\x05R\x12maxUsesPerCustomer\x126\n" +
+	"\x17approved_customers_only\x18\x18 \x01(\bR\x15approvedCustomersOnlyB\f\n" +
 	"\n" +
 	"_uses_left\"V\n" +
 	"\x1bListPromotionOffersResponse\x127\n" +
@@ -1936,46 +1981,48 @@ var file_payment_v1_promotion_proto_depIdxs = []int32{
 	0,  // 1: lift.payment.v1.PromotionBooking.dropoff:type_name -> lift.payment.v1.PromotionLatLng
 	24, // 2: lift.payment.v1.PromotionBooking.confirmation_time:type_name -> google.protobuf.Timestamp
 	24, // 3: lift.payment.v1.PromotionBooking.planned_pickup_time:type_name -> google.protobuf.Timestamp
-	3,  // 4: lift.payment.v1.PromotionPrice.applied:type_name -> lift.payment.v1.AppliedPromotion
-	2,  // 5: lift.payment.v1.PromotionPrice.code_refusal:type_name -> lift.payment.v1.PromotionReason
-	4,  // 6: lift.payment.v1.PromotionPrice.redemption:type_name -> lift.payment.v1.PromotionRedemption
-	6,  // 7: lift.payment.v1.PromotionPrice.offer_note:type_name -> lift.payment.v1.PromotionOfferNote
-	2,  // 8: lift.payment.v1.PromotionOfferNote.reason:type_name -> lift.payment.v1.PromotionReason
-	1,  // 9: lift.payment.v1.QuotePromotionRequest.booking:type_name -> lift.payment.v1.PromotionBooking
-	1,  // 10: lift.payment.v1.HoldPromotionRequest.booking:type_name -> lift.payment.v1.PromotionBooking
-	1,  // 11: lift.payment.v1.RecheckPromotionRequest.booking:type_name -> lift.payment.v1.PromotionBooking
-	4,  // 12: lift.payment.v1.GetPromotionRedemptionResponse.redemption:type_name -> lift.payment.v1.PromotionRedemption
-	3,  // 13: lift.payment.v1.GetPromotionRedemptionResponse.terms:type_name -> lift.payment.v1.AppliedPromotion
-	5,  // 14: lift.payment.v1.QuotePromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
-	5,  // 15: lift.payment.v1.HoldPromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
-	5,  // 16: lift.payment.v1.FinalizePromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
-	5,  // 17: lift.payment.v1.ReleasePromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
-	5,  // 18: lift.payment.v1.RecheckPromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
-	5,  // 19: lift.payment.v1.RefundPromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
-	24, // 20: lift.payment.v1.PromotionOffer.end_time:type_name -> google.protobuf.Timestamp
-	24, // 21: lift.payment.v1.PromotionOffer.state_since:type_name -> google.protobuf.Timestamp
-	22, // 22: lift.payment.v1.ListPromotionOffersResponse.offers:type_name -> lift.payment.v1.PromotionOffer
-	7,  // 23: lift.payment.v1.PromotionService.QuotePromotion:input_type -> lift.payment.v1.QuotePromotionRequest
-	8,  // 24: lift.payment.v1.PromotionService.HoldPromotion:input_type -> lift.payment.v1.HoldPromotionRequest
-	9,  // 25: lift.payment.v1.PromotionService.FinalizePromotion:input_type -> lift.payment.v1.FinalizePromotionRequest
-	10, // 26: lift.payment.v1.PromotionService.ReleasePromotion:input_type -> lift.payment.v1.ReleasePromotionRequest
-	11, // 27: lift.payment.v1.PromotionService.RecheckPromotion:input_type -> lift.payment.v1.RecheckPromotionRequest
-	12, // 28: lift.payment.v1.PromotionService.RefundPromotion:input_type -> lift.payment.v1.RefundPromotionRequest
-	13, // 29: lift.payment.v1.PromotionService.GetPromotionRedemption:input_type -> lift.payment.v1.GetPromotionRedemptionRequest
-	21, // 30: lift.payment.v1.PromotionService.ListPromotionOffers:input_type -> lift.payment.v1.ListPromotionOffersRequest
-	15, // 31: lift.payment.v1.PromotionService.QuotePromotion:output_type -> lift.payment.v1.QuotePromotionResponse
-	16, // 32: lift.payment.v1.PromotionService.HoldPromotion:output_type -> lift.payment.v1.HoldPromotionResponse
-	17, // 33: lift.payment.v1.PromotionService.FinalizePromotion:output_type -> lift.payment.v1.FinalizePromotionResponse
-	18, // 34: lift.payment.v1.PromotionService.ReleasePromotion:output_type -> lift.payment.v1.ReleasePromotionResponse
-	19, // 35: lift.payment.v1.PromotionService.RecheckPromotion:output_type -> lift.payment.v1.RecheckPromotionResponse
-	20, // 36: lift.payment.v1.PromotionService.RefundPromotion:output_type -> lift.payment.v1.RefundPromotionResponse
-	14, // 37: lift.payment.v1.PromotionService.GetPromotionRedemption:output_type -> lift.payment.v1.GetPromotionRedemptionResponse
-	23, // 38: lift.payment.v1.PromotionService.ListPromotionOffers:output_type -> lift.payment.v1.ListPromotionOffersResponse
-	31, // [31:39] is the sub-list for method output_type
-	23, // [23:31] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	22, // 4: lift.payment.v1.AppliedPromotion.conditions:type_name -> lift.payment.v1.PromotionOffer
+	3,  // 5: lift.payment.v1.PromotionPrice.applied:type_name -> lift.payment.v1.AppliedPromotion
+	2,  // 6: lift.payment.v1.PromotionPrice.code_refusal:type_name -> lift.payment.v1.PromotionReason
+	4,  // 7: lift.payment.v1.PromotionPrice.redemption:type_name -> lift.payment.v1.PromotionRedemption
+	6,  // 8: lift.payment.v1.PromotionPrice.offer_note:type_name -> lift.payment.v1.PromotionOfferNote
+	2,  // 9: lift.payment.v1.PromotionOfferNote.reason:type_name -> lift.payment.v1.PromotionReason
+	1,  // 10: lift.payment.v1.QuotePromotionRequest.booking:type_name -> lift.payment.v1.PromotionBooking
+	1,  // 11: lift.payment.v1.HoldPromotionRequest.booking:type_name -> lift.payment.v1.PromotionBooking
+	1,  // 12: lift.payment.v1.RecheckPromotionRequest.booking:type_name -> lift.payment.v1.PromotionBooking
+	4,  // 13: lift.payment.v1.GetPromotionRedemptionResponse.redemption:type_name -> lift.payment.v1.PromotionRedemption
+	3,  // 14: lift.payment.v1.GetPromotionRedemptionResponse.terms:type_name -> lift.payment.v1.AppliedPromotion
+	5,  // 15: lift.payment.v1.QuotePromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
+	5,  // 16: lift.payment.v1.HoldPromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
+	5,  // 17: lift.payment.v1.FinalizePromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
+	5,  // 18: lift.payment.v1.ReleasePromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
+	5,  // 19: lift.payment.v1.RecheckPromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
+	5,  // 20: lift.payment.v1.RefundPromotionResponse.price:type_name -> lift.payment.v1.PromotionPrice
+	24, // 21: lift.payment.v1.PromotionOffer.end_time:type_name -> google.protobuf.Timestamp
+	24, // 22: lift.payment.v1.PromotionOffer.state_since:type_name -> google.protobuf.Timestamp
+	24, // 23: lift.payment.v1.PromotionOffer.start_time:type_name -> google.protobuf.Timestamp
+	22, // 24: lift.payment.v1.ListPromotionOffersResponse.offers:type_name -> lift.payment.v1.PromotionOffer
+	7,  // 25: lift.payment.v1.PromotionService.QuotePromotion:input_type -> lift.payment.v1.QuotePromotionRequest
+	8,  // 26: lift.payment.v1.PromotionService.HoldPromotion:input_type -> lift.payment.v1.HoldPromotionRequest
+	9,  // 27: lift.payment.v1.PromotionService.FinalizePromotion:input_type -> lift.payment.v1.FinalizePromotionRequest
+	10, // 28: lift.payment.v1.PromotionService.ReleasePromotion:input_type -> lift.payment.v1.ReleasePromotionRequest
+	11, // 29: lift.payment.v1.PromotionService.RecheckPromotion:input_type -> lift.payment.v1.RecheckPromotionRequest
+	12, // 30: lift.payment.v1.PromotionService.RefundPromotion:input_type -> lift.payment.v1.RefundPromotionRequest
+	13, // 31: lift.payment.v1.PromotionService.GetPromotionRedemption:input_type -> lift.payment.v1.GetPromotionRedemptionRequest
+	21, // 32: lift.payment.v1.PromotionService.ListPromotionOffers:input_type -> lift.payment.v1.ListPromotionOffersRequest
+	15, // 33: lift.payment.v1.PromotionService.QuotePromotion:output_type -> lift.payment.v1.QuotePromotionResponse
+	16, // 34: lift.payment.v1.PromotionService.HoldPromotion:output_type -> lift.payment.v1.HoldPromotionResponse
+	17, // 35: lift.payment.v1.PromotionService.FinalizePromotion:output_type -> lift.payment.v1.FinalizePromotionResponse
+	18, // 36: lift.payment.v1.PromotionService.ReleasePromotion:output_type -> lift.payment.v1.ReleasePromotionResponse
+	19, // 37: lift.payment.v1.PromotionService.RecheckPromotion:output_type -> lift.payment.v1.RecheckPromotionResponse
+	20, // 38: lift.payment.v1.PromotionService.RefundPromotion:output_type -> lift.payment.v1.RefundPromotionResponse
+	14, // 39: lift.payment.v1.PromotionService.GetPromotionRedemption:output_type -> lift.payment.v1.GetPromotionRedemptionResponse
+	23, // 40: lift.payment.v1.PromotionService.ListPromotionOffers:output_type -> lift.payment.v1.ListPromotionOffersResponse
+	33, // [33:41] is the sub-list for method output_type
+	25, // [25:33] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_payment_v1_promotion_proto_init() }

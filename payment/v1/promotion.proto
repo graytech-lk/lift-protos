@@ -65,6 +65,10 @@ message AppliedPromotion {
   int32 cap_per_booking = 8;  // 0 = no cap
   double discount = 9;        // this booking's saving
   double max_discount = 10;   // the most it could save if the fare rises
+  // LIFT-2622: the campaign's conditions, shaped like an offers-list entry,
+  // so the customer app can show them for any applied code (one that isn't
+  // in the offers list too).
+  PromotionOffer conditions = 11;
 }
 
 message PromotionRedemption {
@@ -222,6 +226,12 @@ message PromotionOffer {
   // LIFT-2557: the ride types (service sub-category ids) it is limited to;
   // empty = every ride type.
   repeated string vehicle_categories = 21;
+  // LIFT-2622: what the customer app's conditions sheet shows on top.
+  google.protobuf.Timestamp start_time = 22;
+  // Uses allowed per customer; 0 = no per-customer limit.
+  int32 max_uses_per_customer = 23;
+  // Only the campaign's approved customers can use it.
+  bool approved_customers_only = 24;
 }
 
 message ListPromotionOffersResponse {
