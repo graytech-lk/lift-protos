@@ -174,6 +174,28 @@ message ApplyFleetPaymentResponse {
   repeated FleetPaymentAllocation allocations = 1;
 }
 
+// LeaveFleetRequest turns a fleet driver into a personal driver (LIFT-2578).
+// Their settlement balance (credit_amount - credit_deposit_amount, either
+// sign) moves to the fleet owner, and they start at 0: the fleet's trips are
+// the fleet's to settle with LIFT.
+message LeaveFleetRequest {
+  string user_id = 1;
+  // The fleet the caller checked; FailedPrecondition when the driver is no
+  // longer in it. Empty skips the check.
+  string expected_fleet_id = 2;
+}
+
+message LeaveFleetResponse {
+  // False when the driver was already a personal driver: nothing moved.
+  bool changed = 1;
+  string owner_user_id = 2;
+  // What moved to the owner: credit_amount - credit_deposit_amount of the
+  // driver before leaving. Positive means the driver owed LIFT.
+  double balance_moved = 3;
+  // The owner's balance after the move.
+  double owner_balance_after = 4;
+}
+
 service ServiceProviderService {
   rpc GetServiceProviderById(GetServiceProviderByIdRequest) returns (GetServiceProviderByIdResponse);
   rpc GetServiceProviderByPhoneNumber(GetServiceProviderByPhoneNumberRequest) returns (GetServiceProviderByPhoneNumberResponse);
@@ -187,6 +209,11 @@ service ServiceProviderService {
   // transaction. NotFound for an unknown owner, FailedPrecondition when the
   // user isn't a fleet owner.
   rpc ApplyFleetPayment(ApplyFleetPaymentRequest) returns (ApplyFleetPaymentResponse);
+  // Makes a fleet driver personal and moves their settlement balance to the
+  // fleet owner, in one transaction. Already personal: changed=false.
+  // NotFound for an unknown user, FailedPrecondition when they are neither a
+  // fleet driver nor personal, or not in expected_fleet_id.
+  rpc LeaveFleet(LeaveFleetRequest) returns (LeaveFleetResponse);
 }
 
 
