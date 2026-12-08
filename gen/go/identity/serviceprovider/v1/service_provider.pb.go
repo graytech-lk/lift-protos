@@ -1529,6 +1529,136 @@ func (x *ApplyFleetPaymentResponse) GetAllocations() []*FleetPaymentAllocation {
 	return nil
 }
 
+// LeaveFleetRequest turns a fleet driver into a personal driver (LIFT-2578).
+// Their settlement balance (credit_amount - credit_deposit_amount, either
+// sign) moves to the fleet owner, and they start at 0: the fleet's trips are
+// the fleet's to settle with LIFT.
+type LeaveFleetRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	UserId string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	// The fleet the caller checked; FailedPrecondition when the driver is no
+	// longer in it. Empty skips the check.
+	ExpectedFleetId string `protobuf:"bytes,2,opt,name=expected_fleet_id,json=expectedFleetId,proto3" json:"expected_fleet_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *LeaveFleetRequest) Reset() {
+	*x = LeaveFleetRequest{}
+	mi := &file_identity_serviceprovider_v1_service_provider_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LeaveFleetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LeaveFleetRequest) ProtoMessage() {}
+
+func (x *LeaveFleetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_serviceprovider_v1_service_provider_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LeaveFleetRequest.ProtoReflect.Descriptor instead.
+func (*LeaveFleetRequest) Descriptor() ([]byte, []int) {
+	return file_identity_serviceprovider_v1_service_provider_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *LeaveFleetRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *LeaveFleetRequest) GetExpectedFleetId() string {
+	if x != nil {
+		return x.ExpectedFleetId
+	}
+	return ""
+}
+
+type LeaveFleetResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// False when the driver was already a personal driver: nothing moved.
+	Changed     bool   `protobuf:"varint,1,opt,name=changed,proto3" json:"changed,omitempty"`
+	OwnerUserId string `protobuf:"bytes,2,opt,name=owner_user_id,json=ownerUserId,proto3" json:"owner_user_id,omitempty"`
+	// What moved to the owner: credit_amount - credit_deposit_amount of the
+	// driver before leaving. Positive means the driver owed LIFT.
+	BalanceMoved float64 `protobuf:"fixed64,3,opt,name=balance_moved,json=balanceMoved,proto3" json:"balance_moved,omitempty"`
+	// The owner's balance after the move.
+	OwnerBalanceAfter float64 `protobuf:"fixed64,4,opt,name=owner_balance_after,json=ownerBalanceAfter,proto3" json:"owner_balance_after,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *LeaveFleetResponse) Reset() {
+	*x = LeaveFleetResponse{}
+	mi := &file_identity_serviceprovider_v1_service_provider_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LeaveFleetResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LeaveFleetResponse) ProtoMessage() {}
+
+func (x *LeaveFleetResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_serviceprovider_v1_service_provider_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LeaveFleetResponse.ProtoReflect.Descriptor instead.
+func (*LeaveFleetResponse) Descriptor() ([]byte, []int) {
+	return file_identity_serviceprovider_v1_service_provider_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *LeaveFleetResponse) GetChanged() bool {
+	if x != nil {
+		return x.Changed
+	}
+	return false
+}
+
+func (x *LeaveFleetResponse) GetOwnerUserId() string {
+	if x != nil {
+		return x.OwnerUserId
+	}
+	return ""
+}
+
+func (x *LeaveFleetResponse) GetBalanceMoved() float64 {
+	if x != nil {
+		return x.BalanceMoved
+	}
+	return 0
+}
+
+func (x *LeaveFleetResponse) GetOwnerBalanceAfter() float64 {
+	if x != nil {
+		return x.OwnerBalanceAfter
+	}
+	return 0
+}
+
 var File_identity_serviceprovider_v1_service_provider_proto protoreflect.FileDescriptor
 
 const file_identity_serviceprovider_v1_service_provider_proto_rawDesc = "" +
@@ -1670,7 +1800,15 @@ const file_identity_serviceprovider_v1_service_provider_proto_rawDesc = "" +
 	"\x06amount\x18\x03 \x01(\x01R\x06amount\x12#\n" +
 	"\rbalance_after\x18\x04 \x01(\x01R\fbalanceAfter\"w\n" +
 	"\x19ApplyFleetPaymentResponse\x12Z\n" +
-	"\vallocations\x18\x01 \x03(\v28.lift.identity.serviceprovider.v1.FleetPaymentAllocationR\vallocations2\xd8\b\n" +
+	"\vallocations\x18\x01 \x03(\v28.lift.identity.serviceprovider.v1.FleetPaymentAllocationR\vallocations\"X\n" +
+	"\x11LeaveFleetRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12*\n" +
+	"\x11expected_fleet_id\x18\x02 \x01(\tR\x0fexpectedFleetId\"\xa7\x01\n" +
+	"\x12LeaveFleetResponse\x12\x18\n" +
+	"\achanged\x18\x01 \x01(\bR\achanged\x12\"\n" +
+	"\rowner_user_id\x18\x02 \x01(\tR\vownerUserId\x12#\n" +
+	"\rbalance_moved\x18\x03 \x01(\x01R\fbalanceMoved\x12.\n" +
+	"\x13owner_balance_after\x18\x04 \x01(\x01R\x11ownerBalanceAfter2\xd1\t\n" +
 	"\x16ServiceProviderService\x12\x9b\x01\n" +
 	"\x16GetServiceProviderById\x12?.lift.identity.serviceprovider.v1.GetServiceProviderByIdRequest\x1a@.lift.identity.serviceprovider.v1.GetServiceProviderByIdResponse\x12\xb6\x01\n" +
 	"\x1fGetServiceProviderByPhoneNumber\x12H.lift.identity.serviceprovider.v1.GetServiceProviderByPhoneNumberRequest\x1aI.lift.identity.serviceprovider.v1.GetServiceProviderByPhoneNumberResponse\x12\x95\x01\n" +
@@ -1678,7 +1816,9 @@ const file_identity_serviceprovider_v1_service_provider_proto_rawDesc = "" +
 	"\x15UpdateServiceProvider\x12>.lift.identity.serviceprovider.v1.UpdateServiceProviderRequest\x1a?.lift.identity.serviceprovider.v1.UpdateServiceProviderResponse\x12\x92\x01\n" +
 	"\x13UpdateCreditDeposit\x12<.lift.identity.serviceprovider.v1.UpdateCreditDepositRequest\x1a=.lift.identity.serviceprovider.v1.UpdateCreditDepositResponse\x12\x8f\x01\n" +
 	"\x12UpdateCreditAmount\x12;.lift.identity.serviceprovider.v1.UpdateCreditAmountRequest\x1a<.lift.identity.serviceprovider.v1.UpdateCreditAmountResponse\x12\x8c\x01\n" +
-	"\x11ApplyFleetPayment\x12:.lift.identity.serviceprovider.v1.ApplyFleetPaymentRequest\x1a;.lift.identity.serviceprovider.v1.ApplyFleetPaymentResponseBYZWgithub.com/graytech-lk/lift-protos/gen/go/identity/serviceprovider/v1;serviceproviderv1b\x06proto3"
+	"\x11ApplyFleetPayment\x12:.lift.identity.serviceprovider.v1.ApplyFleetPaymentRequest\x1a;.lift.identity.serviceprovider.v1.ApplyFleetPaymentResponse\x12w\n" +
+	"\n" +
+	"LeaveFleet\x123.lift.identity.serviceprovider.v1.LeaveFleetRequest\x1a4.lift.identity.serviceprovider.v1.LeaveFleetResponseBYZWgithub.com/graytech-lk/lift-protos/gen/go/identity/serviceprovider/v1;serviceproviderv1b\x06proto3"
 
 var (
 	file_identity_serviceprovider_v1_service_provider_proto_rawDescOnce sync.Once
@@ -1692,7 +1832,7 @@ func file_identity_serviceprovider_v1_service_provider_proto_rawDescGZIP() []byt
 	return file_identity_serviceprovider_v1_service_provider_proto_rawDescData
 }
 
-var file_identity_serviceprovider_v1_service_provider_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_identity_serviceprovider_v1_service_provider_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_identity_serviceprovider_v1_service_provider_proto_goTypes = []any{
 	(*GetServiceProviderByIdRequest)(nil),           // 0: lift.identity.serviceprovider.v1.GetServiceProviderByIdRequest
 	(*GetServiceProviderByPhoneNumberRequest)(nil),  // 1: lift.identity.serviceprovider.v1.GetServiceProviderByPhoneNumberRequest
@@ -1714,23 +1854,25 @@ var file_identity_serviceprovider_v1_service_provider_proto_goTypes = []any{
 	(*ApplyFleetPaymentRequest)(nil),                // 17: lift.identity.serviceprovider.v1.ApplyFleetPaymentRequest
 	(*FleetPaymentAllocation)(nil),                  // 18: lift.identity.serviceprovider.v1.FleetPaymentAllocation
 	(*ApplyFleetPaymentResponse)(nil),               // 19: lift.identity.serviceprovider.v1.ApplyFleetPaymentResponse
-	nil,                                             // 20: lift.identity.serviceprovider.v1.UserServiceProvider.ServiceRequestDetailsEntry
-	nil,                                             // 21: lift.identity.serviceprovider.v1.UserServiceProvider.FleetServiceRequestDetailsEntry
-	nil,                                             // 22: lift.identity.serviceprovider.v1.UserServiceProvider.FleetCompanySharesEntry
-	(*timestamppb.Timestamp)(nil),                   // 23: google.protobuf.Timestamp
+	(*LeaveFleetRequest)(nil),                       // 20: lift.identity.serviceprovider.v1.LeaveFleetRequest
+	(*LeaveFleetResponse)(nil),                      // 21: lift.identity.serviceprovider.v1.LeaveFleetResponse
+	nil,                                             // 22: lift.identity.serviceprovider.v1.UserServiceProvider.ServiceRequestDetailsEntry
+	nil,                                             // 23: lift.identity.serviceprovider.v1.UserServiceProvider.FleetServiceRequestDetailsEntry
+	nil,                                             // 24: lift.identity.serviceprovider.v1.UserServiceProvider.FleetCompanySharesEntry
+	(*timestamppb.Timestamp)(nil),                   // 25: google.protobuf.Timestamp
 }
 var file_identity_serviceprovider_v1_service_provider_proto_depIdxs = []int32{
-	23, // 0: lift.identity.serviceprovider.v1.ServiceProviderRequestDetails.last_updated:type_name -> google.protobuf.Timestamp
-	23, // 1: lift.identity.serviceprovider.v1.ServiceProviderRequestDetails.last_update_locked:type_name -> google.protobuf.Timestamp
+	25, // 0: lift.identity.serviceprovider.v1.ServiceProviderRequestDetails.last_updated:type_name -> google.protobuf.Timestamp
+	25, // 1: lift.identity.serviceprovider.v1.ServiceProviderRequestDetails.last_update_locked:type_name -> google.protobuf.Timestamp
 	2,  // 2: lift.identity.serviceprovider.v1.UserServiceProvider.drivers_license:type_name -> lift.identity.serviceprovider.v1.DriversLicense
 	3,  // 3: lift.identity.serviceprovider.v1.UserServiceProvider.documents:type_name -> lift.identity.serviceprovider.v1.ServiceProviderDocuments
 	4,  // 4: lift.identity.serviceprovider.v1.UserServiceProvider.payment_parameters:type_name -> lift.identity.serviceprovider.v1.ServiceProviderPaymentParams
-	23, // 5: lift.identity.serviceprovider.v1.UserServiceProvider.created_time:type_name -> google.protobuf.Timestamp
-	23, // 6: lift.identity.serviceprovider.v1.UserServiceProvider.updated_time:type_name -> google.protobuf.Timestamp
-	23, // 7: lift.identity.serviceprovider.v1.UserServiceProvider.last_active_hire_end_time:type_name -> google.protobuf.Timestamp
-	20, // 8: lift.identity.serviceprovider.v1.UserServiceProvider.service_request_details:type_name -> lift.identity.serviceprovider.v1.UserServiceProvider.ServiceRequestDetailsEntry
-	21, // 9: lift.identity.serviceprovider.v1.UserServiceProvider.fleet_service_request_details:type_name -> lift.identity.serviceprovider.v1.UserServiceProvider.FleetServiceRequestDetailsEntry
-	22, // 10: lift.identity.serviceprovider.v1.UserServiceProvider.fleet_company_shares:type_name -> lift.identity.serviceprovider.v1.UserServiceProvider.FleetCompanySharesEntry
+	25, // 5: lift.identity.serviceprovider.v1.UserServiceProvider.created_time:type_name -> google.protobuf.Timestamp
+	25, // 6: lift.identity.serviceprovider.v1.UserServiceProvider.updated_time:type_name -> google.protobuf.Timestamp
+	25, // 7: lift.identity.serviceprovider.v1.UserServiceProvider.last_active_hire_end_time:type_name -> google.protobuf.Timestamp
+	22, // 8: lift.identity.serviceprovider.v1.UserServiceProvider.service_request_details:type_name -> lift.identity.serviceprovider.v1.UserServiceProvider.ServiceRequestDetailsEntry
+	23, // 9: lift.identity.serviceprovider.v1.UserServiceProvider.fleet_service_request_details:type_name -> lift.identity.serviceprovider.v1.UserServiceProvider.FleetServiceRequestDetailsEntry
+	24, // 10: lift.identity.serviceprovider.v1.UserServiceProvider.fleet_company_shares:type_name -> lift.identity.serviceprovider.v1.UserServiceProvider.FleetCompanySharesEntry
 	6,  // 11: lift.identity.serviceprovider.v1.GetServiceProviderByIdResponse.service_provider:type_name -> lift.identity.serviceprovider.v1.UserServiceProvider
 	6,  // 12: lift.identity.serviceprovider.v1.GetServiceProviderByPhoneNumberResponse.service_provider:type_name -> lift.identity.serviceprovider.v1.UserServiceProvider
 	6,  // 13: lift.identity.serviceprovider.v1.ListServiceProvidersResponse.service_providers:type_name -> lift.identity.serviceprovider.v1.UserServiceProvider
@@ -1745,15 +1887,17 @@ var file_identity_serviceprovider_v1_service_provider_proto_depIdxs = []int32{
 	13, // 22: lift.identity.serviceprovider.v1.ServiceProviderService.UpdateCreditDeposit:input_type -> lift.identity.serviceprovider.v1.UpdateCreditDepositRequest
 	15, // 23: lift.identity.serviceprovider.v1.ServiceProviderService.UpdateCreditAmount:input_type -> lift.identity.serviceprovider.v1.UpdateCreditAmountRequest
 	17, // 24: lift.identity.serviceprovider.v1.ServiceProviderService.ApplyFleetPayment:input_type -> lift.identity.serviceprovider.v1.ApplyFleetPaymentRequest
-	7,  // 25: lift.identity.serviceprovider.v1.ServiceProviderService.GetServiceProviderById:output_type -> lift.identity.serviceprovider.v1.GetServiceProviderByIdResponse
-	8,  // 26: lift.identity.serviceprovider.v1.ServiceProviderService.GetServiceProviderByPhoneNumber:output_type -> lift.identity.serviceprovider.v1.GetServiceProviderByPhoneNumberResponse
-	10, // 27: lift.identity.serviceprovider.v1.ServiceProviderService.ListServiceProviders:output_type -> lift.identity.serviceprovider.v1.ListServiceProvidersResponse
-	12, // 28: lift.identity.serviceprovider.v1.ServiceProviderService.UpdateServiceProvider:output_type -> lift.identity.serviceprovider.v1.UpdateServiceProviderResponse
-	14, // 29: lift.identity.serviceprovider.v1.ServiceProviderService.UpdateCreditDeposit:output_type -> lift.identity.serviceprovider.v1.UpdateCreditDepositResponse
-	16, // 30: lift.identity.serviceprovider.v1.ServiceProviderService.UpdateCreditAmount:output_type -> lift.identity.serviceprovider.v1.UpdateCreditAmountResponse
-	19, // 31: lift.identity.serviceprovider.v1.ServiceProviderService.ApplyFleetPayment:output_type -> lift.identity.serviceprovider.v1.ApplyFleetPaymentResponse
-	25, // [25:32] is the sub-list for method output_type
-	18, // [18:25] is the sub-list for method input_type
+	20, // 25: lift.identity.serviceprovider.v1.ServiceProviderService.LeaveFleet:input_type -> lift.identity.serviceprovider.v1.LeaveFleetRequest
+	7,  // 26: lift.identity.serviceprovider.v1.ServiceProviderService.GetServiceProviderById:output_type -> lift.identity.serviceprovider.v1.GetServiceProviderByIdResponse
+	8,  // 27: lift.identity.serviceprovider.v1.ServiceProviderService.GetServiceProviderByPhoneNumber:output_type -> lift.identity.serviceprovider.v1.GetServiceProviderByPhoneNumberResponse
+	10, // 28: lift.identity.serviceprovider.v1.ServiceProviderService.ListServiceProviders:output_type -> lift.identity.serviceprovider.v1.ListServiceProvidersResponse
+	12, // 29: lift.identity.serviceprovider.v1.ServiceProviderService.UpdateServiceProvider:output_type -> lift.identity.serviceprovider.v1.UpdateServiceProviderResponse
+	14, // 30: lift.identity.serviceprovider.v1.ServiceProviderService.UpdateCreditDeposit:output_type -> lift.identity.serviceprovider.v1.UpdateCreditDepositResponse
+	16, // 31: lift.identity.serviceprovider.v1.ServiceProviderService.UpdateCreditAmount:output_type -> lift.identity.serviceprovider.v1.UpdateCreditAmountResponse
+	19, // 32: lift.identity.serviceprovider.v1.ServiceProviderService.ApplyFleetPayment:output_type -> lift.identity.serviceprovider.v1.ApplyFleetPaymentResponse
+	21, // 33: lift.identity.serviceprovider.v1.ServiceProviderService.LeaveFleet:output_type -> lift.identity.serviceprovider.v1.LeaveFleetResponse
+	26, // [26:34] is the sub-list for method output_type
+	18, // [18:26] is the sub-list for method input_type
 	18, // [18:18] is the sub-list for extension type_name
 	18, // [18:18] is the sub-list for extension extendee
 	0,  // [0:18] is the sub-list for field type_name
@@ -1770,7 +1914,7 @@ func file_identity_serviceprovider_v1_service_provider_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_identity_serviceprovider_v1_service_provider_proto_rawDesc), len(file_identity_serviceprovider_v1_service_provider_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   23,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
