@@ -866,8 +866,12 @@ type FinalizePromotionRequest struct {
 	// code_refusal says why.
 	Dropoff         *PromotionLatLng `protobuf:"bytes,4,opt,name=dropoff,proto3" json:"dropoff,omitempty"`
 	RouteDistanceKm float64          `protobuf:"fixed64,5,opt,name=route_distance_km,json=routeDistanceKm,proto3" json:"route_distance_km,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// LIFT-2634: the customer's completed rides other than this trip. A
+	// first-ride offer is released with no discount when it is above 0 (the
+	// customer's first ride was another trip). 0 when unknown.
+	CompletedRides int32 `protobuf:"varint,6,opt,name=completed_rides,json=completedRides,proto3" json:"completed_rides,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *FinalizePromotionRequest) Reset() {
@@ -931,6 +935,13 @@ func (x *FinalizePromotionRequest) GetDropoff() *PromotionLatLng {
 func (x *FinalizePromotionRequest) GetRouteDistanceKm() float64 {
 	if x != nil {
 		return x.RouteDistanceKm
+	}
+	return 0
+}
+
+func (x *FinalizePromotionRequest) GetCompletedRides() int32 {
+	if x != nil {
+		return x.CompletedRides
 	}
 	return 0
 }
@@ -1905,13 +1916,14 @@ const file_payment_v1_promotion_proto_rawDesc = "" +
 	"\x12service_request_id\x18\x01 \x01(\tR\x10serviceRequestId\x12;\n" +
 	"\abooking\x18\x02 \x01(\v2!.lift.payment.v1.PromotionBookingR\abooking\x12\x1d\n" +
 	"\n" +
-	"promo_code\x18\x03 \x01(\tR\tpromoCode\"\xf8\x01\n" +
+	"promo_code\x18\x03 \x01(\tR\tpromoCode\"\xa1\x02\n" +
 	"\x18FinalizePromotionRequest\x12,\n" +
 	"\x12service_request_id\x18\x01 \x01(\tR\x10serviceRequestId\x12\x1b\n" +
 	"\tride_fare\x18\x02 \x01(\x01R\brideFare\x12)\n" +
 	"\x10excluded_charges\x18\x03 \x01(\x01R\x0fexcludedCharges\x12:\n" +
 	"\adropoff\x18\x04 \x01(\v2 .lift.payment.v1.PromotionLatLngR\adropoff\x12*\n" +
-	"\x11route_distance_km\x18\x05 \x01(\x01R\x0frouteDistanceKm\"_\n" +
+	"\x11route_distance_km\x18\x05 \x01(\x01R\x0frouteDistanceKm\x12'\n" +
+	"\x0fcompleted_rides\x18\x06 \x01(\x05R\x0ecompletedRides\"_\n" +
 	"\x17ReleasePromotionRequest\x12,\n" +
 	"\x12service_request_id\x18\x01 \x01(\tR\x10serviceRequestId\x12\x16\n" +
 	"\x06reason\x18\x02 \x01(\tR\x06reason\"\xbb\x01\n" +

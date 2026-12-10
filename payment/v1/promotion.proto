@@ -142,6 +142,10 @@ message FinalizePromotionRequest {
   // code_refusal says why.
   PromotionLatLng dropoff = 4;
   double route_distance_km = 5;
+  // LIFT-2634: the customer's completed rides other than this trip. A
+  // first-ride offer is released with no discount when it is above 0 (the
+  // customer's first ride was another trip). 0 when unknown.
+  int32 completed_rides = 6;
 }
 
 message ReleasePromotionRequest {
