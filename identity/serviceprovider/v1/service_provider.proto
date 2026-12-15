@@ -143,10 +143,16 @@ message UpdateCreditDepositResponse {
 message UpdateCreditAmountRequest {
   string user_id = 1;
   double delta = 2;  // amount applied to the service provider's credit_amount
+  // Optional. A delta sent again with the same key is applied once
+  // (LIFT-2450: a complaint's Change Recovery must never charge a driver
+  // twice on a retry). Empty keeps the old behaviour: every call applies.
+  string idempotency_key = 3;
 }
 
 message UpdateCreditAmountResponse {
   double credit_amount = 1;  // resulting balance after the update
+  // True when idempotency_key was seen before and nothing changed this time.
+  bool already_applied = 2;
 }
 
 // ApplyFleetPaymentRequest spreads one manual payment recorded for a fleet

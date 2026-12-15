@@ -1247,11 +1247,15 @@ func (x *UpdateCreditDepositResponse) GetCreditDepositAmount() float64 {
 }
 
 type UpdateCreditAmountRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Delta         float64                `protobuf:"fixed64,2,opt,name=delta,proto3" json:"delta,omitempty"` // amount applied to the service provider's credit_amount
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	UserId string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Delta  float64                `protobuf:"fixed64,2,opt,name=delta,proto3" json:"delta,omitempty"` // amount applied to the service provider's credit_amount
+	// Optional. A delta sent again with the same key is applied once
+	// (LIFT-2450: a complaint's Change Recovery must never charge a driver
+	// twice on a retry). Empty keeps the old behaviour: every call applies.
+	IdempotencyKey string `protobuf:"bytes,3,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *UpdateCreditAmountRequest) Reset() {
@@ -1298,11 +1302,20 @@ func (x *UpdateCreditAmountRequest) GetDelta() float64 {
 	return 0
 }
 
+func (x *UpdateCreditAmountRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
 type UpdateCreditAmountResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	CreditAmount  float64                `protobuf:"fixed64,1,opt,name=credit_amount,json=creditAmount,proto3" json:"credit_amount,omitempty"` // resulting balance after the update
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	CreditAmount float64                `protobuf:"fixed64,1,opt,name=credit_amount,json=creditAmount,proto3" json:"credit_amount,omitempty"` // resulting balance after the update
+	// True when idempotency_key was seen before and nothing changed this time.
+	AlreadyApplied bool `protobuf:"varint,2,opt,name=already_applied,json=alreadyApplied,proto3" json:"already_applied,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *UpdateCreditAmountResponse) Reset() {
@@ -1340,6 +1353,13 @@ func (x *UpdateCreditAmountResponse) GetCreditAmount() float64 {
 		return x.CreditAmount
 	}
 	return 0
+}
+
+func (x *UpdateCreditAmountResponse) GetAlreadyApplied() bool {
+	if x != nil {
+		return x.AlreadyApplied
+	}
+	return false
 }
 
 // ApplyFleetPaymentRequest spreads one manual payment recorded for a fleet
@@ -1783,12 +1803,14 @@ const file_identity_serviceprovider_v1_service_provider_proto_rawDesc = "" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x14\n" +
 	"\x05delta\x18\x02 \x01(\x01R\x05delta\"Q\n" +
 	"\x1bUpdateCreditDepositResponse\x122\n" +
-	"\x15credit_deposit_amount\x18\x01 \x01(\x01R\x13creditDepositAmount\"J\n" +
+	"\x15credit_deposit_amount\x18\x01 \x01(\x01R\x13creditDepositAmount\"s\n" +
 	"\x19UpdateCreditAmountRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x14\n" +
-	"\x05delta\x18\x02 \x01(\x01R\x05delta\"A\n" +
+	"\x05delta\x18\x02 \x01(\x01R\x05delta\x12'\n" +
+	"\x0fidempotency_key\x18\x03 \x01(\tR\x0eidempotencyKey\"j\n" +
 	"\x1aUpdateCreditAmountResponse\x12#\n" +
-	"\rcredit_amount\x18\x01 \x01(\x01R\fcreditAmount\"\x8d\x01\n" +
+	"\rcredit_amount\x18\x01 \x01(\x01R\fcreditAmount\x12'\n" +
+	"\x0falready_applied\x18\x02 \x01(\bR\x0ealreadyApplied\"\x8d\x01\n" +
 	"\x18ApplyFleetPaymentRequest\x12\"\n" +
 	"\rowner_user_id\x18\x01 \x01(\tR\vownerUserId\x12\x16\n" +
 	"\x06amount\x18\x02 \x01(\x01R\x06amount\x12\x1c\n" +
