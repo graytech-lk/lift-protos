@@ -1,0 +1,279 @@
+syntax = "proto3";
+
+package lift.payment.v1;
+
+option go_package = "github.com/graytech-lk/lift-protos/gen/go/payment/v1;paymentv1";
+
+import "google/protobuf/timestamp.proto";
+
+// The customer wallet (LIFT-2450). One signed balance per customer, in cents:
+// above zero is LIFT Cash the customer can spend, below zero is an amount the
+// customer owes LIFT. The balance changes only by appending a ledger entry.
+// Entries are never edited or deleted; a mistake is corrected by a reversal.
+message CustomerWallet {
+  string customer_id = 1;
+  // Signed. Above zero is LIFT Cash, below zero is outstanding.
+  int64 balance_cents = 2;
+  string currency = 3;
+  // The customer's saved choice for the "Use LIFT Cash on rides" toggle.
+  bool lift_cash_enabled = 4;
+  // True when the balance is at or below minus the block limit. Cash and card
+  // bookings are refused until it is cleared.
+  bool blocked = 5;
+  // Part of the outstanding amount that comes from proved driver reports and
+  // is collected with the customer's next cash or card hire.
+  int64 open_charges_cents = 6;
+  google.protobuf.Timestamp updated_time = 7;
+  // The block limit used for `blocked`, as a positive number of cents.
+  int64 block_limit_cents = 8;
+}
+
+// One line of the wallet ledger.
+message CustomerWalletEntry {
+  string entry_id = 1;
+  string customer_id = 2;
+  // Signed. Above zero raises the balance.
+  int64 amount_cents = 3;
+  // lift_cash_payment, complaint_credit, complaint_debit, manual_credit,
+  // manual_debit, card_payment, charge_collected, reversal.
+  string entry_type = 4;
+  // posted or reversed.
+  string status = 5;
+  // trip, complaint, adjustment, card_payment.
+  string reference_type = 6;
+  string reference_id = 7;
+  string idempotency_key = 8;
+  int64 balance_after_cents = 9;
+  // system, admin, customer.
+  string actor_type = 10;
+  string actor_id = 11;
+  string approved_by = 12;
+  // The entry this one reverses. Set on reversal entries only.
+  string reversal_of = 13;
+  string note = 14;
+  google.protobuf.Timestamp created_time = 15;
+}
+
+// A charge from a proved driver report. It is posted as a complaint_debit
+// entry and stays open until the customer's money comes in: LIFT Cash they
+// already hold, their next hire, or Pay now.
+message CustomerWalletCharge {
+  // The complaint_debit entry that created the charge.
+  string entry_id = 1;
+  string customer_id = 2;
+  string complaint_id = 3;
+  // The hire the driver reported.
+  string trip_id = 4;
+  int64 amount_cents = 5;
+  // What is still to be collected. Zero once collected.
+  int64 open_cents = 6;
+  // The driver who reported, and what they receive once it is collected.
+  string driver_id = 7;
+  int64 driver_amount_cents = 8;
+  // open, collected or reversed.
+  string status = 9;
+  // The hire that collected it, when one did.
+  string collected_trip_id = 10;
+  google.protobuf.Timestamp created_time = 11;
+  google.protobuf.Timestamp collected_time = 12;
+  // Customer-facing reason.
+  string reason = 13;
+}
+
+message WalletActor {
+  // system, admin or customer.
+  string type = 1;
+  string id = 2;
+}
+
+message GetCustomerWalletRequest {
+  string customer_id = 1;
+}
+
+message GetCustomerWalletResponse {
+  CustomerWallet wallet = 1;
+}
+
+message ChargeLiftCashRequest {
+  // Key of the charge: at most one lift_cash_payment per trip.
+  string trip_id = 1;
+  string customer_id = 2;
+  // The final fare still to pay, after the promotion.
+  int64 amount_due_cents = 3;
+  // The trip's payments row, to add the lift_wallet payment event to.
+  string service_request_id = 4;
+}
+
+message ChargeLiftCashResponse {
+  // min(balance, amount due). Zero when there is no LIFT Cash.
+  int64 charged_cents = 1;
+  int64 balance_after_cents = 2;
+  string entry_id = 3;
+  // True when this trip was already charged; the first result is returned.
+  bool already_posted = 4;
+  // True when the lift_wallet payment event was added to the trip's payments
+  // row. False when no service_request_id was sent or the row does not exist.
+  bool payment_event_recorded = 5;
+}
+
+message ReverseLiftCashPaymentRequest {
+  string trip_id = 1;
+  WalletActor actor = 2;
+  string note = 3;
+}
+
+message ReverseLiftCashPaymentResponse {
+  // Zero when the trip had no LIFT Cash charge.
+  int64 reversed_cents = 1;
+  int64 balance_after_cents = 2;
+  string entry_id = 3;
+  bool already_posted = 4;
+}
+
+message SetLiftCashPreferenceRequest {
+  string customer_id = 1;
+  bool enabled = 2;
+}
+
+message SetLiftCashPreferenceResponse {
+  CustomerWallet wallet = 1;
+}
+
+// Details of a charge from a proved driver report. Sent with a complaint_debit
+// entry to make it a charge that is collected with the next hire.
+message WalletChargeDetails {
+  string complaint_id = 1;
+  string trip_id = 2;
+  string driver_id = 3;
+  int64 driver_amount_cents = 4;
+}
+
+message PostWalletEntryRequest {
+  string customer_id = 1;
+  // Signed and never zero. Credits are above zero, debits below.
+  int64 amount_cents = 2;
+  // complaint_credit, complaint_debit, manual_credit, manual_debit.
+  string entry_type = 3;
+  string reference_type = 4;
+  string reference_id = 5;
+  // A repeat with the same key returns the first entry.
+  string idempotency_key = 6;
+  WalletActor actor = 7;
+  string approved_by = 8;
+  string note = 9;
+  // Only with complaint_debit.
+  WalletChargeDetails charge = 10;
+}
+
+message PostWalletEntryResponse {
+  CustomerWalletEntry entry = 1;
+  int64 balance_before_cents = 2;
+  int64 balance_after_cents = 3;
+  bool already_posted = 4;
+  // Charges this entry paid off in full (a credit), or the charge it created
+  // (a complaint_debit with charge details).
+  repeated CustomerWalletCharge charges = 5;
+}
+
+message ReverseWalletEntryRequest {
+  string entry_id = 1;
+  string idempotency_key = 2;
+  WalletActor actor = 3;
+  string note = 4;
+}
+
+message ReverseWalletEntryResponse {
+  // The new reversal entry.
+  CustomerWalletEntry entry = 1;
+  int64 balance_after_cents = 2;
+  bool already_posted = 3;
+}
+
+message ListWalletEntriesRequest {
+  string customer_id = 1;
+  int64 page_number = 2;
+  int64 results_per_page = 3;
+  // Optional filters.
+  string status = 4;
+  string entry_type = 5;
+}
+
+message ListWalletEntriesResponse {
+  repeated CustomerWalletEntry entries = 1;
+  int64 number_of_results = 2;
+}
+
+message ListOpenWalletChargesRequest {
+  string customer_id = 1;
+}
+
+message ListOpenWalletChargesResponse {
+  repeated CustomerWalletCharge charges = 1;
+  int64 total_open_cents = 2;
+}
+
+message CollectWalletChargesRequest {
+  // The hire that collects the charges. One collection per trip.
+  string trip_id = 1;
+  string customer_id = 2;
+  // The charges shown to the customer when they booked.
+  repeated string entry_ids = 3;
+}
+
+message CollectWalletChargesResponse {
+  // What this hire collected: the open part of the named charges.
+  int64 collected_cents = 1;
+  int64 balance_after_cents = 2;
+  // The charges this hire paid off, with the driver to pay for each.
+  repeated CustomerWalletCharge charges = 3;
+  bool already_posted = 4;
+}
+
+// Charges that have been collected (by a hire, by LIFT Cash or by Pay now)
+// whose reporting driver has not been paid yet. Operations reads these, pays
+// each driver once and calls MarkChargeDriverPaid.
+message ListChargesAwaitingDriverPaymentRequest {
+  int64 limit = 1;  // default 100, at most 500
+}
+
+message ListChargesAwaitingDriverPaymentResponse {
+  repeated CustomerWalletCharge charges = 1;
+}
+
+message MarkWalletChargeDriverPaidRequest {
+  string entry_id = 1;
+  // The Driver Credit settlement event that paid the driver.
+  string settlement_event_id = 2;
+}
+
+message MarkWalletChargeDriverPaidResponse {
+  CustomerWalletCharge charge = 1;
+  // True when the charge was already marked; nothing changed.
+  bool already_paid = 2;
+}
+
+service CustomerWalletService {
+  // Balance, LIFT Cash toggle and blocked flag. A customer with no entries
+  // has a zero wallet.
+  rpc GetWallet(GetCustomerWalletRequest) returns (GetCustomerWalletResponse);
+  // Pays min(balance, amount due) from LIFT Cash at trip end and adds the
+  // lift_wallet payment event to the trip. A retry returns the same amount.
+  rpc ChargeLiftCash(ChargeLiftCashRequest) returns (ChargeLiftCashResponse);
+  // Returns a trip's LIFT Cash charge to the wallet when the trip is voided.
+  rpc ReverseLiftCashPayment(ReverseLiftCashPaymentRequest) returns (ReverseLiftCashPaymentResponse);
+  rpc SetLiftCashPreference(SetLiftCashPreferenceRequest) returns (SetLiftCashPreferenceResponse);
+  // Generic posting, used for complaint outcomes and admin adjustments.
+  rpc PostEntry(PostWalletEntryRequest) returns (PostWalletEntryResponse);
+  // Posts the opposite amount as a new entry and marks the original reversed.
+  rpc ReverseEntry(ReverseWalletEntryRequest) returns (ReverseWalletEntryResponse);
+  rpc ListEntries(ListWalletEntriesRequest) returns (ListWalletEntriesResponse);
+  // Charges from proved driver reports that are still to be collected.
+  rpc ListOpenCharges(ListOpenWalletChargesRequest) returns (ListOpenWalletChargesResponse);
+  // Clears the charges shown at booking with one charge_collected entry,
+  // keyed by trip. A replayed trip end collects once.
+  rpc CollectCharges(CollectWalletChargesRequest) returns (CollectWalletChargesResponse);
+  // Records that the reporting driver was paid for a collected charge, so
+  // they are paid once.
+  rpc MarkChargeDriverPaid(MarkWalletChargeDriverPaidRequest) returns (MarkWalletChargeDriverPaidResponse);
+  rpc ListChargesAwaitingDriverPayment(ListChargesAwaitingDriverPaymentRequest) returns (ListChargesAwaitingDriverPaymentResponse);
+}
