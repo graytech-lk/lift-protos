@@ -154,6 +154,19 @@ message RefreshCabLettersResponse {
   int32 updated = 1;
 }
 
+// ListDriverIdsBySubCategoryRequest asks who drives in these service
+// sub-categories (LIFT-2546).
+message ListDriverIdsBySubCategoryRequest {
+  // Sub-category ids. At least one.
+  repeated string sub_category_ids = 1;
+}
+
+message ListDriverIdsBySubCategoryResponse {
+  // Distinct identity user ids of the drivers assigned to a vehicle whose
+  // preferred sub-category is one of these.
+  repeated string driver_ids = 1;
+}
+
 // VehicleService provides vehicle-related operations
 service VehicleService {
   // GetVehicle retrieves a single vehicle by its ID
@@ -171,5 +184,8 @@ service VehicleService {
   // RefreshCabLetters recomputes the C/T cab letter of a fleet's vehicles
   // (LIFT-2240). Idempotent: vehicles already on the right letter are left.
   rpc RefreshCabLetters(RefreshCabLettersRequest) returns (RefreshCabLettersResponse);
+  // ListDriverIdsBySubCategory finds drivers by their vehicle's preferred
+  // service sub-category.
+  rpc ListDriverIdsBySubCategory(ListDriverIdsBySubCategoryRequest) returns (ListDriverIdsBySubCategoryResponse);
 }
 

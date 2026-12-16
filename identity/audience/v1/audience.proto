@@ -1,0 +1,92 @@
+syntax = "proto3";
+
+package lift.identity.audience.v1;
+
+option go_package = "github.com/graytech-lk/lift-protos/gen/go/identity/audience/v1;audiencev1";
+
+import "google/protobuf/timestamp.proto";
+
+// Who an admin announcement (LIFT-2546) goes to. Drivers and customers are
+// never mixed in one audience.
+enum AudienceType {
+  AUDIENCE_TYPE_UNSPECIFIED = 0;
+  AUDIENCE_TYPE_DRIVERS = 1;
+  AUDIENCE_TYPE_CUSTOMERS = 2;
+}
+
+// AudienceFilter: every set field must match; an empty one is not checked.
+// Deleted, purged and ticket-guest accounts never match, whatever is set.
+message AudienceFilter {
+  AudienceType audience = 1;
+  // Account statuses. Empty means "active".
+  repeated string statuses = 2;
+  // Saved app languages: "en", "si", "ta", or "unknown" for people who have
+  // none saved.
+  repeated string languages = 3;
+
+  // Drivers only.
+  // "personal", "fleet_driver" or "fleet_owner".
+  repeated string sp_types = 4;
+  // Fleet ids (the fleet owner's phone number).
+  repeated string fleet_ids = 5;
+
+  // Customers only.
+  // Last active at or after this time. People with no recorded time don't
+  // match.
+  google.protobuf.Timestamp last_active_since = 6;
+  // Registered in [registered_from, registered_to).
+  google.protobuf.Timestamp registered_from = 7;
+  google.protobuf.Timestamp registered_to = 8;
+
+  // Only these users: an admin's own selection, or the drivers or company
+  // customers another service resolved. Checked only when limit_to_ids is
+  // true, so a resolved list that came back empty matches nobody instead of
+  // everybody.
+  bool limit_to_ids = 9;
+  repeated string user_ids = 10;
+  // Never these users (e.g. company customers, for "personal" customers).
+  repeated string exclude_user_ids = 11;
+}
+
+message CountAudienceRequest {
+  AudienceFilter filter = 1;
+}
+
+message CountAudienceResponse {
+  int64 total = 1;
+  // People by saved app language: "en", "si", "ta" and "unknown".
+  map<string, int64> by_language = 2;
+  // Customers who match everything but have no last active time on record;
+  // set only when last_active_since is. They are not in total.
+  int64 without_last_active = 3;
+}
+
+message ListAudienceRequest {
+  AudienceFilter filter = 1;
+  // Keyset paging by user id: pass the last user_id of the previous page.
+  // Empty starts from the beginning.
+  string after_user_id = 2;
+  // 1 to 1000. 0 means 500.
+  int32 limit = 3;
+}
+
+message AudienceMember {
+  string user_id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  string phone_number = 4;
+  // "en", "si", "ta" or empty when none is saved.
+  string preferred_language = 5;
+  string status = 6;
+}
+
+message ListAudienceResponse {
+  // Ordered by user id. Fewer than limit means there are no more.
+  repeated AudienceMember members = 1;
+}
+
+// AudienceService tells operations who an announcement goes to.
+service AudienceService {
+  rpc CountAudience(CountAudienceRequest) returns (CountAudienceResponse);
+  rpc ListAudience(ListAudienceRequest) returns (ListAudienceResponse);
+}

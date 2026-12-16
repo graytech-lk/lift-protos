@@ -1094,6 +1094,99 @@ func (x *RefreshCabLettersResponse) GetUpdated() int32 {
 	return 0
 }
 
+// ListDriverIdsBySubCategoryRequest asks who drives in these service
+// sub-categories (LIFT-2546).
+type ListDriverIdsBySubCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Sub-category ids. At least one.
+	SubCategoryIds []string `protobuf:"bytes,1,rep,name=sub_category_ids,json=subCategoryIds,proto3" json:"sub_category_ids,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListDriverIdsBySubCategoryRequest) Reset() {
+	*x = ListDriverIdsBySubCategoryRequest{}
+	mi := &file_platform_vehicle_v1_vehicle_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDriverIdsBySubCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDriverIdsBySubCategoryRequest) ProtoMessage() {}
+
+func (x *ListDriverIdsBySubCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_platform_vehicle_v1_vehicle_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDriverIdsBySubCategoryRequest.ProtoReflect.Descriptor instead.
+func (*ListDriverIdsBySubCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_platform_vehicle_v1_vehicle_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *ListDriverIdsBySubCategoryRequest) GetSubCategoryIds() []string {
+	if x != nil {
+		return x.SubCategoryIds
+	}
+	return nil
+}
+
+type ListDriverIdsBySubCategoryResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Distinct identity user ids of the drivers assigned to a vehicle whose
+	// preferred sub-category is one of these.
+	DriverIds     []string `protobuf:"bytes,1,rep,name=driver_ids,json=driverIds,proto3" json:"driver_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDriverIdsBySubCategoryResponse) Reset() {
+	*x = ListDriverIdsBySubCategoryResponse{}
+	mi := &file_platform_vehicle_v1_vehicle_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDriverIdsBySubCategoryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDriverIdsBySubCategoryResponse) ProtoMessage() {}
+
+func (x *ListDriverIdsBySubCategoryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_platform_vehicle_v1_vehicle_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDriverIdsBySubCategoryResponse.ProtoReflect.Descriptor instead.
+func (*ListDriverIdsBySubCategoryResponse) Descriptor() ([]byte, []int) {
+	return file_platform_vehicle_v1_vehicle_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ListDriverIdsBySubCategoryResponse) GetDriverIds() []string {
+	if x != nil {
+		return x.DriverIds
+	}
+	return nil
+}
+
 var File_platform_vehicle_v1_vehicle_proto protoreflect.FileDescriptor
 
 const file_platform_vehicle_v1_vehicle_proto_rawDesc = "" +
@@ -1187,7 +1280,12 @@ const file_platform_vehicle_v1_vehicle_proto_rawDesc = "" +
 	"\town_fleet\x18\x02 \x01(\bR\bownFleet\x12\x14\n" +
 	"\x05actor\x18\x03 \x01(\tR\x05actor\"5\n" +
 	"\x19RefreshCabLettersResponse\x12\x18\n" +
-	"\aupdated\x18\x01 \x01(\x05R\aupdated2\xe4\x05\n" +
+	"\aupdated\x18\x01 \x01(\x05R\aupdated\"M\n" +
+	"!ListDriverIdsBySubCategoryRequest\x12(\n" +
+	"\x10sub_category_ids\x18\x01 \x03(\tR\x0esubCategoryIds\"C\n" +
+	"\"ListDriverIdsBySubCategoryResponse\x12\x1d\n" +
+	"\n" +
+	"driver_ids\x18\x01 \x03(\tR\tdriverIds2\xfe\x06\n" +
 	"\x0eVehicleService\x12g\n" +
 	"\n" +
 	"GetVehicle\x12+.lift.platform.vehicle.v1.GetVehicleRequest\x1a,.lift.platform.vehicle.v1.GetVehicleResponse\x12p\n" +
@@ -1195,7 +1293,8 @@ const file_platform_vehicle_v1_vehicle_proto_rawDesc = "" +
 	"\x0eGetAllVehicles\x12/.lift.platform.vehicle.v1.GetAllVehiclesRequest\x1a0.lift.platform.vehicle.v1.GetAllVehiclesResponse\x12|\n" +
 	"\x11ListFleetVehicles\x122.lift.platform.vehicle.v1.ListFleetVehiclesRequest\x1a3.lift.platform.vehicle.v1.ListFleetVehiclesResponse\x12\x85\x01\n" +
 	"\x14DeleteDriverVehicles\x125.lift.platform.vehicle.v1.DeleteDriverVehiclesRequest\x1a6.lift.platform.vehicle.v1.DeleteDriverVehiclesResponse\x12|\n" +
-	"\x11RefreshCabLetters\x122.lift.platform.vehicle.v1.RefreshCabLettersRequest\x1a3.lift.platform.vehicle.v1.RefreshCabLettersResponseBIZGgithub.com/graytech-lk/lift-protos/gen/go/platform/vehicle/v1;vehiclev1b\x06proto3"
+	"\x11RefreshCabLetters\x122.lift.platform.vehicle.v1.RefreshCabLettersRequest\x1a3.lift.platform.vehicle.v1.RefreshCabLettersResponse\x12\x97\x01\n" +
+	"\x1aListDriverIdsBySubCategory\x12;.lift.platform.vehicle.v1.ListDriverIdsBySubCategoryRequest\x1a<.lift.platform.vehicle.v1.ListDriverIdsBySubCategoryResponseBIZGgithub.com/graytech-lk/lift-protos/gen/go/platform/vehicle/v1;vehiclev1b\x06proto3"
 
 var (
 	file_platform_vehicle_v1_vehicle_proto_rawDescOnce sync.Once
@@ -1209,27 +1308,29 @@ func file_platform_vehicle_v1_vehicle_proto_rawDescGZIP() []byte {
 	return file_platform_vehicle_v1_vehicle_proto_rawDescData
 }
 
-var file_platform_vehicle_v1_vehicle_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_platform_vehicle_v1_vehicle_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_platform_vehicle_v1_vehicle_proto_goTypes = []any{
-	(*Vehicle)(nil),                      // 0: lift.platform.vehicle.v1.Vehicle
-	(*Pagination)(nil),                   // 1: lift.platform.vehicle.v1.Pagination
-	(*GetVehicleRequest)(nil),            // 2: lift.platform.vehicle.v1.GetVehicleRequest
-	(*GetVehicleResponse)(nil),           // 3: lift.platform.vehicle.v1.GetVehicleResponse
-	(*UpdateVehicleRequest)(nil),         // 4: lift.platform.vehicle.v1.UpdateVehicleRequest
-	(*UpdateVehicleResponse)(nil),        // 5: lift.platform.vehicle.v1.UpdateVehicleResponse
-	(*GetAllVehiclesRequest)(nil),        // 6: lift.platform.vehicle.v1.GetAllVehiclesRequest
-	(*GetAllVehiclesResponse)(nil),       // 7: lift.platform.vehicle.v1.GetAllVehiclesResponse
-	(*ListFleetVehiclesRequest)(nil),     // 8: lift.platform.vehicle.v1.ListFleetVehiclesRequest
-	(*ListFleetVehiclesResponse)(nil),    // 9: lift.platform.vehicle.v1.ListFleetVehiclesResponse
-	(*DeleteDriverVehiclesRequest)(nil),  // 10: lift.platform.vehicle.v1.DeleteDriverVehiclesRequest
-	(*DeleteDriverVehiclesResponse)(nil), // 11: lift.platform.vehicle.v1.DeleteDriverVehiclesResponse
-	(*RefreshCabLettersRequest)(nil),     // 12: lift.platform.vehicle.v1.RefreshCabLettersRequest
-	(*RefreshCabLettersResponse)(nil),    // 13: lift.platform.vehicle.v1.RefreshCabLettersResponse
-	(*timestamppb.Timestamp)(nil),        // 14: google.protobuf.Timestamp
+	(*Vehicle)(nil),                            // 0: lift.platform.vehicle.v1.Vehicle
+	(*Pagination)(nil),                         // 1: lift.platform.vehicle.v1.Pagination
+	(*GetVehicleRequest)(nil),                  // 2: lift.platform.vehicle.v1.GetVehicleRequest
+	(*GetVehicleResponse)(nil),                 // 3: lift.platform.vehicle.v1.GetVehicleResponse
+	(*UpdateVehicleRequest)(nil),               // 4: lift.platform.vehicle.v1.UpdateVehicleRequest
+	(*UpdateVehicleResponse)(nil),              // 5: lift.platform.vehicle.v1.UpdateVehicleResponse
+	(*GetAllVehiclesRequest)(nil),              // 6: lift.platform.vehicle.v1.GetAllVehiclesRequest
+	(*GetAllVehiclesResponse)(nil),             // 7: lift.platform.vehicle.v1.GetAllVehiclesResponse
+	(*ListFleetVehiclesRequest)(nil),           // 8: lift.platform.vehicle.v1.ListFleetVehiclesRequest
+	(*ListFleetVehiclesResponse)(nil),          // 9: lift.platform.vehicle.v1.ListFleetVehiclesResponse
+	(*DeleteDriverVehiclesRequest)(nil),        // 10: lift.platform.vehicle.v1.DeleteDriverVehiclesRequest
+	(*DeleteDriverVehiclesResponse)(nil),       // 11: lift.platform.vehicle.v1.DeleteDriverVehiclesResponse
+	(*RefreshCabLettersRequest)(nil),           // 12: lift.platform.vehicle.v1.RefreshCabLettersRequest
+	(*RefreshCabLettersResponse)(nil),          // 13: lift.platform.vehicle.v1.RefreshCabLettersResponse
+	(*ListDriverIdsBySubCategoryRequest)(nil),  // 14: lift.platform.vehicle.v1.ListDriverIdsBySubCategoryRequest
+	(*ListDriverIdsBySubCategoryResponse)(nil), // 15: lift.platform.vehicle.v1.ListDriverIdsBySubCategoryResponse
+	(*timestamppb.Timestamp)(nil),              // 16: google.protobuf.Timestamp
 }
 var file_platform_vehicle_v1_vehicle_proto_depIdxs = []int32{
-	14, // 0: lift.platform.vehicle.v1.Vehicle.created_time:type_name -> google.protobuf.Timestamp
-	14, // 1: lift.platform.vehicle.v1.Vehicle.updated_time:type_name -> google.protobuf.Timestamp
+	16, // 0: lift.platform.vehicle.v1.Vehicle.created_time:type_name -> google.protobuf.Timestamp
+	16, // 1: lift.platform.vehicle.v1.Vehicle.updated_time:type_name -> google.protobuf.Timestamp
 	0,  // 2: lift.platform.vehicle.v1.GetVehicleResponse.vehicle:type_name -> lift.platform.vehicle.v1.Vehicle
 	0,  // 3: lift.platform.vehicle.v1.UpdateVehicleRequest.vehicle:type_name -> lift.platform.vehicle.v1.Vehicle
 	0,  // 4: lift.platform.vehicle.v1.UpdateVehicleResponse.vehicle:type_name -> lift.platform.vehicle.v1.Vehicle
@@ -1243,14 +1344,16 @@ var file_platform_vehicle_v1_vehicle_proto_depIdxs = []int32{
 	8,  // 12: lift.platform.vehicle.v1.VehicleService.ListFleetVehicles:input_type -> lift.platform.vehicle.v1.ListFleetVehiclesRequest
 	10, // 13: lift.platform.vehicle.v1.VehicleService.DeleteDriverVehicles:input_type -> lift.platform.vehicle.v1.DeleteDriverVehiclesRequest
 	12, // 14: lift.platform.vehicle.v1.VehicleService.RefreshCabLetters:input_type -> lift.platform.vehicle.v1.RefreshCabLettersRequest
-	3,  // 15: lift.platform.vehicle.v1.VehicleService.GetVehicle:output_type -> lift.platform.vehicle.v1.GetVehicleResponse
-	5,  // 16: lift.platform.vehicle.v1.VehicleService.UpdateVehicle:output_type -> lift.platform.vehicle.v1.UpdateVehicleResponse
-	7,  // 17: lift.platform.vehicle.v1.VehicleService.GetAllVehicles:output_type -> lift.platform.vehicle.v1.GetAllVehiclesResponse
-	9,  // 18: lift.platform.vehicle.v1.VehicleService.ListFleetVehicles:output_type -> lift.platform.vehicle.v1.ListFleetVehiclesResponse
-	11, // 19: lift.platform.vehicle.v1.VehicleService.DeleteDriverVehicles:output_type -> lift.platform.vehicle.v1.DeleteDriverVehiclesResponse
-	13, // 20: lift.platform.vehicle.v1.VehicleService.RefreshCabLetters:output_type -> lift.platform.vehicle.v1.RefreshCabLettersResponse
-	15, // [15:21] is the sub-list for method output_type
-	9,  // [9:15] is the sub-list for method input_type
+	14, // 15: lift.platform.vehicle.v1.VehicleService.ListDriverIdsBySubCategory:input_type -> lift.platform.vehicle.v1.ListDriverIdsBySubCategoryRequest
+	3,  // 16: lift.platform.vehicle.v1.VehicleService.GetVehicle:output_type -> lift.platform.vehicle.v1.GetVehicleResponse
+	5,  // 17: lift.platform.vehicle.v1.VehicleService.UpdateVehicle:output_type -> lift.platform.vehicle.v1.UpdateVehicleResponse
+	7,  // 18: lift.platform.vehicle.v1.VehicleService.GetAllVehicles:output_type -> lift.platform.vehicle.v1.GetAllVehiclesResponse
+	9,  // 19: lift.platform.vehicle.v1.VehicleService.ListFleetVehicles:output_type -> lift.platform.vehicle.v1.ListFleetVehiclesResponse
+	11, // 20: lift.platform.vehicle.v1.VehicleService.DeleteDriverVehicles:output_type -> lift.platform.vehicle.v1.DeleteDriverVehiclesResponse
+	13, // 21: lift.platform.vehicle.v1.VehicleService.RefreshCabLetters:output_type -> lift.platform.vehicle.v1.RefreshCabLettersResponse
+	15, // 22: lift.platform.vehicle.v1.VehicleService.ListDriverIdsBySubCategory:output_type -> lift.platform.vehicle.v1.ListDriverIdsBySubCategoryResponse
+	16, // [16:23] is the sub-list for method output_type
+	9,  // [9:16] is the sub-list for method input_type
 	9,  // [9:9] is the sub-list for extension type_name
 	9,  // [9:9] is the sub-list for extension extendee
 	0,  // [0:9] is the sub-list for field type_name
@@ -1267,7 +1370,7 @@ func file_platform_vehicle_v1_vehicle_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_platform_vehicle_v1_vehicle_proto_rawDesc), len(file_platform_vehicle_v1_vehicle_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

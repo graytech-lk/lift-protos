@@ -90,6 +90,18 @@ message ListCorporatePaymentMethodsResponse {
   repeated UserPaymentMethod methods = 1;
 }
 
+// ListCorporateCustomerIdsRequest asks which app customers belong to a company
+// (LIFT-2546).
+message ListCorporateCustomerIdsRequest {
+  // Empty means any company.
+  repeated string corporate_ids = 1;
+}
+
+message ListCorporateCustomerIdsResponse {
+  // Distinct identity customer ids with an enabled corporate payment method.
+  repeated string customer_ids = 1;
+}
+
 message UpdatePaymentMethodStatusRequest {
   string id = 1;
   int32 status = 2;
@@ -364,6 +376,7 @@ service PaymentMethodService {
   rpc GetPaymentMethod(GetPaymentMethodRequest) returns (GetPaymentMethodResponse);
   rpc GetCorporatePaymentMethod(GetCorporatePaymentMethodRequest) returns (GetCorporatePaymentMethodResponse);
   rpc ListCorporatePaymentMethods(ListCorporatePaymentMethodsRequest) returns (ListCorporatePaymentMethodsResponse);
+  rpc ListCorporateCustomerIds(ListCorporateCustomerIdsRequest) returns (ListCorporateCustomerIdsResponse);
   rpc UpdatePaymentMethodStatus(UpdatePaymentMethodStatusRequest) returns (UpdatePaymentMethodStatusResponse);
   rpc UpdateUserPaymentMethod(UpdateUserPaymentMethodRequest) returns (UpdateUserPaymentMethodResponse);
   rpc SetDefaultUserPaymentMethod(SetDefaultUserPaymentMethodRequest) returns (SetDefaultUserPaymentMethodResponse);

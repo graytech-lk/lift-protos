@@ -53,10 +53,68 @@ message SendTestEmailResponse {
   string error = 2;
 }
 
+// AnnouncementText is one message in up to three languages. English ("en") is
+// required; people whose language has no text get English.
+message AnnouncementText {
+  // By language code: "en", "si", "ta".
+  map<string, string> title = 1;
+  map<string, string> body = 2;
+}
+
+// SendAnnouncementPushRequest sends one admin announcement (LIFT-2546) to a
+// batch of drivers or customers.
+message SendAnnouncementPushRequest {
+  // "driver" or "customer": picks the OneSignal app.
+  string audience = 1;
+  // Identity user ids (OneSignal external ids). 1 to 2000.
+  repeated string user_ids = 2;
+  AnnouncementText text = 3;
+  // Publicly readable banner image. Optional.
+  string image_url = 4;
+  // Sent with the push so the app can open the announcement.
+  map<string, string> data = 5;
+  // A UUID, the same when a batch is tried again: OneSignal then sends it
+  // only once.
+  string idempotency_key = 6;
+}
+
+message SendAnnouncementPushResponse {
+  // OneSignal's id for the batch. Empty when nobody in it can get a push.
+  string provider_id = 1;
+  // People in the batch with no device that can get a push.
+  repeated string unreachable_user_ids = 2;
+}
+
+// SendAnnouncementSmsRequest sends one plain text to one number. The caller
+// sets the pace, so OTP messages are not held up.
+message SendAnnouncementSmsRequest {
+  string phone_number = 1;
+  string text = 2;
+}
+
+message SendAnnouncementSmsResponse {
+  enum Result {
+    RESULT_UNSPECIFIED = 0;
+    // The gateway took the message. This is not proof of delivery.
+    RESULT_ACCEPTED = 1;
+    // The gateway refused it, or it never reached the gateway: safe to retry.
+    RESULT_FAILED = 2;
+    // It may have been taken (e.g. the gateway timed out): sending again
+    // could deliver it twice.
+    RESULT_UNKNOWN = 3;
+  }
+  Result result = 1;
+  // Why it was not accepted.
+  string error = 2;
+}
+
 service NotificationService {
   rpc SendOTP(SendOTPRequest) returns (SendOTPResponse);
   rpc SendSms(SendSmsRequest) returns (SendSmsResponse);
   rpc SendTestEmail(SendTestEmailRequest) returns (SendTestEmailResponse);
+  // Announcements (LIFT-2546).
+  rpc SendAnnouncementPush(SendAnnouncementPushRequest) returns (SendAnnouncementPushResponse);
+  rpc SendAnnouncementSms(SendAnnouncementSmsRequest) returns (SendAnnouncementSmsResponse);
 }
 
 

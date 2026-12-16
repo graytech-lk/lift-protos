@@ -19,9 +19,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	NotificationService_SendOTP_FullMethodName       = "/lift.notification.v1.NotificationService/SendOTP"
-	NotificationService_SendSms_FullMethodName       = "/lift.notification.v1.NotificationService/SendSms"
-	NotificationService_SendTestEmail_FullMethodName = "/lift.notification.v1.NotificationService/SendTestEmail"
+	NotificationService_SendOTP_FullMethodName              = "/lift.notification.v1.NotificationService/SendOTP"
+	NotificationService_SendSms_FullMethodName              = "/lift.notification.v1.NotificationService/SendSms"
+	NotificationService_SendTestEmail_FullMethodName        = "/lift.notification.v1.NotificationService/SendTestEmail"
+	NotificationService_SendAnnouncementPush_FullMethodName = "/lift.notification.v1.NotificationService/SendAnnouncementPush"
+	NotificationService_SendAnnouncementSms_FullMethodName  = "/lift.notification.v1.NotificationService/SendAnnouncementSms"
 )
 
 // NotificationServiceClient is the client API for NotificationService service.
@@ -31,6 +33,9 @@ type NotificationServiceClient interface {
 	SendOTP(ctx context.Context, in *SendOTPRequest, opts ...grpc.CallOption) (*SendOTPResponse, error)
 	SendSms(ctx context.Context, in *SendSmsRequest, opts ...grpc.CallOption) (*SendSmsResponse, error)
 	SendTestEmail(ctx context.Context, in *SendTestEmailRequest, opts ...grpc.CallOption) (*SendTestEmailResponse, error)
+	// Announcements (LIFT-2546).
+	SendAnnouncementPush(ctx context.Context, in *SendAnnouncementPushRequest, opts ...grpc.CallOption) (*SendAnnouncementPushResponse, error)
+	SendAnnouncementSms(ctx context.Context, in *SendAnnouncementSmsRequest, opts ...grpc.CallOption) (*SendAnnouncementSmsResponse, error)
 }
 
 type notificationServiceClient struct {
@@ -71,6 +76,26 @@ func (c *notificationServiceClient) SendTestEmail(ctx context.Context, in *SendT
 	return out, nil
 }
 
+func (c *notificationServiceClient) SendAnnouncementPush(ctx context.Context, in *SendAnnouncementPushRequest, opts ...grpc.CallOption) (*SendAnnouncementPushResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SendAnnouncementPushResponse)
+	err := c.cc.Invoke(ctx, NotificationService_SendAnnouncementPush_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *notificationServiceClient) SendAnnouncementSms(ctx context.Context, in *SendAnnouncementSmsRequest, opts ...grpc.CallOption) (*SendAnnouncementSmsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SendAnnouncementSmsResponse)
+	err := c.cc.Invoke(ctx, NotificationService_SendAnnouncementSms_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // NotificationServiceServer is the server API for NotificationService service.
 // All implementations must embed UnimplementedNotificationServiceServer
 // for forward compatibility.
@@ -78,6 +103,9 @@ type NotificationServiceServer interface {
 	SendOTP(context.Context, *SendOTPRequest) (*SendOTPResponse, error)
 	SendSms(context.Context, *SendSmsRequest) (*SendSmsResponse, error)
 	SendTestEmail(context.Context, *SendTestEmailRequest) (*SendTestEmailResponse, error)
+	// Announcements (LIFT-2546).
+	SendAnnouncementPush(context.Context, *SendAnnouncementPushRequest) (*SendAnnouncementPushResponse, error)
+	SendAnnouncementSms(context.Context, *SendAnnouncementSmsRequest) (*SendAnnouncementSmsResponse, error)
 	mustEmbedUnimplementedNotificationServiceServer()
 }
 
@@ -96,6 +124,12 @@ func (UnimplementedNotificationServiceServer) SendSms(context.Context, *SendSmsR
 }
 func (UnimplementedNotificationServiceServer) SendTestEmail(context.Context, *SendTestEmailRequest) (*SendTestEmailResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendTestEmail not implemented")
+}
+func (UnimplementedNotificationServiceServer) SendAnnouncementPush(context.Context, *SendAnnouncementPushRequest) (*SendAnnouncementPushResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SendAnnouncementPush not implemented")
+}
+func (UnimplementedNotificationServiceServer) SendAnnouncementSms(context.Context, *SendAnnouncementSmsRequest) (*SendAnnouncementSmsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SendAnnouncementSms not implemented")
 }
 func (UnimplementedNotificationServiceServer) mustEmbedUnimplementedNotificationServiceServer() {}
 func (UnimplementedNotificationServiceServer) testEmbeddedByValue()                             {}
@@ -172,6 +206,42 @@ func _NotificationService_SendTestEmail_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _NotificationService_SendAnnouncementPush_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendAnnouncementPushRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NotificationServiceServer).SendAnnouncementPush(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NotificationService_SendAnnouncementPush_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NotificationServiceServer).SendAnnouncementPush(ctx, req.(*SendAnnouncementPushRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _NotificationService_SendAnnouncementSms_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendAnnouncementSmsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NotificationServiceServer).SendAnnouncementSms(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NotificationService_SendAnnouncementSms_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NotificationServiceServer).SendAnnouncementSms(ctx, req.(*SendAnnouncementSmsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // NotificationService_ServiceDesc is the grpc.ServiceDesc for NotificationService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -190,6 +260,14 @@ var NotificationService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendTestEmail",
 			Handler:    _NotificationService_SendTestEmail_Handler,
+		},
+		{
+			MethodName: "SendAnnouncementPush",
+			Handler:    _NotificationService_SendAnnouncementPush_Handler,
+		},
+		{
+			MethodName: "SendAnnouncementSms",
+			Handler:    _NotificationService_SendAnnouncementSms_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

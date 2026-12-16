@@ -21,6 +21,62 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type SendAnnouncementSmsResponse_Result int32
+
+const (
+	SendAnnouncementSmsResponse_RESULT_UNSPECIFIED SendAnnouncementSmsResponse_Result = 0
+	// The gateway took the message. This is not proof of delivery.
+	SendAnnouncementSmsResponse_RESULT_ACCEPTED SendAnnouncementSmsResponse_Result = 1
+	// The gateway refused it, or it never reached the gateway: safe to retry.
+	SendAnnouncementSmsResponse_RESULT_FAILED SendAnnouncementSmsResponse_Result = 2
+	// It may have been taken (e.g. the gateway timed out): sending again
+	// could deliver it twice.
+	SendAnnouncementSmsResponse_RESULT_UNKNOWN SendAnnouncementSmsResponse_Result = 3
+)
+
+// Enum value maps for SendAnnouncementSmsResponse_Result.
+var (
+	SendAnnouncementSmsResponse_Result_name = map[int32]string{
+		0: "RESULT_UNSPECIFIED",
+		1: "RESULT_ACCEPTED",
+		2: "RESULT_FAILED",
+		3: "RESULT_UNKNOWN",
+	}
+	SendAnnouncementSmsResponse_Result_value = map[string]int32{
+		"RESULT_UNSPECIFIED": 0,
+		"RESULT_ACCEPTED":    1,
+		"RESULT_FAILED":      2,
+		"RESULT_UNKNOWN":     3,
+	}
+)
+
+func (x SendAnnouncementSmsResponse_Result) Enum() *SendAnnouncementSmsResponse_Result {
+	p := new(SendAnnouncementSmsResponse_Result)
+	*p = x
+	return p
+}
+
+func (x SendAnnouncementSmsResponse_Result) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SendAnnouncementSmsResponse_Result) Descriptor() protoreflect.EnumDescriptor {
+	return file_notification_v1_notification_proto_enumTypes[0].Descriptor()
+}
+
+func (SendAnnouncementSmsResponse_Result) Type() protoreflect.EnumType {
+	return &file_notification_v1_notification_proto_enumTypes[0]
+}
+
+func (x SendAnnouncementSmsResponse_Result) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SendAnnouncementSmsResponse_Result.Descriptor instead.
+func (SendAnnouncementSmsResponse_Result) EnumDescriptor() ([]byte, []int) {
+	return file_notification_v1_notification_proto_rawDescGZIP(), []int{10, 0}
+}
+
 type SendOTPRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Channel       string                 `protobuf:"bytes,1,opt,name=channel,proto3" json:"channel,omitempty"` // e.g. "email", "sms"
@@ -426,6 +482,314 @@ func (x *SendTestEmailResponse) GetError() string {
 	return ""
 }
 
+// AnnouncementText is one message in up to three languages. English ("en") is
+// required; people whose language has no text get English.
+type AnnouncementText struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// By language code: "en", "si", "ta".
+	Title         map[string]string `protobuf:"bytes,1,rep,name=title,proto3" json:"title,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Body          map[string]string `protobuf:"bytes,2,rep,name=body,proto3" json:"body,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnnouncementText) Reset() {
+	*x = AnnouncementText{}
+	mi := &file_notification_v1_notification_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnnouncementText) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnnouncementText) ProtoMessage() {}
+
+func (x *AnnouncementText) ProtoReflect() protoreflect.Message {
+	mi := &file_notification_v1_notification_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnnouncementText.ProtoReflect.Descriptor instead.
+func (*AnnouncementText) Descriptor() ([]byte, []int) {
+	return file_notification_v1_notification_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *AnnouncementText) GetTitle() map[string]string {
+	if x != nil {
+		return x.Title
+	}
+	return nil
+}
+
+func (x *AnnouncementText) GetBody() map[string]string {
+	if x != nil {
+		return x.Body
+	}
+	return nil
+}
+
+// SendAnnouncementPushRequest sends one admin announcement (LIFT-2546) to a
+// batch of drivers or customers.
+type SendAnnouncementPushRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// "driver" or "customer": picks the OneSignal app.
+	Audience string `protobuf:"bytes,1,opt,name=audience,proto3" json:"audience,omitempty"`
+	// Identity user ids (OneSignal external ids). 1 to 2000.
+	UserIds []string          `protobuf:"bytes,2,rep,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
+	Text    *AnnouncementText `protobuf:"bytes,3,opt,name=text,proto3" json:"text,omitempty"`
+	// Publicly readable banner image. Optional.
+	ImageUrl string `protobuf:"bytes,4,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
+	// Sent with the push so the app can open the announcement.
+	Data map[string]string `protobuf:"bytes,5,rep,name=data,proto3" json:"data,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// A UUID, the same when a batch is tried again: OneSignal then sends it
+	// only once.
+	IdempotencyKey string `protobuf:"bytes,6,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SendAnnouncementPushRequest) Reset() {
+	*x = SendAnnouncementPushRequest{}
+	mi := &file_notification_v1_notification_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendAnnouncementPushRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendAnnouncementPushRequest) ProtoMessage() {}
+
+func (x *SendAnnouncementPushRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_notification_v1_notification_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendAnnouncementPushRequest.ProtoReflect.Descriptor instead.
+func (*SendAnnouncementPushRequest) Descriptor() ([]byte, []int) {
+	return file_notification_v1_notification_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *SendAnnouncementPushRequest) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *SendAnnouncementPushRequest) GetUserIds() []string {
+	if x != nil {
+		return x.UserIds
+	}
+	return nil
+}
+
+func (x *SendAnnouncementPushRequest) GetText() *AnnouncementText {
+	if x != nil {
+		return x.Text
+	}
+	return nil
+}
+
+func (x *SendAnnouncementPushRequest) GetImageUrl() string {
+	if x != nil {
+		return x.ImageUrl
+	}
+	return ""
+}
+
+func (x *SendAnnouncementPushRequest) GetData() map[string]string {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *SendAnnouncementPushRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+type SendAnnouncementPushResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// OneSignal's id for the batch. Empty when nobody in it can get a push.
+	ProviderId string `protobuf:"bytes,1,opt,name=provider_id,json=providerId,proto3" json:"provider_id,omitempty"`
+	// People in the batch with no device that can get a push.
+	UnreachableUserIds []string `protobuf:"bytes,2,rep,name=unreachable_user_ids,json=unreachableUserIds,proto3" json:"unreachable_user_ids,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *SendAnnouncementPushResponse) Reset() {
+	*x = SendAnnouncementPushResponse{}
+	mi := &file_notification_v1_notification_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendAnnouncementPushResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendAnnouncementPushResponse) ProtoMessage() {}
+
+func (x *SendAnnouncementPushResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_notification_v1_notification_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendAnnouncementPushResponse.ProtoReflect.Descriptor instead.
+func (*SendAnnouncementPushResponse) Descriptor() ([]byte, []int) {
+	return file_notification_v1_notification_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *SendAnnouncementPushResponse) GetProviderId() string {
+	if x != nil {
+		return x.ProviderId
+	}
+	return ""
+}
+
+func (x *SendAnnouncementPushResponse) GetUnreachableUserIds() []string {
+	if x != nil {
+		return x.UnreachableUserIds
+	}
+	return nil
+}
+
+// SendAnnouncementSmsRequest sends one plain text to one number. The caller
+// sets the pace, so OTP messages are not held up.
+type SendAnnouncementSmsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PhoneNumber   string                 `protobuf:"bytes,1,opt,name=phone_number,json=phoneNumber,proto3" json:"phone_number,omitempty"`
+	Text          string                 `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendAnnouncementSmsRequest) Reset() {
+	*x = SendAnnouncementSmsRequest{}
+	mi := &file_notification_v1_notification_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendAnnouncementSmsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendAnnouncementSmsRequest) ProtoMessage() {}
+
+func (x *SendAnnouncementSmsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_notification_v1_notification_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendAnnouncementSmsRequest.ProtoReflect.Descriptor instead.
+func (*SendAnnouncementSmsRequest) Descriptor() ([]byte, []int) {
+	return file_notification_v1_notification_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *SendAnnouncementSmsRequest) GetPhoneNumber() string {
+	if x != nil {
+		return x.PhoneNumber
+	}
+	return ""
+}
+
+func (x *SendAnnouncementSmsRequest) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+type SendAnnouncementSmsResponse struct {
+	state  protoimpl.MessageState             `protogen:"open.v1"`
+	Result SendAnnouncementSmsResponse_Result `protobuf:"varint,1,opt,name=result,proto3,enum=lift.notification.v1.SendAnnouncementSmsResponse_Result" json:"result,omitempty"`
+	// Why it was not accepted.
+	Error         string `protobuf:"bytes,2,opt,name=error,proto3" json:"error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendAnnouncementSmsResponse) Reset() {
+	*x = SendAnnouncementSmsResponse{}
+	mi := &file_notification_v1_notification_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendAnnouncementSmsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendAnnouncementSmsResponse) ProtoMessage() {}
+
+func (x *SendAnnouncementSmsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_notification_v1_notification_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendAnnouncementSmsResponse.ProtoReflect.Descriptor instead.
+func (*SendAnnouncementSmsResponse) Descriptor() ([]byte, []int) {
+	return file_notification_v1_notification_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *SendAnnouncementSmsResponse) GetResult() SendAnnouncementSmsResponse_Result {
+	if x != nil {
+		return x.Result
+	}
+	return SendAnnouncementSmsResponse_RESULT_UNSPECIFIED
+}
+
+func (x *SendAnnouncementSmsResponse) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
 var File_notification_v1_notification_proto protoreflect.FileDescriptor
 
 const file_notification_v1_notification_proto_rawDesc = "" +
@@ -470,11 +834,48 @@ const file_notification_v1_notification_proto_rawDesc = "" +
 	" \x01(\tR\areplyTo\"A\n" +
 	"\x15SendTestEmailResponse\x12\x12\n" +
 	"\x04sent\x18\x01 \x01(\bR\x04sent\x12\x14\n" +
-	"\x05error\x18\x02 \x01(\tR\x05error2\xaf\x02\n" +
+	"\x05error\x18\x02 \x01(\tR\x05error\"\x94\x02\n" +
+	"\x10AnnouncementText\x12G\n" +
+	"\x05title\x18\x01 \x03(\v21.lift.notification.v1.AnnouncementText.TitleEntryR\x05title\x12D\n" +
+	"\x04body\x18\x02 \x03(\v20.lift.notification.v1.AnnouncementText.BodyEntryR\x04body\x1a8\n" +
+	"\n" +
+	"TitleEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a7\n" +
+	"\tBodyEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xe0\x02\n" +
+	"\x1bSendAnnouncementPushRequest\x12\x1a\n" +
+	"\baudience\x18\x01 \x01(\tR\baudience\x12\x19\n" +
+	"\buser_ids\x18\x02 \x03(\tR\auserIds\x12:\n" +
+	"\x04text\x18\x03 \x01(\v2&.lift.notification.v1.AnnouncementTextR\x04text\x12\x1b\n" +
+	"\timage_url\x18\x04 \x01(\tR\bimageUrl\x12O\n" +
+	"\x04data\x18\x05 \x03(\v2;.lift.notification.v1.SendAnnouncementPushRequest.DataEntryR\x04data\x12'\n" +
+	"\x0fidempotency_key\x18\x06 \x01(\tR\x0eidempotencyKey\x1a7\n" +
+	"\tDataEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"q\n" +
+	"\x1cSendAnnouncementPushResponse\x12\x1f\n" +
+	"\vprovider_id\x18\x01 \x01(\tR\n" +
+	"providerId\x120\n" +
+	"\x14unreachable_user_ids\x18\x02 \x03(\tR\x12unreachableUserIds\"S\n" +
+	"\x1aSendAnnouncementSmsRequest\x12!\n" +
+	"\fphone_number\x18\x01 \x01(\tR\vphoneNumber\x12\x12\n" +
+	"\x04text\x18\x02 \x01(\tR\x04text\"\xe3\x01\n" +
+	"\x1bSendAnnouncementSmsResponse\x12P\n" +
+	"\x06result\x18\x01 \x01(\x0e28.lift.notification.v1.SendAnnouncementSmsResponse.ResultR\x06result\x12\x14\n" +
+	"\x05error\x18\x02 \x01(\tR\x05error\"\\\n" +
+	"\x06Result\x12\x16\n" +
+	"\x12RESULT_UNSPECIFIED\x10\x00\x12\x13\n" +
+	"\x0fRESULT_ACCEPTED\x10\x01\x12\x11\n" +
+	"\rRESULT_FAILED\x10\x02\x12\x12\n" +
+	"\x0eRESULT_UNKNOWN\x10\x032\xaa\x04\n" +
 	"\x13NotificationService\x12V\n" +
 	"\aSendOTP\x12$.lift.notification.v1.SendOTPRequest\x1a%.lift.notification.v1.SendOTPResponse\x12V\n" +
 	"\aSendSms\x12$.lift.notification.v1.SendSmsRequest\x1a%.lift.notification.v1.SendSmsResponse\x12h\n" +
-	"\rSendTestEmail\x12*.lift.notification.v1.SendTestEmailRequest\x1a+.lift.notification.v1.SendTestEmailResponseBJZHgithub.com/graytech-lk/lift-protos/gen/go/notification/v1;notificationv1b\x06proto3"
+	"\rSendTestEmail\x12*.lift.notification.v1.SendTestEmailRequest\x1a+.lift.notification.v1.SendTestEmailResponse\x12}\n" +
+	"\x14SendAnnouncementPush\x121.lift.notification.v1.SendAnnouncementPushRequest\x1a2.lift.notification.v1.SendAnnouncementPushResponse\x12z\n" +
+	"\x13SendAnnouncementSms\x120.lift.notification.v1.SendAnnouncementSmsRequest\x1a1.lift.notification.v1.SendAnnouncementSmsResponseBJZHgithub.com/graytech-lk/lift-protos/gen/go/notification/v1;notificationv1b\x06proto3"
 
 var (
 	file_notification_v1_notification_proto_rawDescOnce sync.Once
@@ -488,31 +889,50 @@ func file_notification_v1_notification_proto_rawDescGZIP() []byte {
 	return file_notification_v1_notification_proto_rawDescData
 }
 
-var file_notification_v1_notification_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_notification_v1_notification_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_notification_v1_notification_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_notification_v1_notification_proto_goTypes = []any{
-	(*SendOTPRequest)(nil),        // 0: lift.notification.v1.SendOTPRequest
-	(*SendOTPResponse)(nil),       // 1: lift.notification.v1.SendOTPResponse
-	(*SendSmsRequest)(nil),        // 2: lift.notification.v1.SendSmsRequest
-	(*SendSmsResponse)(nil),       // 3: lift.notification.v1.SendSmsResponse
-	(*SendTestEmailRequest)(nil),  // 4: lift.notification.v1.SendTestEmailRequest
-	(*SendTestEmailResponse)(nil), // 5: lift.notification.v1.SendTestEmailResponse
-	nil,                           // 6: lift.notification.v1.SendOTPRequest.DataEntry
-	nil,                           // 7: lift.notification.v1.SendSmsRequest.TemplateDataEntry
+	(SendAnnouncementSmsResponse_Result)(0), // 0: lift.notification.v1.SendAnnouncementSmsResponse.Result
+	(*SendOTPRequest)(nil),                  // 1: lift.notification.v1.SendOTPRequest
+	(*SendOTPResponse)(nil),                 // 2: lift.notification.v1.SendOTPResponse
+	(*SendSmsRequest)(nil),                  // 3: lift.notification.v1.SendSmsRequest
+	(*SendSmsResponse)(nil),                 // 4: lift.notification.v1.SendSmsResponse
+	(*SendTestEmailRequest)(nil),            // 5: lift.notification.v1.SendTestEmailRequest
+	(*SendTestEmailResponse)(nil),           // 6: lift.notification.v1.SendTestEmailResponse
+	(*AnnouncementText)(nil),                // 7: lift.notification.v1.AnnouncementText
+	(*SendAnnouncementPushRequest)(nil),     // 8: lift.notification.v1.SendAnnouncementPushRequest
+	(*SendAnnouncementPushResponse)(nil),    // 9: lift.notification.v1.SendAnnouncementPushResponse
+	(*SendAnnouncementSmsRequest)(nil),      // 10: lift.notification.v1.SendAnnouncementSmsRequest
+	(*SendAnnouncementSmsResponse)(nil),     // 11: lift.notification.v1.SendAnnouncementSmsResponse
+	nil,                                     // 12: lift.notification.v1.SendOTPRequest.DataEntry
+	nil,                                     // 13: lift.notification.v1.SendSmsRequest.TemplateDataEntry
+	nil,                                     // 14: lift.notification.v1.AnnouncementText.TitleEntry
+	nil,                                     // 15: lift.notification.v1.AnnouncementText.BodyEntry
+	nil,                                     // 16: lift.notification.v1.SendAnnouncementPushRequest.DataEntry
 }
 var file_notification_v1_notification_proto_depIdxs = []int32{
-	6, // 0: lift.notification.v1.SendOTPRequest.data:type_name -> lift.notification.v1.SendOTPRequest.DataEntry
-	7, // 1: lift.notification.v1.SendSmsRequest.template_data:type_name -> lift.notification.v1.SendSmsRequest.TemplateDataEntry
-	0, // 2: lift.notification.v1.NotificationService.SendOTP:input_type -> lift.notification.v1.SendOTPRequest
-	2, // 3: lift.notification.v1.NotificationService.SendSms:input_type -> lift.notification.v1.SendSmsRequest
-	4, // 4: lift.notification.v1.NotificationService.SendTestEmail:input_type -> lift.notification.v1.SendTestEmailRequest
-	1, // 5: lift.notification.v1.NotificationService.SendOTP:output_type -> lift.notification.v1.SendOTPResponse
-	3, // 6: lift.notification.v1.NotificationService.SendSms:output_type -> lift.notification.v1.SendSmsResponse
-	5, // 7: lift.notification.v1.NotificationService.SendTestEmail:output_type -> lift.notification.v1.SendTestEmailResponse
-	5, // [5:8] is the sub-list for method output_type
-	2, // [2:5] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	12, // 0: lift.notification.v1.SendOTPRequest.data:type_name -> lift.notification.v1.SendOTPRequest.DataEntry
+	13, // 1: lift.notification.v1.SendSmsRequest.template_data:type_name -> lift.notification.v1.SendSmsRequest.TemplateDataEntry
+	14, // 2: lift.notification.v1.AnnouncementText.title:type_name -> lift.notification.v1.AnnouncementText.TitleEntry
+	15, // 3: lift.notification.v1.AnnouncementText.body:type_name -> lift.notification.v1.AnnouncementText.BodyEntry
+	7,  // 4: lift.notification.v1.SendAnnouncementPushRequest.text:type_name -> lift.notification.v1.AnnouncementText
+	16, // 5: lift.notification.v1.SendAnnouncementPushRequest.data:type_name -> lift.notification.v1.SendAnnouncementPushRequest.DataEntry
+	0,  // 6: lift.notification.v1.SendAnnouncementSmsResponse.result:type_name -> lift.notification.v1.SendAnnouncementSmsResponse.Result
+	1,  // 7: lift.notification.v1.NotificationService.SendOTP:input_type -> lift.notification.v1.SendOTPRequest
+	3,  // 8: lift.notification.v1.NotificationService.SendSms:input_type -> lift.notification.v1.SendSmsRequest
+	5,  // 9: lift.notification.v1.NotificationService.SendTestEmail:input_type -> lift.notification.v1.SendTestEmailRequest
+	8,  // 10: lift.notification.v1.NotificationService.SendAnnouncementPush:input_type -> lift.notification.v1.SendAnnouncementPushRequest
+	10, // 11: lift.notification.v1.NotificationService.SendAnnouncementSms:input_type -> lift.notification.v1.SendAnnouncementSmsRequest
+	2,  // 12: lift.notification.v1.NotificationService.SendOTP:output_type -> lift.notification.v1.SendOTPResponse
+	4,  // 13: lift.notification.v1.NotificationService.SendSms:output_type -> lift.notification.v1.SendSmsResponse
+	6,  // 14: lift.notification.v1.NotificationService.SendTestEmail:output_type -> lift.notification.v1.SendTestEmailResponse
+	9,  // 15: lift.notification.v1.NotificationService.SendAnnouncementPush:output_type -> lift.notification.v1.SendAnnouncementPushResponse
+	11, // 16: lift.notification.v1.NotificationService.SendAnnouncementSms:output_type -> lift.notification.v1.SendAnnouncementSmsResponse
+	12, // [12:17] is the sub-list for method output_type
+	7,  // [7:12] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_notification_v1_notification_proto_init() }
@@ -525,13 +945,14 @@ func file_notification_v1_notification_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_notification_v1_notification_proto_rawDesc), len(file_notification_v1_notification_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   8,
+			NumEnums:      1,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_notification_v1_notification_proto_goTypes,
 		DependencyIndexes: file_notification_v1_notification_proto_depIdxs,
+		EnumInfos:         file_notification_v1_notification_proto_enumTypes,
 		MessageInfos:      file_notification_v1_notification_proto_msgTypes,
 	}.Build()
 	File_notification_v1_notification_proto = out.File

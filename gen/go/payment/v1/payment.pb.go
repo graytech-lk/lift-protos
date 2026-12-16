@@ -832,6 +832,98 @@ func (x *ListCorporatePaymentMethodsResponse) GetMethods() []*UserPaymentMethod 
 	return nil
 }
 
+// ListCorporateCustomerIdsRequest asks which app customers belong to a company
+// (LIFT-2546).
+type ListCorporateCustomerIdsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Empty means any company.
+	CorporateIds  []string `protobuf:"bytes,1,rep,name=corporate_ids,json=corporateIds,proto3" json:"corporate_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListCorporateCustomerIdsRequest) Reset() {
+	*x = ListCorporateCustomerIdsRequest{}
+	mi := &file_payment_v1_payment_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCorporateCustomerIdsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCorporateCustomerIdsRequest) ProtoMessage() {}
+
+func (x *ListCorporateCustomerIdsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_payment_v1_payment_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCorporateCustomerIdsRequest.ProtoReflect.Descriptor instead.
+func (*ListCorporateCustomerIdsRequest) Descriptor() ([]byte, []int) {
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ListCorporateCustomerIdsRequest) GetCorporateIds() []string {
+	if x != nil {
+		return x.CorporateIds
+	}
+	return nil
+}
+
+type ListCorporateCustomerIdsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Distinct identity customer ids with an enabled corporate payment method.
+	CustomerIds   []string `protobuf:"bytes,1,rep,name=customer_ids,json=customerIds,proto3" json:"customer_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListCorporateCustomerIdsResponse) Reset() {
+	*x = ListCorporateCustomerIdsResponse{}
+	mi := &file_payment_v1_payment_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListCorporateCustomerIdsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListCorporateCustomerIdsResponse) ProtoMessage() {}
+
+func (x *ListCorporateCustomerIdsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_payment_v1_payment_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListCorporateCustomerIdsResponse.ProtoReflect.Descriptor instead.
+func (*ListCorporateCustomerIdsResponse) Descriptor() ([]byte, []int) {
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ListCorporateCustomerIdsResponse) GetCustomerIds() []string {
+	if x != nil {
+		return x.CustomerIds
+	}
+	return nil
+}
+
 type UpdatePaymentMethodStatusRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -842,7 +934,7 @@ type UpdatePaymentMethodStatusRequest struct {
 
 func (x *UpdatePaymentMethodStatusRequest) Reset() {
 	*x = UpdatePaymentMethodStatusRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[15]
+	mi := &file_payment_v1_payment_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -854,7 +946,7 @@ func (x *UpdatePaymentMethodStatusRequest) String() string {
 func (*UpdatePaymentMethodStatusRequest) ProtoMessage() {}
 
 func (x *UpdatePaymentMethodStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[15]
+	mi := &file_payment_v1_payment_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -867,7 +959,7 @@ func (x *UpdatePaymentMethodStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePaymentMethodStatusRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePaymentMethodStatusRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{15}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *UpdatePaymentMethodStatusRequest) GetId() string {
@@ -893,7 +985,7 @@ type UpdatePaymentMethodStatusResponse struct {
 
 func (x *UpdatePaymentMethodStatusResponse) Reset() {
 	*x = UpdatePaymentMethodStatusResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[16]
+	mi := &file_payment_v1_payment_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -905,7 +997,7 @@ func (x *UpdatePaymentMethodStatusResponse) String() string {
 func (*UpdatePaymentMethodStatusResponse) ProtoMessage() {}
 
 func (x *UpdatePaymentMethodStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[16]
+	mi := &file_payment_v1_payment_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -918,7 +1010,7 @@ func (x *UpdatePaymentMethodStatusResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdatePaymentMethodStatusResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePaymentMethodStatusResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{16}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *UpdatePaymentMethodStatusResponse) GetMethod() *UserPaymentMethod {
@@ -940,7 +1032,7 @@ type UpdateUserPaymentMethodRequest struct {
 
 func (x *UpdateUserPaymentMethodRequest) Reset() {
 	*x = UpdateUserPaymentMethodRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[17]
+	mi := &file_payment_v1_payment_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -952,7 +1044,7 @@ func (x *UpdateUserPaymentMethodRequest) String() string {
 func (*UpdateUserPaymentMethodRequest) ProtoMessage() {}
 
 func (x *UpdateUserPaymentMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[17]
+	mi := &file_payment_v1_payment_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -965,7 +1057,7 @@ func (x *UpdateUserPaymentMethodRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateUserPaymentMethodRequest.ProtoReflect.Descriptor instead.
 func (*UpdateUserPaymentMethodRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{17}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *UpdateUserPaymentMethodRequest) GetUserType() string {
@@ -1005,7 +1097,7 @@ type UpdateUserPaymentMethodResponse struct {
 
 func (x *UpdateUserPaymentMethodResponse) Reset() {
 	*x = UpdateUserPaymentMethodResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[18]
+	mi := &file_payment_v1_payment_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1017,7 +1109,7 @@ func (x *UpdateUserPaymentMethodResponse) String() string {
 func (*UpdateUserPaymentMethodResponse) ProtoMessage() {}
 
 func (x *UpdateUserPaymentMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[18]
+	mi := &file_payment_v1_payment_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1030,7 +1122,7 @@ func (x *UpdateUserPaymentMethodResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateUserPaymentMethodResponse.ProtoReflect.Descriptor instead.
 func (*UpdateUserPaymentMethodResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{18}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *UpdateUserPaymentMethodResponse) GetMethod() *UserPaymentMethod {
@@ -1051,7 +1143,7 @@ type SetDefaultUserPaymentMethodRequest struct {
 
 func (x *SetDefaultUserPaymentMethodRequest) Reset() {
 	*x = SetDefaultUserPaymentMethodRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[19]
+	mi := &file_payment_v1_payment_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1063,7 +1155,7 @@ func (x *SetDefaultUserPaymentMethodRequest) String() string {
 func (*SetDefaultUserPaymentMethodRequest) ProtoMessage() {}
 
 func (x *SetDefaultUserPaymentMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[19]
+	mi := &file_payment_v1_payment_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1076,7 +1168,7 @@ func (x *SetDefaultUserPaymentMethodRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use SetDefaultUserPaymentMethodRequest.ProtoReflect.Descriptor instead.
 func (*SetDefaultUserPaymentMethodRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{19}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *SetDefaultUserPaymentMethodRequest) GetUserType() string {
@@ -1109,7 +1201,7 @@ type SetDefaultUserPaymentMethodResponse struct {
 
 func (x *SetDefaultUserPaymentMethodResponse) Reset() {
 	*x = SetDefaultUserPaymentMethodResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[20]
+	mi := &file_payment_v1_payment_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1121,7 +1213,7 @@ func (x *SetDefaultUserPaymentMethodResponse) String() string {
 func (*SetDefaultUserPaymentMethodResponse) ProtoMessage() {}
 
 func (x *SetDefaultUserPaymentMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[20]
+	mi := &file_payment_v1_payment_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1134,7 +1226,7 @@ func (x *SetDefaultUserPaymentMethodResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use SetDefaultUserPaymentMethodResponse.ProtoReflect.Descriptor instead.
 func (*SetDefaultUserPaymentMethodResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{20}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *SetDefaultUserPaymentMethodResponse) GetMethod() *UserPaymentMethod {
@@ -1155,7 +1247,7 @@ type DeleteUserPaymentMethodRequest struct {
 
 func (x *DeleteUserPaymentMethodRequest) Reset() {
 	*x = DeleteUserPaymentMethodRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[21]
+	mi := &file_payment_v1_payment_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1167,7 +1259,7 @@ func (x *DeleteUserPaymentMethodRequest) String() string {
 func (*DeleteUserPaymentMethodRequest) ProtoMessage() {}
 
 func (x *DeleteUserPaymentMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[21]
+	mi := &file_payment_v1_payment_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1180,7 +1272,7 @@ func (x *DeleteUserPaymentMethodRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUserPaymentMethodRequest.ProtoReflect.Descriptor instead.
 func (*DeleteUserPaymentMethodRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{21}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *DeleteUserPaymentMethodRequest) GetUserType() string {
@@ -1213,7 +1305,7 @@ type DeleteUserPaymentMethodResponse struct {
 
 func (x *DeleteUserPaymentMethodResponse) Reset() {
 	*x = DeleteUserPaymentMethodResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[22]
+	mi := &file_payment_v1_payment_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1225,7 +1317,7 @@ func (x *DeleteUserPaymentMethodResponse) String() string {
 func (*DeleteUserPaymentMethodResponse) ProtoMessage() {}
 
 func (x *DeleteUserPaymentMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[22]
+	mi := &file_payment_v1_payment_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1238,7 +1330,7 @@ func (x *DeleteUserPaymentMethodResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUserPaymentMethodResponse.ProtoReflect.Descriptor instead.
 func (*DeleteUserPaymentMethodResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{22}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *DeleteUserPaymentMethodResponse) GetStatus() string {
@@ -1258,7 +1350,7 @@ type AddPromoCodeUserPaymentMethodRequest struct {
 
 func (x *AddPromoCodeUserPaymentMethodRequest) Reset() {
 	*x = AddPromoCodeUserPaymentMethodRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[23]
+	mi := &file_payment_v1_payment_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1270,7 +1362,7 @@ func (x *AddPromoCodeUserPaymentMethodRequest) String() string {
 func (*AddPromoCodeUserPaymentMethodRequest) ProtoMessage() {}
 
 func (x *AddPromoCodeUserPaymentMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[23]
+	mi := &file_payment_v1_payment_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1283,7 +1375,7 @@ func (x *AddPromoCodeUserPaymentMethodRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use AddPromoCodeUserPaymentMethodRequest.ProtoReflect.Descriptor instead.
 func (*AddPromoCodeUserPaymentMethodRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{23}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *AddPromoCodeUserPaymentMethodRequest) GetUserId() string {
@@ -1309,7 +1401,7 @@ type AddPromoCodeUserPaymentMethodResponse struct {
 
 func (x *AddPromoCodeUserPaymentMethodResponse) Reset() {
 	*x = AddPromoCodeUserPaymentMethodResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[24]
+	mi := &file_payment_v1_payment_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1321,7 +1413,7 @@ func (x *AddPromoCodeUserPaymentMethodResponse) String() string {
 func (*AddPromoCodeUserPaymentMethodResponse) ProtoMessage() {}
 
 func (x *AddPromoCodeUserPaymentMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[24]
+	mi := &file_payment_v1_payment_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1334,7 +1426,7 @@ func (x *AddPromoCodeUserPaymentMethodResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use AddPromoCodeUserPaymentMethodResponse.ProtoReflect.Descriptor instead.
 func (*AddPromoCodeUserPaymentMethodResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{24}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *AddPromoCodeUserPaymentMethodResponse) GetMethod() *UserPaymentMethod {
@@ -1358,7 +1450,7 @@ type ConsumePromoCodeUserPaymentMethodRequest struct {
 
 func (x *ConsumePromoCodeUserPaymentMethodRequest) Reset() {
 	*x = ConsumePromoCodeUserPaymentMethodRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[25]
+	mi := &file_payment_v1_payment_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1370,7 +1462,7 @@ func (x *ConsumePromoCodeUserPaymentMethodRequest) String() string {
 func (*ConsumePromoCodeUserPaymentMethodRequest) ProtoMessage() {}
 
 func (x *ConsumePromoCodeUserPaymentMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[25]
+	mi := &file_payment_v1_payment_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1383,7 +1475,7 @@ func (x *ConsumePromoCodeUserPaymentMethodRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use ConsumePromoCodeUserPaymentMethodRequest.ProtoReflect.Descriptor instead.
 func (*ConsumePromoCodeUserPaymentMethodRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{25}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ConsumePromoCodeUserPaymentMethodRequest) GetUserId() string {
@@ -1416,7 +1508,7 @@ type ConsumePromoCodeUserPaymentMethodResponse struct {
 
 func (x *ConsumePromoCodeUserPaymentMethodResponse) Reset() {
 	*x = ConsumePromoCodeUserPaymentMethodResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[26]
+	mi := &file_payment_v1_payment_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1428,7 +1520,7 @@ func (x *ConsumePromoCodeUserPaymentMethodResponse) String() string {
 func (*ConsumePromoCodeUserPaymentMethodResponse) ProtoMessage() {}
 
 func (x *ConsumePromoCodeUserPaymentMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[26]
+	mi := &file_payment_v1_payment_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1441,7 +1533,7 @@ func (x *ConsumePromoCodeUserPaymentMethodResponse) ProtoReflect() protoreflect.
 
 // Deprecated: Use ConsumePromoCodeUserPaymentMethodResponse.ProtoReflect.Descriptor instead.
 func (*ConsumePromoCodeUserPaymentMethodResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{26}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ConsumePromoCodeUserPaymentMethodResponse) GetMethod() *UserPaymentMethod {
@@ -1460,7 +1552,7 @@ type EnsureDefaultCashUserPaymentMethodRequest struct {
 
 func (x *EnsureDefaultCashUserPaymentMethodRequest) Reset() {
 	*x = EnsureDefaultCashUserPaymentMethodRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[27]
+	mi := &file_payment_v1_payment_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1472,7 +1564,7 @@ func (x *EnsureDefaultCashUserPaymentMethodRequest) String() string {
 func (*EnsureDefaultCashUserPaymentMethodRequest) ProtoMessage() {}
 
 func (x *EnsureDefaultCashUserPaymentMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[27]
+	mi := &file_payment_v1_payment_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1485,7 +1577,7 @@ func (x *EnsureDefaultCashUserPaymentMethodRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use EnsureDefaultCashUserPaymentMethodRequest.ProtoReflect.Descriptor instead.
 func (*EnsureDefaultCashUserPaymentMethodRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{27}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *EnsureDefaultCashUserPaymentMethodRequest) GetUserId() string {
@@ -1505,7 +1597,7 @@ type EnsureDefaultCashUserPaymentMethodResponse struct {
 
 func (x *EnsureDefaultCashUserPaymentMethodResponse) Reset() {
 	*x = EnsureDefaultCashUserPaymentMethodResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[28]
+	mi := &file_payment_v1_payment_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1517,7 +1609,7 @@ func (x *EnsureDefaultCashUserPaymentMethodResponse) String() string {
 func (*EnsureDefaultCashUserPaymentMethodResponse) ProtoMessage() {}
 
 func (x *EnsureDefaultCashUserPaymentMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[28]
+	mi := &file_payment_v1_payment_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1530,7 +1622,7 @@ func (x *EnsureDefaultCashUserPaymentMethodResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use EnsureDefaultCashUserPaymentMethodResponse.ProtoReflect.Descriptor instead.
 func (*EnsureDefaultCashUserPaymentMethodResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{28}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *EnsureDefaultCashUserPaymentMethodResponse) GetMethod() *UserPaymentMethod {
@@ -1560,7 +1652,7 @@ type CreateCorporateUserPaymentMethodRequest struct {
 
 func (x *CreateCorporateUserPaymentMethodRequest) Reset() {
 	*x = CreateCorporateUserPaymentMethodRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[29]
+	mi := &file_payment_v1_payment_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1572,7 +1664,7 @@ func (x *CreateCorporateUserPaymentMethodRequest) String() string {
 func (*CreateCorporateUserPaymentMethodRequest) ProtoMessage() {}
 
 func (x *CreateCorporateUserPaymentMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[29]
+	mi := &file_payment_v1_payment_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1585,7 +1677,7 @@ func (x *CreateCorporateUserPaymentMethodRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use CreateCorporateUserPaymentMethodRequest.ProtoReflect.Descriptor instead.
 func (*CreateCorporateUserPaymentMethodRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{29}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *CreateCorporateUserPaymentMethodRequest) GetUserId() string {
@@ -1632,7 +1724,7 @@ type CreateCorporateUserPaymentMethodResponse struct {
 
 func (x *CreateCorporateUserPaymentMethodResponse) Reset() {
 	*x = CreateCorporateUserPaymentMethodResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[30]
+	mi := &file_payment_v1_payment_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1644,7 +1736,7 @@ func (x *CreateCorporateUserPaymentMethodResponse) String() string {
 func (*CreateCorporateUserPaymentMethodResponse) ProtoMessage() {}
 
 func (x *CreateCorporateUserPaymentMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[30]
+	mi := &file_payment_v1_payment_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1657,7 +1749,7 @@ func (x *CreateCorporateUserPaymentMethodResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use CreateCorporateUserPaymentMethodResponse.ProtoReflect.Descriptor instead.
 func (*CreateCorporateUserPaymentMethodResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{30}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *CreateCorporateUserPaymentMethodResponse) GetMethod() *UserPaymentMethod {
@@ -1677,7 +1769,7 @@ type PaymentMethodConfig struct {
 
 func (x *PaymentMethodConfig) Reset() {
 	*x = PaymentMethodConfig{}
-	mi := &file_payment_v1_payment_proto_msgTypes[31]
+	mi := &file_payment_v1_payment_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1689,7 +1781,7 @@ func (x *PaymentMethodConfig) String() string {
 func (*PaymentMethodConfig) ProtoMessage() {}
 
 func (x *PaymentMethodConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[31]
+	mi := &file_payment_v1_payment_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1702,7 +1794,7 @@ func (x *PaymentMethodConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentMethodConfig.ProtoReflect.Descriptor instead.
 func (*PaymentMethodConfig) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{31}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *PaymentMethodConfig) GetId() string {
@@ -1728,7 +1820,7 @@ type GetPaymentMethodByNameRequest struct {
 
 func (x *GetPaymentMethodByNameRequest) Reset() {
 	*x = GetPaymentMethodByNameRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[32]
+	mi := &file_payment_v1_payment_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1740,7 +1832,7 @@ func (x *GetPaymentMethodByNameRequest) String() string {
 func (*GetPaymentMethodByNameRequest) ProtoMessage() {}
 
 func (x *GetPaymentMethodByNameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[32]
+	mi := &file_payment_v1_payment_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1753,7 +1845,7 @@ func (x *GetPaymentMethodByNameRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPaymentMethodByNameRequest.ProtoReflect.Descriptor instead.
 func (*GetPaymentMethodByNameRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{32}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *GetPaymentMethodByNameRequest) GetName() string {
@@ -1772,7 +1864,7 @@ type GetPaymentMethodByNameResponse struct {
 
 func (x *GetPaymentMethodByNameResponse) Reset() {
 	*x = GetPaymentMethodByNameResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[33]
+	mi := &file_payment_v1_payment_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1784,7 +1876,7 @@ func (x *GetPaymentMethodByNameResponse) String() string {
 func (*GetPaymentMethodByNameResponse) ProtoMessage() {}
 
 func (x *GetPaymentMethodByNameResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[33]
+	mi := &file_payment_v1_payment_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1797,7 +1889,7 @@ func (x *GetPaymentMethodByNameResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPaymentMethodByNameResponse.ProtoReflect.Descriptor instead.
 func (*GetPaymentMethodByNameResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{33}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GetPaymentMethodByNameResponse) GetPaymentMethod() *PaymentMethodConfig {
@@ -1831,7 +1923,7 @@ type Payment struct {
 
 func (x *Payment) Reset() {
 	*x = Payment{}
-	mi := &file_payment_v1_payment_proto_msgTypes[34]
+	mi := &file_payment_v1_payment_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1843,7 +1935,7 @@ func (x *Payment) String() string {
 func (*Payment) ProtoMessage() {}
 
 func (x *Payment) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[34]
+	mi := &file_payment_v1_payment_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1856,7 +1948,7 @@ func (x *Payment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Payment.ProtoReflect.Descriptor instead.
 func (*Payment) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{34}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *Payment) GetId() string {
@@ -1984,7 +2076,7 @@ type PaymentEvent struct {
 
 func (x *PaymentEvent) Reset() {
 	*x = PaymentEvent{}
-	mi := &file_payment_v1_payment_proto_msgTypes[35]
+	mi := &file_payment_v1_payment_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1996,7 +2088,7 @@ func (x *PaymentEvent) String() string {
 func (*PaymentEvent) ProtoMessage() {}
 
 func (x *PaymentEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[35]
+	mi := &file_payment_v1_payment_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2009,7 +2101,7 @@ func (x *PaymentEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentEvent.ProtoReflect.Descriptor instead.
 func (*PaymentEvent) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{35}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *PaymentEvent) GetId() string {
@@ -2093,7 +2185,7 @@ type ListPaymentsByMethodRequest struct {
 
 func (x *ListPaymentsByMethodRequest) Reset() {
 	*x = ListPaymentsByMethodRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[36]
+	mi := &file_payment_v1_payment_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2105,7 +2197,7 @@ func (x *ListPaymentsByMethodRequest) String() string {
 func (*ListPaymentsByMethodRequest) ProtoMessage() {}
 
 func (x *ListPaymentsByMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[36]
+	mi := &file_payment_v1_payment_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2118,7 +2210,7 @@ func (x *ListPaymentsByMethodRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPaymentsByMethodRequest.ProtoReflect.Descriptor instead.
 func (*ListPaymentsByMethodRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{36}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListPaymentsByMethodRequest) GetPaymentMethodIds() []string {
@@ -2151,7 +2243,7 @@ type ListPaymentsByMethodResponse struct {
 
 func (x *ListPaymentsByMethodResponse) Reset() {
 	*x = ListPaymentsByMethodResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[37]
+	mi := &file_payment_v1_payment_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2163,7 +2255,7 @@ func (x *ListPaymentsByMethodResponse) String() string {
 func (*ListPaymentsByMethodResponse) ProtoMessage() {}
 
 func (x *ListPaymentsByMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[37]
+	mi := &file_payment_v1_payment_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2176,7 +2268,7 @@ func (x *ListPaymentsByMethodResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPaymentsByMethodResponse.ProtoReflect.Descriptor instead.
 func (*ListPaymentsByMethodResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{37}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ListPaymentsByMethodResponse) GetPayments() []*Payment {
@@ -2200,7 +2292,7 @@ type InsertPaymentRequest struct {
 
 func (x *InsertPaymentRequest) Reset() {
 	*x = InsertPaymentRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[38]
+	mi := &file_payment_v1_payment_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2212,7 +2304,7 @@ func (x *InsertPaymentRequest) String() string {
 func (*InsertPaymentRequest) ProtoMessage() {}
 
 func (x *InsertPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[38]
+	mi := &file_payment_v1_payment_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2225,7 +2317,7 @@ func (x *InsertPaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InsertPaymentRequest.ProtoReflect.Descriptor instead.
 func (*InsertPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{38}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *InsertPaymentRequest) GetServiceRequestId() string {
@@ -2279,7 +2371,7 @@ type InsertPaymentResponse struct {
 
 func (x *InsertPaymentResponse) Reset() {
 	*x = InsertPaymentResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[39]
+	mi := &file_payment_v1_payment_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2291,7 +2383,7 @@ func (x *InsertPaymentResponse) String() string {
 func (*InsertPaymentResponse) ProtoMessage() {}
 
 func (x *InsertPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[39]
+	mi := &file_payment_v1_payment_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2304,7 +2396,7 @@ func (x *InsertPaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InsertPaymentResponse.ProtoReflect.Descriptor instead.
 func (*InsertPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{39}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *InsertPaymentResponse) GetPayment() *Payment {
@@ -2323,7 +2415,7 @@ type GetPaymentByServiceRequestIDRequest struct {
 
 func (x *GetPaymentByServiceRequestIDRequest) Reset() {
 	*x = GetPaymentByServiceRequestIDRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[40]
+	mi := &file_payment_v1_payment_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2335,7 +2427,7 @@ func (x *GetPaymentByServiceRequestIDRequest) String() string {
 func (*GetPaymentByServiceRequestIDRequest) ProtoMessage() {}
 
 func (x *GetPaymentByServiceRequestIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[40]
+	mi := &file_payment_v1_payment_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2348,7 +2440,7 @@ func (x *GetPaymentByServiceRequestIDRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetPaymentByServiceRequestIDRequest.ProtoReflect.Descriptor instead.
 func (*GetPaymentByServiceRequestIDRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{40}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *GetPaymentByServiceRequestIDRequest) GetServiceRequestId() string {
@@ -2367,7 +2459,7 @@ type GetPaymentByServiceRequestIDResponse struct {
 
 func (x *GetPaymentByServiceRequestIDResponse) Reset() {
 	*x = GetPaymentByServiceRequestIDResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[41]
+	mi := &file_payment_v1_payment_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2379,7 +2471,7 @@ func (x *GetPaymentByServiceRequestIDResponse) String() string {
 func (*GetPaymentByServiceRequestIDResponse) ProtoMessage() {}
 
 func (x *GetPaymentByServiceRequestIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[41]
+	mi := &file_payment_v1_payment_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2392,7 +2484,7 @@ func (x *GetPaymentByServiceRequestIDResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetPaymentByServiceRequestIDResponse.ProtoReflect.Descriptor instead.
 func (*GetPaymentByServiceRequestIDResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{41}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *GetPaymentByServiceRequestIDResponse) GetPayment() *Payment {
@@ -2418,7 +2510,7 @@ type FinalizePaymentRequest struct {
 
 func (x *FinalizePaymentRequest) Reset() {
 	*x = FinalizePaymentRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[42]
+	mi := &file_payment_v1_payment_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2430,7 +2522,7 @@ func (x *FinalizePaymentRequest) String() string {
 func (*FinalizePaymentRequest) ProtoMessage() {}
 
 func (x *FinalizePaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[42]
+	mi := &file_payment_v1_payment_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2443,7 +2535,7 @@ func (x *FinalizePaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinalizePaymentRequest.ProtoReflect.Descriptor instead.
 func (*FinalizePaymentRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{42}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *FinalizePaymentRequest) GetServiceRequestId() string {
@@ -2490,7 +2582,7 @@ type FinalizePaymentResponse struct {
 
 func (x *FinalizePaymentResponse) Reset() {
 	*x = FinalizePaymentResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[43]
+	mi := &file_payment_v1_payment_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2502,7 +2594,7 @@ func (x *FinalizePaymentResponse) String() string {
 func (*FinalizePaymentResponse) ProtoMessage() {}
 
 func (x *FinalizePaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[43]
+	mi := &file_payment_v1_payment_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2515,7 +2607,7 @@ func (x *FinalizePaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinalizePaymentResponse.ProtoReflect.Descriptor instead.
 func (*FinalizePaymentResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{43}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *FinalizePaymentResponse) GetPayment() *Payment {
@@ -2537,7 +2629,7 @@ type RidePaymentAuthorizeRequest struct {
 
 func (x *RidePaymentAuthorizeRequest) Reset() {
 	*x = RidePaymentAuthorizeRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[44]
+	mi := &file_payment_v1_payment_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2549,7 +2641,7 @@ func (x *RidePaymentAuthorizeRequest) String() string {
 func (*RidePaymentAuthorizeRequest) ProtoMessage() {}
 
 func (x *RidePaymentAuthorizeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[44]
+	mi := &file_payment_v1_payment_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2562,7 +2654,7 @@ func (x *RidePaymentAuthorizeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RidePaymentAuthorizeRequest.ProtoReflect.Descriptor instead.
 func (*RidePaymentAuthorizeRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{44}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *RidePaymentAuthorizeRequest) GetServiceRequestId() string {
@@ -2595,7 +2687,7 @@ type RidePaymentAuthorizeResponse struct {
 
 func (x *RidePaymentAuthorizeResponse) Reset() {
 	*x = RidePaymentAuthorizeResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[45]
+	mi := &file_payment_v1_payment_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2607,7 +2699,7 @@ func (x *RidePaymentAuthorizeResponse) String() string {
 func (*RidePaymentAuthorizeResponse) ProtoMessage() {}
 
 func (x *RidePaymentAuthorizeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[45]
+	mi := &file_payment_v1_payment_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2620,7 +2712,7 @@ func (x *RidePaymentAuthorizeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RidePaymentAuthorizeResponse.ProtoReflect.Descriptor instead.
 func (*RidePaymentAuthorizeResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{45}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *RidePaymentAuthorizeResponse) GetPayment() *Payment {
@@ -2641,7 +2733,7 @@ type RidePaymentCaptureRequest struct {
 
 func (x *RidePaymentCaptureRequest) Reset() {
 	*x = RidePaymentCaptureRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[46]
+	mi := &file_payment_v1_payment_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2653,7 +2745,7 @@ func (x *RidePaymentCaptureRequest) String() string {
 func (*RidePaymentCaptureRequest) ProtoMessage() {}
 
 func (x *RidePaymentCaptureRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[46]
+	mi := &file_payment_v1_payment_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2666,7 +2758,7 @@ func (x *RidePaymentCaptureRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RidePaymentCaptureRequest.ProtoReflect.Descriptor instead.
 func (*RidePaymentCaptureRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{46}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *RidePaymentCaptureRequest) GetServiceRequestId() string {
@@ -2692,7 +2784,7 @@ type RidePaymentCaptureResponse struct {
 
 func (x *RidePaymentCaptureResponse) Reset() {
 	*x = RidePaymentCaptureResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[47]
+	mi := &file_payment_v1_payment_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2704,7 +2796,7 @@ func (x *RidePaymentCaptureResponse) String() string {
 func (*RidePaymentCaptureResponse) ProtoMessage() {}
 
 func (x *RidePaymentCaptureResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[47]
+	mi := &file_payment_v1_payment_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2717,7 +2809,7 @@ func (x *RidePaymentCaptureResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RidePaymentCaptureResponse.ProtoReflect.Descriptor instead.
 func (*RidePaymentCaptureResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{47}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *RidePaymentCaptureResponse) GetPayment() *Payment {
@@ -2739,7 +2831,7 @@ type RidePaymentReverseRequest struct {
 
 func (x *RidePaymentReverseRequest) Reset() {
 	*x = RidePaymentReverseRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[48]
+	mi := &file_payment_v1_payment_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2751,7 +2843,7 @@ func (x *RidePaymentReverseRequest) String() string {
 func (*RidePaymentReverseRequest) ProtoMessage() {}
 
 func (x *RidePaymentReverseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[48]
+	mi := &file_payment_v1_payment_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2764,7 +2856,7 @@ func (x *RidePaymentReverseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RidePaymentReverseRequest.ProtoReflect.Descriptor instead.
 func (*RidePaymentReverseRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{48}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *RidePaymentReverseRequest) GetServiceRequestId() string {
@@ -2797,7 +2889,7 @@ type RidePaymentReverseResponse struct {
 
 func (x *RidePaymentReverseResponse) Reset() {
 	*x = RidePaymentReverseResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[49]
+	mi := &file_payment_v1_payment_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2809,7 +2901,7 @@ func (x *RidePaymentReverseResponse) String() string {
 func (*RidePaymentReverseResponse) ProtoMessage() {}
 
 func (x *RidePaymentReverseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[49]
+	mi := &file_payment_v1_payment_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2822,7 +2914,7 @@ func (x *RidePaymentReverseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RidePaymentReverseResponse.ProtoReflect.Descriptor instead.
 func (*RidePaymentReverseResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{49}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *RidePaymentReverseResponse) GetPayment() *Payment {
@@ -2842,7 +2934,7 @@ type RidePaymentStatusRequest struct {
 
 func (x *RidePaymentStatusRequest) Reset() {
 	*x = RidePaymentStatusRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[50]
+	mi := &file_payment_v1_payment_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2854,7 +2946,7 @@ func (x *RidePaymentStatusRequest) String() string {
 func (*RidePaymentStatusRequest) ProtoMessage() {}
 
 func (x *RidePaymentStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[50]
+	mi := &file_payment_v1_payment_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2867,7 +2959,7 @@ func (x *RidePaymentStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RidePaymentStatusRequest.ProtoReflect.Descriptor instead.
 func (*RidePaymentStatusRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{50}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *RidePaymentStatusRequest) GetServiceRequestId() string {
@@ -2892,7 +2984,7 @@ type RidePaymentStatusResponse struct {
 
 func (x *RidePaymentStatusResponse) Reset() {
 	*x = RidePaymentStatusResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[51]
+	mi := &file_payment_v1_payment_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2904,7 +2996,7 @@ func (x *RidePaymentStatusResponse) String() string {
 func (*RidePaymentStatusResponse) ProtoMessage() {}
 
 func (x *RidePaymentStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[51]
+	mi := &file_payment_v1_payment_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2917,7 +3009,7 @@ func (x *RidePaymentStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RidePaymentStatusResponse.ProtoReflect.Descriptor instead.
 func (*RidePaymentStatusResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{51}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *RidePaymentStatusResponse) GetServiceRequestId() string {
@@ -2978,7 +3070,7 @@ type GetServiceRequestRequest struct {
 
 func (x *GetServiceRequestRequest) Reset() {
 	*x = GetServiceRequestRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[52]
+	mi := &file_payment_v1_payment_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2990,7 +3082,7 @@ func (x *GetServiceRequestRequest) String() string {
 func (*GetServiceRequestRequest) ProtoMessage() {}
 
 func (x *GetServiceRequestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[52]
+	mi := &file_payment_v1_payment_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3003,7 +3095,7 @@ func (x *GetServiceRequestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetServiceRequestRequest.ProtoReflect.Descriptor instead.
 func (*GetServiceRequestRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{52}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *GetServiceRequestRequest) GetServiceRequestId() string {
@@ -3023,7 +3115,7 @@ type ServiceRequest struct {
 
 func (x *ServiceRequest) Reset() {
 	*x = ServiceRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[53]
+	mi := &file_payment_v1_payment_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3035,7 +3127,7 @@ func (x *ServiceRequest) String() string {
 func (*ServiceRequest) ProtoMessage() {}
 
 func (x *ServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[53]
+	mi := &file_payment_v1_payment_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3048,7 +3140,7 @@ func (x *ServiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServiceRequest.ProtoReflect.Descriptor instead.
 func (*ServiceRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{53}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ServiceRequest) GetId() string {
@@ -3074,7 +3166,7 @@ type GetServiceRequestResponse struct {
 
 func (x *GetServiceRequestResponse) Reset() {
 	*x = GetServiceRequestResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[54]
+	mi := &file_payment_v1_payment_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3086,7 +3178,7 @@ func (x *GetServiceRequestResponse) String() string {
 func (*GetServiceRequestResponse) ProtoMessage() {}
 
 func (x *GetServiceRequestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[54]
+	mi := &file_payment_v1_payment_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3099,7 +3191,7 @@ func (x *GetServiceRequestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetServiceRequestResponse.ProtoReflect.Descriptor instead.
 func (*GetServiceRequestResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{54}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *GetServiceRequestResponse) GetRequest() *ServiceRequest {
@@ -3137,7 +3229,7 @@ type PromoCode struct {
 
 func (x *PromoCode) Reset() {
 	*x = PromoCode{}
-	mi := &file_payment_v1_payment_proto_msgTypes[55]
+	mi := &file_payment_v1_payment_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3149,7 +3241,7 @@ func (x *PromoCode) String() string {
 func (*PromoCode) ProtoMessage() {}
 
 func (x *PromoCode) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[55]
+	mi := &file_payment_v1_payment_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3162,7 +3254,7 @@ func (x *PromoCode) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PromoCode.ProtoReflect.Descriptor instead.
 func (*PromoCode) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{55}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *PromoCode) GetId() string {
@@ -3314,7 +3406,7 @@ type GetPromoCodeRequest struct {
 
 func (x *GetPromoCodeRequest) Reset() {
 	*x = GetPromoCodeRequest{}
-	mi := &file_payment_v1_payment_proto_msgTypes[56]
+	mi := &file_payment_v1_payment_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3326,7 +3418,7 @@ func (x *GetPromoCodeRequest) String() string {
 func (*GetPromoCodeRequest) ProtoMessage() {}
 
 func (x *GetPromoCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[56]
+	mi := &file_payment_v1_payment_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3339,7 +3431,7 @@ func (x *GetPromoCodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPromoCodeRequest.ProtoReflect.Descriptor instead.
 func (*GetPromoCodeRequest) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{56}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *GetPromoCodeRequest) GetId() string {
@@ -3358,7 +3450,7 @@ type GetPromoCodeResponse struct {
 
 func (x *GetPromoCodeResponse) Reset() {
 	*x = GetPromoCodeResponse{}
-	mi := &file_payment_v1_payment_proto_msgTypes[57]
+	mi := &file_payment_v1_payment_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3370,7 +3462,7 @@ func (x *GetPromoCodeResponse) String() string {
 func (*GetPromoCodeResponse) ProtoMessage() {}
 
 func (x *GetPromoCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_payment_v1_payment_proto_msgTypes[57]
+	mi := &file_payment_v1_payment_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3383,7 +3475,7 @@ func (x *GetPromoCodeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPromoCodeResponse.ProtoReflect.Descriptor instead.
 func (*GetPromoCodeResponse) Descriptor() ([]byte, []int) {
-	return file_payment_v1_payment_proto_rawDescGZIP(), []int{57}
+	return file_payment_v1_payment_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *GetPromoCodeResponse) GetPromocode() *PromoCode {
@@ -3447,7 +3539,11 @@ const file_payment_v1_payment_proto_rawDesc = "" +
 	"\fcorporate_id\x18\x01 \x01(\tR\vcorporateId\x12)\n" +
 	"\x10include_disabled\x18\x02 \x01(\bR\x0fincludeDisabled\"c\n" +
 	"#ListCorporatePaymentMethodsResponse\x12<\n" +
-	"\amethods\x18\x01 \x03(\v2\".lift.payment.v1.UserPaymentMethodR\amethods\"J\n" +
+	"\amethods\x18\x01 \x03(\v2\".lift.payment.v1.UserPaymentMethodR\amethods\"F\n" +
+	"\x1fListCorporateCustomerIdsRequest\x12#\n" +
+	"\rcorporate_ids\x18\x01 \x03(\tR\fcorporateIds\"E\n" +
+	" ListCorporateCustomerIdsResponse\x12!\n" +
+	"\fcustomer_ids\x18\x01 \x03(\tR\vcustomerIds\"J\n" +
 	" UpdatePaymentMethodStatusRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\x05R\x06status\"_\n" +
@@ -3630,12 +3726,13 @@ const file_payment_v1_payment_proto_rawDesc = "" +
 	"\x13GetPromoCodeRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"P\n" +
 	"\x14GetPromoCodeResponse\x128\n" +
-	"\tpromocode\x18\x01 \x01(\v2\x1a.lift.payment.v1.PromoCodeR\tpromocode2\x89\x12\n" +
+	"\tpromocode\x18\x01 \x01(\v2\x1a.lift.payment.v1.PromoCodeR\tpromocode2\x8a\x13\n" +
 	"\x14PaymentMethodService\x12y\n" +
 	"\x16ListUserPaymentMethods\x12..lift.payment.v1.ListUserPaymentMethodsRequest\x1a/.lift.payment.v1.ListUserPaymentMethodsResponse\x12g\n" +
 	"\x10GetPaymentMethod\x12(.lift.payment.v1.GetPaymentMethodRequest\x1a).lift.payment.v1.GetPaymentMethodResponse\x12\x82\x01\n" +
 	"\x19GetCorporatePaymentMethod\x121.lift.payment.v1.GetCorporatePaymentMethodRequest\x1a2.lift.payment.v1.GetCorporatePaymentMethodResponse\x12\x88\x01\n" +
-	"\x1bListCorporatePaymentMethods\x123.lift.payment.v1.ListCorporatePaymentMethodsRequest\x1a4.lift.payment.v1.ListCorporatePaymentMethodsResponse\x12\x82\x01\n" +
+	"\x1bListCorporatePaymentMethods\x123.lift.payment.v1.ListCorporatePaymentMethodsRequest\x1a4.lift.payment.v1.ListCorporatePaymentMethodsResponse\x12\x7f\n" +
+	"\x18ListCorporateCustomerIds\x120.lift.payment.v1.ListCorporateCustomerIdsRequest\x1a1.lift.payment.v1.ListCorporateCustomerIdsResponse\x12\x82\x01\n" +
 	"\x19UpdatePaymentMethodStatus\x121.lift.payment.v1.UpdatePaymentMethodStatusRequest\x1a2.lift.payment.v1.UpdatePaymentMethodStatusResponse\x12|\n" +
 	"\x17UpdateUserPaymentMethod\x12/.lift.payment.v1.UpdateUserPaymentMethodRequest\x1a0.lift.payment.v1.UpdateUserPaymentMethodResponse\x12\x88\x01\n" +
 	"\x1bSetDefaultUserPaymentMethod\x123.lift.payment.v1.SetDefaultUserPaymentMethodRequest\x1a4.lift.payment.v1.SetDefaultUserPaymentMethodResponse\x12|\n" +
@@ -3673,7 +3770,7 @@ func file_payment_v1_payment_proto_rawDescGZIP() []byte {
 	return file_payment_v1_payment_proto_rawDescData
 }
 
-var file_payment_v1_payment_proto_msgTypes = make([]protoimpl.MessageInfo, 58)
+var file_payment_v1_payment_proto_msgTypes = make([]protoimpl.MessageInfo, 60)
 var file_payment_v1_payment_proto_goTypes = []any{
 	(*UserPaymentMethod)(nil),                                  // 0: lift.payment.v1.UserPaymentMethod
 	(*ListUserPaymentMethodsRequest)(nil),                      // 1: lift.payment.v1.ListUserPaymentMethodsRequest
@@ -3690,56 +3787,58 @@ var file_payment_v1_payment_proto_goTypes = []any{
 	(*GetCorporatePaymentMethodResponse)(nil),                  // 12: lift.payment.v1.GetCorporatePaymentMethodResponse
 	(*ListCorporatePaymentMethodsRequest)(nil),                 // 13: lift.payment.v1.ListCorporatePaymentMethodsRequest
 	(*ListCorporatePaymentMethodsResponse)(nil),                // 14: lift.payment.v1.ListCorporatePaymentMethodsResponse
-	(*UpdatePaymentMethodStatusRequest)(nil),                   // 15: lift.payment.v1.UpdatePaymentMethodStatusRequest
-	(*UpdatePaymentMethodStatusResponse)(nil),                  // 16: lift.payment.v1.UpdatePaymentMethodStatusResponse
-	(*UpdateUserPaymentMethodRequest)(nil),                     // 17: lift.payment.v1.UpdateUserPaymentMethodRequest
-	(*UpdateUserPaymentMethodResponse)(nil),                    // 18: lift.payment.v1.UpdateUserPaymentMethodResponse
-	(*SetDefaultUserPaymentMethodRequest)(nil),                 // 19: lift.payment.v1.SetDefaultUserPaymentMethodRequest
-	(*SetDefaultUserPaymentMethodResponse)(nil),                // 20: lift.payment.v1.SetDefaultUserPaymentMethodResponse
-	(*DeleteUserPaymentMethodRequest)(nil),                     // 21: lift.payment.v1.DeleteUserPaymentMethodRequest
-	(*DeleteUserPaymentMethodResponse)(nil),                    // 22: lift.payment.v1.DeleteUserPaymentMethodResponse
-	(*AddPromoCodeUserPaymentMethodRequest)(nil),               // 23: lift.payment.v1.AddPromoCodeUserPaymentMethodRequest
-	(*AddPromoCodeUserPaymentMethodResponse)(nil),              // 24: lift.payment.v1.AddPromoCodeUserPaymentMethodResponse
-	(*ConsumePromoCodeUserPaymentMethodRequest)(nil),           // 25: lift.payment.v1.ConsumePromoCodeUserPaymentMethodRequest
-	(*ConsumePromoCodeUserPaymentMethodResponse)(nil),          // 26: lift.payment.v1.ConsumePromoCodeUserPaymentMethodResponse
-	(*EnsureDefaultCashUserPaymentMethodRequest)(nil),          // 27: lift.payment.v1.EnsureDefaultCashUserPaymentMethodRequest
-	(*EnsureDefaultCashUserPaymentMethodResponse)(nil),         // 28: lift.payment.v1.EnsureDefaultCashUserPaymentMethodResponse
-	(*CreateCorporateUserPaymentMethodRequest)(nil),            // 29: lift.payment.v1.CreateCorporateUserPaymentMethodRequest
-	(*CreateCorporateUserPaymentMethodResponse)(nil),           // 30: lift.payment.v1.CreateCorporateUserPaymentMethodResponse
-	(*PaymentMethodConfig)(nil),                                // 31: lift.payment.v1.PaymentMethodConfig
-	(*GetPaymentMethodByNameRequest)(nil),                      // 32: lift.payment.v1.GetPaymentMethodByNameRequest
-	(*GetPaymentMethodByNameResponse)(nil),                     // 33: lift.payment.v1.GetPaymentMethodByNameResponse
-	(*Payment)(nil),                                            // 34: lift.payment.v1.Payment
-	(*PaymentEvent)(nil),                                       // 35: lift.payment.v1.PaymentEvent
-	(*ListPaymentsByMethodRequest)(nil),                        // 36: lift.payment.v1.ListPaymentsByMethodRequest
-	(*ListPaymentsByMethodResponse)(nil),                       // 37: lift.payment.v1.ListPaymentsByMethodResponse
-	(*InsertPaymentRequest)(nil),                               // 38: lift.payment.v1.InsertPaymentRequest
-	(*InsertPaymentResponse)(nil),                              // 39: lift.payment.v1.InsertPaymentResponse
-	(*GetPaymentByServiceRequestIDRequest)(nil),                // 40: lift.payment.v1.GetPaymentByServiceRequestIDRequest
-	(*GetPaymentByServiceRequestIDResponse)(nil),               // 41: lift.payment.v1.GetPaymentByServiceRequestIDResponse
-	(*FinalizePaymentRequest)(nil),                             // 42: lift.payment.v1.FinalizePaymentRequest
-	(*FinalizePaymentResponse)(nil),                            // 43: lift.payment.v1.FinalizePaymentResponse
-	(*RidePaymentAuthorizeRequest)(nil),                        // 44: lift.payment.v1.RidePaymentAuthorizeRequest
-	(*RidePaymentAuthorizeResponse)(nil),                       // 45: lift.payment.v1.RidePaymentAuthorizeResponse
-	(*RidePaymentCaptureRequest)(nil),                          // 46: lift.payment.v1.RidePaymentCaptureRequest
-	(*RidePaymentCaptureResponse)(nil),                         // 47: lift.payment.v1.RidePaymentCaptureResponse
-	(*RidePaymentReverseRequest)(nil),                          // 48: lift.payment.v1.RidePaymentReverseRequest
-	(*RidePaymentReverseResponse)(nil),                         // 49: lift.payment.v1.RidePaymentReverseResponse
-	(*RidePaymentStatusRequest)(nil),                           // 50: lift.payment.v1.RidePaymentStatusRequest
-	(*RidePaymentStatusResponse)(nil),                          // 51: lift.payment.v1.RidePaymentStatusResponse
-	(*GetServiceRequestRequest)(nil),                           // 52: lift.payment.v1.GetServiceRequestRequest
-	(*ServiceRequest)(nil),                                     // 53: lift.payment.v1.ServiceRequest
-	(*GetServiceRequestResponse)(nil),                          // 54: lift.payment.v1.GetServiceRequestResponse
-	(*PromoCode)(nil),                                          // 55: lift.payment.v1.PromoCode
-	(*GetPromoCodeRequest)(nil),                                // 56: lift.payment.v1.GetPromoCodeRequest
-	(*GetPromoCodeResponse)(nil),                               // 57: lift.payment.v1.GetPromoCodeResponse
-	(*timestamppb.Timestamp)(nil),                              // 58: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),                                    // 59: google.protobuf.Struct
+	(*ListCorporateCustomerIdsRequest)(nil),                    // 15: lift.payment.v1.ListCorporateCustomerIdsRequest
+	(*ListCorporateCustomerIdsResponse)(nil),                   // 16: lift.payment.v1.ListCorporateCustomerIdsResponse
+	(*UpdatePaymentMethodStatusRequest)(nil),                   // 17: lift.payment.v1.UpdatePaymentMethodStatusRequest
+	(*UpdatePaymentMethodStatusResponse)(nil),                  // 18: lift.payment.v1.UpdatePaymentMethodStatusResponse
+	(*UpdateUserPaymentMethodRequest)(nil),                     // 19: lift.payment.v1.UpdateUserPaymentMethodRequest
+	(*UpdateUserPaymentMethodResponse)(nil),                    // 20: lift.payment.v1.UpdateUserPaymentMethodResponse
+	(*SetDefaultUserPaymentMethodRequest)(nil),                 // 21: lift.payment.v1.SetDefaultUserPaymentMethodRequest
+	(*SetDefaultUserPaymentMethodResponse)(nil),                // 22: lift.payment.v1.SetDefaultUserPaymentMethodResponse
+	(*DeleteUserPaymentMethodRequest)(nil),                     // 23: lift.payment.v1.DeleteUserPaymentMethodRequest
+	(*DeleteUserPaymentMethodResponse)(nil),                    // 24: lift.payment.v1.DeleteUserPaymentMethodResponse
+	(*AddPromoCodeUserPaymentMethodRequest)(nil),               // 25: lift.payment.v1.AddPromoCodeUserPaymentMethodRequest
+	(*AddPromoCodeUserPaymentMethodResponse)(nil),              // 26: lift.payment.v1.AddPromoCodeUserPaymentMethodResponse
+	(*ConsumePromoCodeUserPaymentMethodRequest)(nil),           // 27: lift.payment.v1.ConsumePromoCodeUserPaymentMethodRequest
+	(*ConsumePromoCodeUserPaymentMethodResponse)(nil),          // 28: lift.payment.v1.ConsumePromoCodeUserPaymentMethodResponse
+	(*EnsureDefaultCashUserPaymentMethodRequest)(nil),          // 29: lift.payment.v1.EnsureDefaultCashUserPaymentMethodRequest
+	(*EnsureDefaultCashUserPaymentMethodResponse)(nil),         // 30: lift.payment.v1.EnsureDefaultCashUserPaymentMethodResponse
+	(*CreateCorporateUserPaymentMethodRequest)(nil),            // 31: lift.payment.v1.CreateCorporateUserPaymentMethodRequest
+	(*CreateCorporateUserPaymentMethodResponse)(nil),           // 32: lift.payment.v1.CreateCorporateUserPaymentMethodResponse
+	(*PaymentMethodConfig)(nil),                                // 33: lift.payment.v1.PaymentMethodConfig
+	(*GetPaymentMethodByNameRequest)(nil),                      // 34: lift.payment.v1.GetPaymentMethodByNameRequest
+	(*GetPaymentMethodByNameResponse)(nil),                     // 35: lift.payment.v1.GetPaymentMethodByNameResponse
+	(*Payment)(nil),                                            // 36: lift.payment.v1.Payment
+	(*PaymentEvent)(nil),                                       // 37: lift.payment.v1.PaymentEvent
+	(*ListPaymentsByMethodRequest)(nil),                        // 38: lift.payment.v1.ListPaymentsByMethodRequest
+	(*ListPaymentsByMethodResponse)(nil),                       // 39: lift.payment.v1.ListPaymentsByMethodResponse
+	(*InsertPaymentRequest)(nil),                               // 40: lift.payment.v1.InsertPaymentRequest
+	(*InsertPaymentResponse)(nil),                              // 41: lift.payment.v1.InsertPaymentResponse
+	(*GetPaymentByServiceRequestIDRequest)(nil),                // 42: lift.payment.v1.GetPaymentByServiceRequestIDRequest
+	(*GetPaymentByServiceRequestIDResponse)(nil),               // 43: lift.payment.v1.GetPaymentByServiceRequestIDResponse
+	(*FinalizePaymentRequest)(nil),                             // 44: lift.payment.v1.FinalizePaymentRequest
+	(*FinalizePaymentResponse)(nil),                            // 45: lift.payment.v1.FinalizePaymentResponse
+	(*RidePaymentAuthorizeRequest)(nil),                        // 46: lift.payment.v1.RidePaymentAuthorizeRequest
+	(*RidePaymentAuthorizeResponse)(nil),                       // 47: lift.payment.v1.RidePaymentAuthorizeResponse
+	(*RidePaymentCaptureRequest)(nil),                          // 48: lift.payment.v1.RidePaymentCaptureRequest
+	(*RidePaymentCaptureResponse)(nil),                         // 49: lift.payment.v1.RidePaymentCaptureResponse
+	(*RidePaymentReverseRequest)(nil),                          // 50: lift.payment.v1.RidePaymentReverseRequest
+	(*RidePaymentReverseResponse)(nil),                         // 51: lift.payment.v1.RidePaymentReverseResponse
+	(*RidePaymentStatusRequest)(nil),                           // 52: lift.payment.v1.RidePaymentStatusRequest
+	(*RidePaymentStatusResponse)(nil),                          // 53: lift.payment.v1.RidePaymentStatusResponse
+	(*GetServiceRequestRequest)(nil),                           // 54: lift.payment.v1.GetServiceRequestRequest
+	(*ServiceRequest)(nil),                                     // 55: lift.payment.v1.ServiceRequest
+	(*GetServiceRequestResponse)(nil),                          // 56: lift.payment.v1.GetServiceRequestResponse
+	(*PromoCode)(nil),                                          // 57: lift.payment.v1.PromoCode
+	(*GetPromoCodeRequest)(nil),                                // 58: lift.payment.v1.GetPromoCodeRequest
+	(*GetPromoCodeResponse)(nil),                               // 59: lift.payment.v1.GetPromoCodeResponse
+	(*timestamppb.Timestamp)(nil),                              // 60: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),                                    // 61: google.protobuf.Struct
 }
 var file_payment_v1_payment_proto_depIdxs = []int32{
-	58, // 0: lift.payment.v1.UserPaymentMethod.created_time:type_name -> google.protobuf.Timestamp
-	58, // 1: lift.payment.v1.UserPaymentMethod.updated_time:type_name -> google.protobuf.Timestamp
-	59, // 2: lift.payment.v1.UserPaymentMethod.extended_parameters:type_name -> google.protobuf.Struct
+	60, // 0: lift.payment.v1.UserPaymentMethod.created_time:type_name -> google.protobuf.Timestamp
+	60, // 1: lift.payment.v1.UserPaymentMethod.updated_time:type_name -> google.protobuf.Timestamp
+	61, // 2: lift.payment.v1.UserPaymentMethod.extended_parameters:type_name -> google.protobuf.Struct
 	0,  // 3: lift.payment.v1.ListUserPaymentMethodsResponse.methods:type_name -> lift.payment.v1.UserPaymentMethod
 	0,  // 4: lift.payment.v1.GetPaymentMethodResponse.method:type_name -> lift.payment.v1.UserPaymentMethod
 	0,  // 5: lift.payment.v1.UpdateCorporatePaymentMethodServicePolicyResponse.method:type_name -> lift.payment.v1.UserPaymentMethod
@@ -3753,83 +3852,85 @@ var file_payment_v1_payment_proto_depIdxs = []int32{
 	0,  // 13: lift.payment.v1.AddPromoCodeUserPaymentMethodResponse.method:type_name -> lift.payment.v1.UserPaymentMethod
 	0,  // 14: lift.payment.v1.ConsumePromoCodeUserPaymentMethodResponse.method:type_name -> lift.payment.v1.UserPaymentMethod
 	0,  // 15: lift.payment.v1.EnsureDefaultCashUserPaymentMethodResponse.method:type_name -> lift.payment.v1.UserPaymentMethod
-	59, // 16: lift.payment.v1.CreateCorporateUserPaymentMethodRequest.extended_parameters:type_name -> google.protobuf.Struct
+	61, // 16: lift.payment.v1.CreateCorporateUserPaymentMethodRequest.extended_parameters:type_name -> google.protobuf.Struct
 	0,  // 17: lift.payment.v1.CreateCorporateUserPaymentMethodResponse.method:type_name -> lift.payment.v1.UserPaymentMethod
-	31, // 18: lift.payment.v1.GetPaymentMethodByNameResponse.payment_method:type_name -> lift.payment.v1.PaymentMethodConfig
-	58, // 19: lift.payment.v1.Payment.created_time:type_name -> google.protobuf.Timestamp
-	58, // 20: lift.payment.v1.Payment.updated_time:type_name -> google.protobuf.Timestamp
-	35, // 21: lift.payment.v1.Payment.payment_events:type_name -> lift.payment.v1.PaymentEvent
-	58, // 22: lift.payment.v1.PaymentEvent.created_time:type_name -> google.protobuf.Timestamp
-	58, // 23: lift.payment.v1.PaymentEvent.updated_time:type_name -> google.protobuf.Timestamp
-	58, // 24: lift.payment.v1.ListPaymentsByMethodRequest.start_time:type_name -> google.protobuf.Timestamp
-	58, // 25: lift.payment.v1.ListPaymentsByMethodRequest.end_time:type_name -> google.protobuf.Timestamp
-	34, // 26: lift.payment.v1.ListPaymentsByMethodResponse.payments:type_name -> lift.payment.v1.Payment
-	35, // 27: lift.payment.v1.InsertPaymentRequest.payment_events:type_name -> lift.payment.v1.PaymentEvent
-	34, // 28: lift.payment.v1.InsertPaymentResponse.payment:type_name -> lift.payment.v1.Payment
-	34, // 29: lift.payment.v1.GetPaymentByServiceRequestIDResponse.payment:type_name -> lift.payment.v1.Payment
-	35, // 30: lift.payment.v1.FinalizePaymentRequest.payment_events:type_name -> lift.payment.v1.PaymentEvent
-	34, // 31: lift.payment.v1.FinalizePaymentResponse.payment:type_name -> lift.payment.v1.Payment
-	34, // 32: lift.payment.v1.RidePaymentAuthorizeResponse.payment:type_name -> lift.payment.v1.Payment
-	34, // 33: lift.payment.v1.RidePaymentCaptureResponse.payment:type_name -> lift.payment.v1.Payment
-	34, // 34: lift.payment.v1.RidePaymentReverseResponse.payment:type_name -> lift.payment.v1.Payment
-	53, // 35: lift.payment.v1.GetServiceRequestResponse.request:type_name -> lift.payment.v1.ServiceRequest
-	58, // 36: lift.payment.v1.PromoCode.start_time:type_name -> google.protobuf.Timestamp
-	58, // 37: lift.payment.v1.PromoCode.end_time:type_name -> google.protobuf.Timestamp
-	55, // 38: lift.payment.v1.GetPromoCodeResponse.promocode:type_name -> lift.payment.v1.PromoCode
+	33, // 18: lift.payment.v1.GetPaymentMethodByNameResponse.payment_method:type_name -> lift.payment.v1.PaymentMethodConfig
+	60, // 19: lift.payment.v1.Payment.created_time:type_name -> google.protobuf.Timestamp
+	60, // 20: lift.payment.v1.Payment.updated_time:type_name -> google.protobuf.Timestamp
+	37, // 21: lift.payment.v1.Payment.payment_events:type_name -> lift.payment.v1.PaymentEvent
+	60, // 22: lift.payment.v1.PaymentEvent.created_time:type_name -> google.protobuf.Timestamp
+	60, // 23: lift.payment.v1.PaymentEvent.updated_time:type_name -> google.protobuf.Timestamp
+	60, // 24: lift.payment.v1.ListPaymentsByMethodRequest.start_time:type_name -> google.protobuf.Timestamp
+	60, // 25: lift.payment.v1.ListPaymentsByMethodRequest.end_time:type_name -> google.protobuf.Timestamp
+	36, // 26: lift.payment.v1.ListPaymentsByMethodResponse.payments:type_name -> lift.payment.v1.Payment
+	37, // 27: lift.payment.v1.InsertPaymentRequest.payment_events:type_name -> lift.payment.v1.PaymentEvent
+	36, // 28: lift.payment.v1.InsertPaymentResponse.payment:type_name -> lift.payment.v1.Payment
+	36, // 29: lift.payment.v1.GetPaymentByServiceRequestIDResponse.payment:type_name -> lift.payment.v1.Payment
+	37, // 30: lift.payment.v1.FinalizePaymentRequest.payment_events:type_name -> lift.payment.v1.PaymentEvent
+	36, // 31: lift.payment.v1.FinalizePaymentResponse.payment:type_name -> lift.payment.v1.Payment
+	36, // 32: lift.payment.v1.RidePaymentAuthorizeResponse.payment:type_name -> lift.payment.v1.Payment
+	36, // 33: lift.payment.v1.RidePaymentCaptureResponse.payment:type_name -> lift.payment.v1.Payment
+	36, // 34: lift.payment.v1.RidePaymentReverseResponse.payment:type_name -> lift.payment.v1.Payment
+	55, // 35: lift.payment.v1.GetServiceRequestResponse.request:type_name -> lift.payment.v1.ServiceRequest
+	60, // 36: lift.payment.v1.PromoCode.start_time:type_name -> google.protobuf.Timestamp
+	60, // 37: lift.payment.v1.PromoCode.end_time:type_name -> google.protobuf.Timestamp
+	57, // 38: lift.payment.v1.GetPromoCodeResponse.promocode:type_name -> lift.payment.v1.PromoCode
 	1,  // 39: lift.payment.v1.PaymentMethodService.ListUserPaymentMethods:input_type -> lift.payment.v1.ListUserPaymentMethodsRequest
 	3,  // 40: lift.payment.v1.PaymentMethodService.GetPaymentMethod:input_type -> lift.payment.v1.GetPaymentMethodRequest
 	5,  // 41: lift.payment.v1.PaymentMethodService.GetCorporatePaymentMethod:input_type -> lift.payment.v1.GetCorporatePaymentMethodRequest
 	13, // 42: lift.payment.v1.PaymentMethodService.ListCorporatePaymentMethods:input_type -> lift.payment.v1.ListCorporatePaymentMethodsRequest
-	15, // 43: lift.payment.v1.PaymentMethodService.UpdatePaymentMethodStatus:input_type -> lift.payment.v1.UpdatePaymentMethodStatusRequest
-	17, // 44: lift.payment.v1.PaymentMethodService.UpdateUserPaymentMethod:input_type -> lift.payment.v1.UpdateUserPaymentMethodRequest
-	19, // 45: lift.payment.v1.PaymentMethodService.SetDefaultUserPaymentMethod:input_type -> lift.payment.v1.SetDefaultUserPaymentMethodRequest
-	21, // 46: lift.payment.v1.PaymentMethodService.DeleteUserPaymentMethod:input_type -> lift.payment.v1.DeleteUserPaymentMethodRequest
-	23, // 47: lift.payment.v1.PaymentMethodService.AddPromoCodeUserPaymentMethod:input_type -> lift.payment.v1.AddPromoCodeUserPaymentMethodRequest
-	25, // 48: lift.payment.v1.PaymentMethodService.ConsumePromoCodeUserPaymentMethod:input_type -> lift.payment.v1.ConsumePromoCodeUserPaymentMethodRequest
-	27, // 49: lift.payment.v1.PaymentMethodService.EnsureDefaultCashUserPaymentMethod:input_type -> lift.payment.v1.EnsureDefaultCashUserPaymentMethodRequest
-	32, // 50: lift.payment.v1.PaymentMethodService.GetPaymentMethodByName:input_type -> lift.payment.v1.GetPaymentMethodByNameRequest
-	29, // 51: lift.payment.v1.PaymentMethodService.CreateCorporateUserPaymentMethod:input_type -> lift.payment.v1.CreateCorporateUserPaymentMethodRequest
-	6,  // 52: lift.payment.v1.PaymentMethodService.UpdateCorporatePaymentMethodServicePolicy:input_type -> lift.payment.v1.UpdateCorporatePaymentMethodServicePolicyRequest
-	8,  // 53: lift.payment.v1.PaymentMethodService.UpdateCorporatePaymentMethodStaffId:input_type -> lift.payment.v1.UpdateCorporatePaymentMethodStaffIdRequest
-	10, // 54: lift.payment.v1.PaymentMethodService.UpdateCorporatePaymentMethodJobDesignation:input_type -> lift.payment.v1.UpdateCorporatePaymentMethodJobDesignationRequest
-	38, // 55: lift.payment.v1.PaymentService.InsertPayment:input_type -> lift.payment.v1.InsertPaymentRequest
-	36, // 56: lift.payment.v1.PaymentService.ListPaymentsByMethod:input_type -> lift.payment.v1.ListPaymentsByMethodRequest
-	40, // 57: lift.payment.v1.PaymentService.GetPaymentByServiceRequestID:input_type -> lift.payment.v1.GetPaymentByServiceRequestIDRequest
-	42, // 58: lift.payment.v1.PaymentService.FinalizePayment:input_type -> lift.payment.v1.FinalizePaymentRequest
-	52, // 59: lift.payment.v1.PaymentService.GetServiceRequest:input_type -> lift.payment.v1.GetServiceRequestRequest
-	44, // 60: lift.payment.v1.PaymentService.RidePaymentAuthorize:input_type -> lift.payment.v1.RidePaymentAuthorizeRequest
-	46, // 61: lift.payment.v1.PaymentService.RidePaymentCapture:input_type -> lift.payment.v1.RidePaymentCaptureRequest
-	48, // 62: lift.payment.v1.PaymentService.RidePaymentReverse:input_type -> lift.payment.v1.RidePaymentReverseRequest
-	50, // 63: lift.payment.v1.PaymentService.RidePaymentStatus:input_type -> lift.payment.v1.RidePaymentStatusRequest
-	56, // 64: lift.payment.v1.PromoCodeService.GetPromoCode:input_type -> lift.payment.v1.GetPromoCodeRequest
-	2,  // 65: lift.payment.v1.PaymentMethodService.ListUserPaymentMethods:output_type -> lift.payment.v1.ListUserPaymentMethodsResponse
-	4,  // 66: lift.payment.v1.PaymentMethodService.GetPaymentMethod:output_type -> lift.payment.v1.GetPaymentMethodResponse
-	12, // 67: lift.payment.v1.PaymentMethodService.GetCorporatePaymentMethod:output_type -> lift.payment.v1.GetCorporatePaymentMethodResponse
-	14, // 68: lift.payment.v1.PaymentMethodService.ListCorporatePaymentMethods:output_type -> lift.payment.v1.ListCorporatePaymentMethodsResponse
-	16, // 69: lift.payment.v1.PaymentMethodService.UpdatePaymentMethodStatus:output_type -> lift.payment.v1.UpdatePaymentMethodStatusResponse
-	18, // 70: lift.payment.v1.PaymentMethodService.UpdateUserPaymentMethod:output_type -> lift.payment.v1.UpdateUserPaymentMethodResponse
-	20, // 71: lift.payment.v1.PaymentMethodService.SetDefaultUserPaymentMethod:output_type -> lift.payment.v1.SetDefaultUserPaymentMethodResponse
-	22, // 72: lift.payment.v1.PaymentMethodService.DeleteUserPaymentMethod:output_type -> lift.payment.v1.DeleteUserPaymentMethodResponse
-	24, // 73: lift.payment.v1.PaymentMethodService.AddPromoCodeUserPaymentMethod:output_type -> lift.payment.v1.AddPromoCodeUserPaymentMethodResponse
-	26, // 74: lift.payment.v1.PaymentMethodService.ConsumePromoCodeUserPaymentMethod:output_type -> lift.payment.v1.ConsumePromoCodeUserPaymentMethodResponse
-	28, // 75: lift.payment.v1.PaymentMethodService.EnsureDefaultCashUserPaymentMethod:output_type -> lift.payment.v1.EnsureDefaultCashUserPaymentMethodResponse
-	33, // 76: lift.payment.v1.PaymentMethodService.GetPaymentMethodByName:output_type -> lift.payment.v1.GetPaymentMethodByNameResponse
-	30, // 77: lift.payment.v1.PaymentMethodService.CreateCorporateUserPaymentMethod:output_type -> lift.payment.v1.CreateCorporateUserPaymentMethodResponse
-	7,  // 78: lift.payment.v1.PaymentMethodService.UpdateCorporatePaymentMethodServicePolicy:output_type -> lift.payment.v1.UpdateCorporatePaymentMethodServicePolicyResponse
-	9,  // 79: lift.payment.v1.PaymentMethodService.UpdateCorporatePaymentMethodStaffId:output_type -> lift.payment.v1.UpdateCorporatePaymentMethodStaffIdResponse
-	11, // 80: lift.payment.v1.PaymentMethodService.UpdateCorporatePaymentMethodJobDesignation:output_type -> lift.payment.v1.UpdateCorporatePaymentMethodJobDesignationResponse
-	39, // 81: lift.payment.v1.PaymentService.InsertPayment:output_type -> lift.payment.v1.InsertPaymentResponse
-	37, // 82: lift.payment.v1.PaymentService.ListPaymentsByMethod:output_type -> lift.payment.v1.ListPaymentsByMethodResponse
-	41, // 83: lift.payment.v1.PaymentService.GetPaymentByServiceRequestID:output_type -> lift.payment.v1.GetPaymentByServiceRequestIDResponse
-	43, // 84: lift.payment.v1.PaymentService.FinalizePayment:output_type -> lift.payment.v1.FinalizePaymentResponse
-	54, // 85: lift.payment.v1.PaymentService.GetServiceRequest:output_type -> lift.payment.v1.GetServiceRequestResponse
-	45, // 86: lift.payment.v1.PaymentService.RidePaymentAuthorize:output_type -> lift.payment.v1.RidePaymentAuthorizeResponse
-	47, // 87: lift.payment.v1.PaymentService.RidePaymentCapture:output_type -> lift.payment.v1.RidePaymentCaptureResponse
-	49, // 88: lift.payment.v1.PaymentService.RidePaymentReverse:output_type -> lift.payment.v1.RidePaymentReverseResponse
-	51, // 89: lift.payment.v1.PaymentService.RidePaymentStatus:output_type -> lift.payment.v1.RidePaymentStatusResponse
-	57, // 90: lift.payment.v1.PromoCodeService.GetPromoCode:output_type -> lift.payment.v1.GetPromoCodeResponse
-	65, // [65:91] is the sub-list for method output_type
-	39, // [39:65] is the sub-list for method input_type
+	15, // 43: lift.payment.v1.PaymentMethodService.ListCorporateCustomerIds:input_type -> lift.payment.v1.ListCorporateCustomerIdsRequest
+	17, // 44: lift.payment.v1.PaymentMethodService.UpdatePaymentMethodStatus:input_type -> lift.payment.v1.UpdatePaymentMethodStatusRequest
+	19, // 45: lift.payment.v1.PaymentMethodService.UpdateUserPaymentMethod:input_type -> lift.payment.v1.UpdateUserPaymentMethodRequest
+	21, // 46: lift.payment.v1.PaymentMethodService.SetDefaultUserPaymentMethod:input_type -> lift.payment.v1.SetDefaultUserPaymentMethodRequest
+	23, // 47: lift.payment.v1.PaymentMethodService.DeleteUserPaymentMethod:input_type -> lift.payment.v1.DeleteUserPaymentMethodRequest
+	25, // 48: lift.payment.v1.PaymentMethodService.AddPromoCodeUserPaymentMethod:input_type -> lift.payment.v1.AddPromoCodeUserPaymentMethodRequest
+	27, // 49: lift.payment.v1.PaymentMethodService.ConsumePromoCodeUserPaymentMethod:input_type -> lift.payment.v1.ConsumePromoCodeUserPaymentMethodRequest
+	29, // 50: lift.payment.v1.PaymentMethodService.EnsureDefaultCashUserPaymentMethod:input_type -> lift.payment.v1.EnsureDefaultCashUserPaymentMethodRequest
+	34, // 51: lift.payment.v1.PaymentMethodService.GetPaymentMethodByName:input_type -> lift.payment.v1.GetPaymentMethodByNameRequest
+	31, // 52: lift.payment.v1.PaymentMethodService.CreateCorporateUserPaymentMethod:input_type -> lift.payment.v1.CreateCorporateUserPaymentMethodRequest
+	6,  // 53: lift.payment.v1.PaymentMethodService.UpdateCorporatePaymentMethodServicePolicy:input_type -> lift.payment.v1.UpdateCorporatePaymentMethodServicePolicyRequest
+	8,  // 54: lift.payment.v1.PaymentMethodService.UpdateCorporatePaymentMethodStaffId:input_type -> lift.payment.v1.UpdateCorporatePaymentMethodStaffIdRequest
+	10, // 55: lift.payment.v1.PaymentMethodService.UpdateCorporatePaymentMethodJobDesignation:input_type -> lift.payment.v1.UpdateCorporatePaymentMethodJobDesignationRequest
+	40, // 56: lift.payment.v1.PaymentService.InsertPayment:input_type -> lift.payment.v1.InsertPaymentRequest
+	38, // 57: lift.payment.v1.PaymentService.ListPaymentsByMethod:input_type -> lift.payment.v1.ListPaymentsByMethodRequest
+	42, // 58: lift.payment.v1.PaymentService.GetPaymentByServiceRequestID:input_type -> lift.payment.v1.GetPaymentByServiceRequestIDRequest
+	44, // 59: lift.payment.v1.PaymentService.FinalizePayment:input_type -> lift.payment.v1.FinalizePaymentRequest
+	54, // 60: lift.payment.v1.PaymentService.GetServiceRequest:input_type -> lift.payment.v1.GetServiceRequestRequest
+	46, // 61: lift.payment.v1.PaymentService.RidePaymentAuthorize:input_type -> lift.payment.v1.RidePaymentAuthorizeRequest
+	48, // 62: lift.payment.v1.PaymentService.RidePaymentCapture:input_type -> lift.payment.v1.RidePaymentCaptureRequest
+	50, // 63: lift.payment.v1.PaymentService.RidePaymentReverse:input_type -> lift.payment.v1.RidePaymentReverseRequest
+	52, // 64: lift.payment.v1.PaymentService.RidePaymentStatus:input_type -> lift.payment.v1.RidePaymentStatusRequest
+	58, // 65: lift.payment.v1.PromoCodeService.GetPromoCode:input_type -> lift.payment.v1.GetPromoCodeRequest
+	2,  // 66: lift.payment.v1.PaymentMethodService.ListUserPaymentMethods:output_type -> lift.payment.v1.ListUserPaymentMethodsResponse
+	4,  // 67: lift.payment.v1.PaymentMethodService.GetPaymentMethod:output_type -> lift.payment.v1.GetPaymentMethodResponse
+	12, // 68: lift.payment.v1.PaymentMethodService.GetCorporatePaymentMethod:output_type -> lift.payment.v1.GetCorporatePaymentMethodResponse
+	14, // 69: lift.payment.v1.PaymentMethodService.ListCorporatePaymentMethods:output_type -> lift.payment.v1.ListCorporatePaymentMethodsResponse
+	16, // 70: lift.payment.v1.PaymentMethodService.ListCorporateCustomerIds:output_type -> lift.payment.v1.ListCorporateCustomerIdsResponse
+	18, // 71: lift.payment.v1.PaymentMethodService.UpdatePaymentMethodStatus:output_type -> lift.payment.v1.UpdatePaymentMethodStatusResponse
+	20, // 72: lift.payment.v1.PaymentMethodService.UpdateUserPaymentMethod:output_type -> lift.payment.v1.UpdateUserPaymentMethodResponse
+	22, // 73: lift.payment.v1.PaymentMethodService.SetDefaultUserPaymentMethod:output_type -> lift.payment.v1.SetDefaultUserPaymentMethodResponse
+	24, // 74: lift.payment.v1.PaymentMethodService.DeleteUserPaymentMethod:output_type -> lift.payment.v1.DeleteUserPaymentMethodResponse
+	26, // 75: lift.payment.v1.PaymentMethodService.AddPromoCodeUserPaymentMethod:output_type -> lift.payment.v1.AddPromoCodeUserPaymentMethodResponse
+	28, // 76: lift.payment.v1.PaymentMethodService.ConsumePromoCodeUserPaymentMethod:output_type -> lift.payment.v1.ConsumePromoCodeUserPaymentMethodResponse
+	30, // 77: lift.payment.v1.PaymentMethodService.EnsureDefaultCashUserPaymentMethod:output_type -> lift.payment.v1.EnsureDefaultCashUserPaymentMethodResponse
+	35, // 78: lift.payment.v1.PaymentMethodService.GetPaymentMethodByName:output_type -> lift.payment.v1.GetPaymentMethodByNameResponse
+	32, // 79: lift.payment.v1.PaymentMethodService.CreateCorporateUserPaymentMethod:output_type -> lift.payment.v1.CreateCorporateUserPaymentMethodResponse
+	7,  // 80: lift.payment.v1.PaymentMethodService.UpdateCorporatePaymentMethodServicePolicy:output_type -> lift.payment.v1.UpdateCorporatePaymentMethodServicePolicyResponse
+	9,  // 81: lift.payment.v1.PaymentMethodService.UpdateCorporatePaymentMethodStaffId:output_type -> lift.payment.v1.UpdateCorporatePaymentMethodStaffIdResponse
+	11, // 82: lift.payment.v1.PaymentMethodService.UpdateCorporatePaymentMethodJobDesignation:output_type -> lift.payment.v1.UpdateCorporatePaymentMethodJobDesignationResponse
+	41, // 83: lift.payment.v1.PaymentService.InsertPayment:output_type -> lift.payment.v1.InsertPaymentResponse
+	39, // 84: lift.payment.v1.PaymentService.ListPaymentsByMethod:output_type -> lift.payment.v1.ListPaymentsByMethodResponse
+	43, // 85: lift.payment.v1.PaymentService.GetPaymentByServiceRequestID:output_type -> lift.payment.v1.GetPaymentByServiceRequestIDResponse
+	45, // 86: lift.payment.v1.PaymentService.FinalizePayment:output_type -> lift.payment.v1.FinalizePaymentResponse
+	56, // 87: lift.payment.v1.PaymentService.GetServiceRequest:output_type -> lift.payment.v1.GetServiceRequestResponse
+	47, // 88: lift.payment.v1.PaymentService.RidePaymentAuthorize:output_type -> lift.payment.v1.RidePaymentAuthorizeResponse
+	49, // 89: lift.payment.v1.PaymentService.RidePaymentCapture:output_type -> lift.payment.v1.RidePaymentCaptureResponse
+	51, // 90: lift.payment.v1.PaymentService.RidePaymentReverse:output_type -> lift.payment.v1.RidePaymentReverseResponse
+	53, // 91: lift.payment.v1.PaymentService.RidePaymentStatus:output_type -> lift.payment.v1.RidePaymentStatusResponse
+	59, // 92: lift.payment.v1.PromoCodeService.GetPromoCode:output_type -> lift.payment.v1.GetPromoCodeResponse
+	66, // [66:93] is the sub-list for method output_type
+	39, // [39:66] is the sub-list for method input_type
 	39, // [39:39] is the sub-list for extension type_name
 	39, // [39:39] is the sub-list for extension extendee
 	0,  // [0:39] is the sub-list for field type_name
@@ -3846,7 +3947,7 @@ func file_payment_v1_payment_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_payment_v1_payment_proto_rawDesc), len(file_payment_v1_payment_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   58,
+			NumMessages:   60,
 			NumExtensions: 0,
 			NumServices:   3,
 		},

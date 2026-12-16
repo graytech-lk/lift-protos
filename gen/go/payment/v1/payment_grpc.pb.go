@@ -23,6 +23,7 @@ const (
 	PaymentMethodService_GetPaymentMethod_FullMethodName                           = "/lift.payment.v1.PaymentMethodService/GetPaymentMethod"
 	PaymentMethodService_GetCorporatePaymentMethod_FullMethodName                  = "/lift.payment.v1.PaymentMethodService/GetCorporatePaymentMethod"
 	PaymentMethodService_ListCorporatePaymentMethods_FullMethodName                = "/lift.payment.v1.PaymentMethodService/ListCorporatePaymentMethods"
+	PaymentMethodService_ListCorporateCustomerIds_FullMethodName                   = "/lift.payment.v1.PaymentMethodService/ListCorporateCustomerIds"
 	PaymentMethodService_UpdatePaymentMethodStatus_FullMethodName                  = "/lift.payment.v1.PaymentMethodService/UpdatePaymentMethodStatus"
 	PaymentMethodService_UpdateUserPaymentMethod_FullMethodName                    = "/lift.payment.v1.PaymentMethodService/UpdateUserPaymentMethod"
 	PaymentMethodService_SetDefaultUserPaymentMethod_FullMethodName                = "/lift.payment.v1.PaymentMethodService/SetDefaultUserPaymentMethod"
@@ -45,6 +46,7 @@ type PaymentMethodServiceClient interface {
 	GetPaymentMethod(ctx context.Context, in *GetPaymentMethodRequest, opts ...grpc.CallOption) (*GetPaymentMethodResponse, error)
 	GetCorporatePaymentMethod(ctx context.Context, in *GetCorporatePaymentMethodRequest, opts ...grpc.CallOption) (*GetCorporatePaymentMethodResponse, error)
 	ListCorporatePaymentMethods(ctx context.Context, in *ListCorporatePaymentMethodsRequest, opts ...grpc.CallOption) (*ListCorporatePaymentMethodsResponse, error)
+	ListCorporateCustomerIds(ctx context.Context, in *ListCorporateCustomerIdsRequest, opts ...grpc.CallOption) (*ListCorporateCustomerIdsResponse, error)
 	UpdatePaymentMethodStatus(ctx context.Context, in *UpdatePaymentMethodStatusRequest, opts ...grpc.CallOption) (*UpdatePaymentMethodStatusResponse, error)
 	UpdateUserPaymentMethod(ctx context.Context, in *UpdateUserPaymentMethodRequest, opts ...grpc.CallOption) (*UpdateUserPaymentMethodResponse, error)
 	SetDefaultUserPaymentMethod(ctx context.Context, in *SetDefaultUserPaymentMethodRequest, opts ...grpc.CallOption) (*SetDefaultUserPaymentMethodResponse, error)
@@ -105,6 +107,16 @@ func (c *paymentMethodServiceClient) ListCorporatePaymentMethods(ctx context.Con
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListCorporatePaymentMethodsResponse)
 	err := c.cc.Invoke(ctx, PaymentMethodService_ListCorporatePaymentMethods_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *paymentMethodServiceClient) ListCorporateCustomerIds(ctx context.Context, in *ListCorporateCustomerIdsRequest, opts ...grpc.CallOption) (*ListCorporateCustomerIdsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListCorporateCustomerIdsResponse)
+	err := c.cc.Invoke(ctx, PaymentMethodService_ListCorporateCustomerIds_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -239,6 +251,7 @@ type PaymentMethodServiceServer interface {
 	GetPaymentMethod(context.Context, *GetPaymentMethodRequest) (*GetPaymentMethodResponse, error)
 	GetCorporatePaymentMethod(context.Context, *GetCorporatePaymentMethodRequest) (*GetCorporatePaymentMethodResponse, error)
 	ListCorporatePaymentMethods(context.Context, *ListCorporatePaymentMethodsRequest) (*ListCorporatePaymentMethodsResponse, error)
+	ListCorporateCustomerIds(context.Context, *ListCorporateCustomerIdsRequest) (*ListCorporateCustomerIdsResponse, error)
 	UpdatePaymentMethodStatus(context.Context, *UpdatePaymentMethodStatusRequest) (*UpdatePaymentMethodStatusResponse, error)
 	UpdateUserPaymentMethod(context.Context, *UpdateUserPaymentMethodRequest) (*UpdateUserPaymentMethodResponse, error)
 	SetDefaultUserPaymentMethod(context.Context, *SetDefaultUserPaymentMethodRequest) (*SetDefaultUserPaymentMethodResponse, error)
@@ -276,6 +289,9 @@ func (UnimplementedPaymentMethodServiceServer) GetCorporatePaymentMethod(context
 }
 func (UnimplementedPaymentMethodServiceServer) ListCorporatePaymentMethods(context.Context, *ListCorporatePaymentMethodsRequest) (*ListCorporatePaymentMethodsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListCorporatePaymentMethods not implemented")
+}
+func (UnimplementedPaymentMethodServiceServer) ListCorporateCustomerIds(context.Context, *ListCorporateCustomerIdsRequest) (*ListCorporateCustomerIdsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListCorporateCustomerIds not implemented")
 }
 func (UnimplementedPaymentMethodServiceServer) UpdatePaymentMethodStatus(context.Context, *UpdatePaymentMethodStatusRequest) (*UpdatePaymentMethodStatusResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdatePaymentMethodStatus not implemented")
@@ -402,6 +418,24 @@ func _PaymentMethodService_ListCorporatePaymentMethods_Handler(srv interface{}, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(PaymentMethodServiceServer).ListCorporatePaymentMethods(ctx, req.(*ListCorporatePaymentMethodsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PaymentMethodService_ListCorporateCustomerIds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListCorporateCustomerIdsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PaymentMethodServiceServer).ListCorporateCustomerIds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PaymentMethodService_ListCorporateCustomerIds_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PaymentMethodServiceServer).ListCorporateCustomerIds(ctx, req.(*ListCorporateCustomerIdsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -644,6 +678,10 @@ var PaymentMethodService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListCorporatePaymentMethods",
 			Handler:    _PaymentMethodService_ListCorporatePaymentMethods_Handler,
+		},
+		{
+			MethodName: "ListCorporateCustomerIds",
+			Handler:    _PaymentMethodService_ListCorporateCustomerIds_Handler,
 		},
 		{
 			MethodName: "UpdatePaymentMethodStatus",

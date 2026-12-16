@@ -19,12 +19,13 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	VehicleService_GetVehicle_FullMethodName           = "/lift.platform.vehicle.v1.VehicleService/GetVehicle"
-	VehicleService_UpdateVehicle_FullMethodName        = "/lift.platform.vehicle.v1.VehicleService/UpdateVehicle"
-	VehicleService_GetAllVehicles_FullMethodName       = "/lift.platform.vehicle.v1.VehicleService/GetAllVehicles"
-	VehicleService_ListFleetVehicles_FullMethodName    = "/lift.platform.vehicle.v1.VehicleService/ListFleetVehicles"
-	VehicleService_DeleteDriverVehicles_FullMethodName = "/lift.platform.vehicle.v1.VehicleService/DeleteDriverVehicles"
-	VehicleService_RefreshCabLetters_FullMethodName    = "/lift.platform.vehicle.v1.VehicleService/RefreshCabLetters"
+	VehicleService_GetVehicle_FullMethodName                 = "/lift.platform.vehicle.v1.VehicleService/GetVehicle"
+	VehicleService_UpdateVehicle_FullMethodName              = "/lift.platform.vehicle.v1.VehicleService/UpdateVehicle"
+	VehicleService_GetAllVehicles_FullMethodName             = "/lift.platform.vehicle.v1.VehicleService/GetAllVehicles"
+	VehicleService_ListFleetVehicles_FullMethodName          = "/lift.platform.vehicle.v1.VehicleService/ListFleetVehicles"
+	VehicleService_DeleteDriverVehicles_FullMethodName       = "/lift.platform.vehicle.v1.VehicleService/DeleteDriverVehicles"
+	VehicleService_RefreshCabLetters_FullMethodName          = "/lift.platform.vehicle.v1.VehicleService/RefreshCabLetters"
+	VehicleService_ListDriverIdsBySubCategory_FullMethodName = "/lift.platform.vehicle.v1.VehicleService/ListDriverIdsBySubCategory"
 )
 
 // VehicleServiceClient is the client API for VehicleService service.
@@ -48,6 +49,9 @@ type VehicleServiceClient interface {
 	// RefreshCabLetters recomputes the C/T cab letter of a fleet's vehicles
 	// (LIFT-2240). Idempotent: vehicles already on the right letter are left.
 	RefreshCabLetters(ctx context.Context, in *RefreshCabLettersRequest, opts ...grpc.CallOption) (*RefreshCabLettersResponse, error)
+	// ListDriverIdsBySubCategory finds drivers by their vehicle's preferred
+	// service sub-category.
+	ListDriverIdsBySubCategory(ctx context.Context, in *ListDriverIdsBySubCategoryRequest, opts ...grpc.CallOption) (*ListDriverIdsBySubCategoryResponse, error)
 }
 
 type vehicleServiceClient struct {
@@ -118,6 +122,16 @@ func (c *vehicleServiceClient) RefreshCabLetters(ctx context.Context, in *Refres
 	return out, nil
 }
 
+func (c *vehicleServiceClient) ListDriverIdsBySubCategory(ctx context.Context, in *ListDriverIdsBySubCategoryRequest, opts ...grpc.CallOption) (*ListDriverIdsBySubCategoryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListDriverIdsBySubCategoryResponse)
+	err := c.cc.Invoke(ctx, VehicleService_ListDriverIdsBySubCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // VehicleServiceServer is the server API for VehicleService service.
 // All implementations must embed UnimplementedVehicleServiceServer
 // for forward compatibility.
@@ -139,6 +153,9 @@ type VehicleServiceServer interface {
 	// RefreshCabLetters recomputes the C/T cab letter of a fleet's vehicles
 	// (LIFT-2240). Idempotent: vehicles already on the right letter are left.
 	RefreshCabLetters(context.Context, *RefreshCabLettersRequest) (*RefreshCabLettersResponse, error)
+	// ListDriverIdsBySubCategory finds drivers by their vehicle's preferred
+	// service sub-category.
+	ListDriverIdsBySubCategory(context.Context, *ListDriverIdsBySubCategoryRequest) (*ListDriverIdsBySubCategoryResponse, error)
 	mustEmbedUnimplementedVehicleServiceServer()
 }
 
@@ -166,6 +183,9 @@ func (UnimplementedVehicleServiceServer) DeleteDriverVehicles(context.Context, *
 }
 func (UnimplementedVehicleServiceServer) RefreshCabLetters(context.Context, *RefreshCabLettersRequest) (*RefreshCabLettersResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RefreshCabLetters not implemented")
+}
+func (UnimplementedVehicleServiceServer) ListDriverIdsBySubCategory(context.Context, *ListDriverIdsBySubCategoryRequest) (*ListDriverIdsBySubCategoryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDriverIdsBySubCategory not implemented")
 }
 func (UnimplementedVehicleServiceServer) mustEmbedUnimplementedVehicleServiceServer() {}
 func (UnimplementedVehicleServiceServer) testEmbeddedByValue()                        {}
@@ -296,6 +316,24 @@ func _VehicleService_RefreshCabLetters_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _VehicleService_ListDriverIdsBySubCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDriverIdsBySubCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(VehicleServiceServer).ListDriverIdsBySubCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: VehicleService_ListDriverIdsBySubCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(VehicleServiceServer).ListDriverIdsBySubCategory(ctx, req.(*ListDriverIdsBySubCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // VehicleService_ServiceDesc is the grpc.ServiceDesc for VehicleService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -326,6 +364,10 @@ var VehicleService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RefreshCabLetters",
 			Handler:    _VehicleService_RefreshCabLetters_Handler,
+		},
+		{
+			MethodName: "ListDriverIdsBySubCategory",
+			Handler:    _VehicleService_ListDriverIdsBySubCategory_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
