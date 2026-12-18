@@ -1581,8 +1581,11 @@ type PromotionOffer struct {
 	MaxUsesPerCustomer int32 `protobuf:"varint,23,opt,name=max_uses_per_customer,json=maxUsesPerCustomer,proto3" json:"max_uses_per_customer,omitempty"`
 	// Only the campaign's approved customers can use it.
 	ApprovedCustomersOnly bool `protobuf:"varint,24,opt,name=approved_customers_only,json=approvedCustomersOnly,proto3" json:"approved_customers_only,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	// LIFT-2622: only for a customer's first ride, set by the promo type or
+	// the customer group (a code campaign can be first-ride only too).
+	FirstRideOnly bool `protobuf:"varint,25,opt,name=first_ride_only,json=firstRideOnly,proto3" json:"first_ride_only,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PromotionOffer) Reset() {
@@ -1783,6 +1786,13 @@ func (x *PromotionOffer) GetApprovedCustomersOnly() bool {
 	return false
 }
 
+func (x *PromotionOffer) GetFirstRideOnly() bool {
+	if x != nil {
+		return x.FirstRideOnly
+	}
+	return false
+}
+
 type ListPromotionOffersResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Offers        []*PromotionOffer      `protobuf:"bytes,1,rep,name=offers,proto3" json:"offers,omitempty"`
@@ -1958,7 +1968,7 @@ const file_payment_v1_promotion_proto_rawDesc = "" +
 	"customerId\x12'\n" +
 	"\x0fcompleted_rides\x18\x03 \x01(\x05R\x0ecompletedRides\x12\x1f\n" +
 	"\vwith_states\x18\x04 \x01(\bR\n" +
-	"withStates\"\xe8\a\n" +
+	"withStates\"\x90\b\n" +
 	"\x0ePromotionOffer\x12\x1f\n" +
 	"\vcampaign_id\x18\x01 \x01(\tR\n" +
 	"campaignId\x12\x12\n" +
@@ -1990,7 +2000,8 @@ const file_payment_v1_promotion_proto_rawDesc = "" +
 	"\n" +
 	"start_time\x18\x16 \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x121\n" +
 	"\x15max_uses_per_customer\x18\x17 \x01(\x05R\x12maxUsesPerCustomer\x126\n" +
-	"\x17approved_customers_only\x18\x18 \x01(\bR\x15approvedCustomersOnlyB\f\n" +
+	"\x17approved_customers_only\x18\x18 \x01(\bR\x15approvedCustomersOnly\x12&\n" +
+	"\x0ffirst_ride_only\x18\x19 \x01(\bR\rfirstRideOnlyB\f\n" +
 	"\n" +
 	"_uses_left\"V\n" +
 	"\x1bListPromotionOffersResponse\x127\n" +
