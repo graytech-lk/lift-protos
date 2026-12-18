@@ -746,6 +746,7 @@ const (
 	PaymentService_RidePaymentCapture_FullMethodName           = "/lift.payment.v1.PaymentService/RidePaymentCapture"
 	PaymentService_RidePaymentReverse_FullMethodName           = "/lift.payment.v1.PaymentService/RidePaymentReverse"
 	PaymentService_RidePaymentStatus_FullMethodName            = "/lift.payment.v1.PaymentService/RidePaymentStatus"
+	PaymentService_RidePaymentPayFare_FullMethodName           = "/lift.payment.v1.PaymentService/RidePaymentPayFare"
 )
 
 // PaymentServiceClient is the client API for PaymentService service.
@@ -762,6 +763,10 @@ type PaymentServiceClient interface {
 	RidePaymentCapture(ctx context.Context, in *RidePaymentCaptureRequest, opts ...grpc.CallOption) (*RidePaymentCaptureResponse, error)
 	RidePaymentReverse(ctx context.Context, in *RidePaymentReverseRequest, opts ...grpc.CallOption) (*RidePaymentReverseResponse, error)
 	RidePaymentStatus(ctx context.Context, in *RidePaymentStatusRequest, opts ...grpc.CallOption) (*RidePaymentStatusResponse, error)
+	// LIFT-2672: pay a fare the card declined at trip end, on the same or another of the
+	// customer's cards. Any earlier charge still standing is released (or refunded) first;
+	// if it cannot be, nothing new is charged.
+	RidePaymentPayFare(ctx context.Context, in *RidePaymentPayFareRequest, opts ...grpc.CallOption) (*RidePaymentPayFareResponse, error)
 }
 
 type paymentServiceClient struct {
@@ -862,6 +867,16 @@ func (c *paymentServiceClient) RidePaymentStatus(ctx context.Context, in *RidePa
 	return out, nil
 }
 
+func (c *paymentServiceClient) RidePaymentPayFare(ctx context.Context, in *RidePaymentPayFareRequest, opts ...grpc.CallOption) (*RidePaymentPayFareResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RidePaymentPayFareResponse)
+	err := c.cc.Invoke(ctx, PaymentService_RidePaymentPayFare_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PaymentServiceServer is the server API for PaymentService service.
 // All implementations must embed UnimplementedPaymentServiceServer
 // for forward compatibility.
@@ -876,6 +891,10 @@ type PaymentServiceServer interface {
 	RidePaymentCapture(context.Context, *RidePaymentCaptureRequest) (*RidePaymentCaptureResponse, error)
 	RidePaymentReverse(context.Context, *RidePaymentReverseRequest) (*RidePaymentReverseResponse, error)
 	RidePaymentStatus(context.Context, *RidePaymentStatusRequest) (*RidePaymentStatusResponse, error)
+	// LIFT-2672: pay a fare the card declined at trip end, on the same or another of the
+	// customer's cards. Any earlier charge still standing is released (or refunded) first;
+	// if it cannot be, nothing new is charged.
+	RidePaymentPayFare(context.Context, *RidePaymentPayFareRequest) (*RidePaymentPayFareResponse, error)
 	mustEmbedUnimplementedPaymentServiceServer()
 }
 
@@ -912,6 +931,9 @@ func (UnimplementedPaymentServiceServer) RidePaymentReverse(context.Context, *Ri
 }
 func (UnimplementedPaymentServiceServer) RidePaymentStatus(context.Context, *RidePaymentStatusRequest) (*RidePaymentStatusResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RidePaymentStatus not implemented")
+}
+func (UnimplementedPaymentServiceServer) RidePaymentPayFare(context.Context, *RidePaymentPayFareRequest) (*RidePaymentPayFareResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RidePaymentPayFare not implemented")
 }
 func (UnimplementedPaymentServiceServer) mustEmbedUnimplementedPaymentServiceServer() {}
 func (UnimplementedPaymentServiceServer) testEmbeddedByValue()                        {}
@@ -1096,6 +1118,24 @@ func _PaymentService_RidePaymentStatus_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PaymentService_RidePaymentPayFare_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RidePaymentPayFareRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PaymentServiceServer).RidePaymentPayFare(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PaymentService_RidePaymentPayFare_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PaymentServiceServer).RidePaymentPayFare(ctx, req.(*RidePaymentPayFareRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PaymentService_ServiceDesc is the grpc.ServiceDesc for PaymentService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1138,6 +1178,10 @@ var PaymentService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RidePaymentStatus",
 			Handler:    _PaymentService_RidePaymentStatus_Handler,
+		},
+		{
+			MethodName: "RidePaymentPayFare",
+			Handler:    _PaymentService_RidePaymentPayFare_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

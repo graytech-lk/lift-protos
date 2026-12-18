@@ -291,6 +291,18 @@ message RidePaymentAuthorizeResponse {
   Payment payment = 1;
 }
 
+// LIFT-2672. user_id must own user_payment_method_id.
+message RidePaymentPayFareRequest {
+  string service_request_id = 1;
+  string user_id = 2;
+  string user_payment_method_id = 3;
+  double amount = 4;
+}
+
+message RidePaymentPayFareResponse {
+  Payment payment = 1;
+}
+
 // RidePaymentCapture settles the final fare against a prior authorization.
 message RidePaymentCaptureRequest {
   string service_request_id = 1;
@@ -406,6 +418,10 @@ service PaymentService {
   rpc RidePaymentCapture(RidePaymentCaptureRequest) returns (RidePaymentCaptureResponse);
   rpc RidePaymentReverse(RidePaymentReverseRequest) returns (RidePaymentReverseResponse);
   rpc RidePaymentStatus(RidePaymentStatusRequest) returns (RidePaymentStatusResponse);
+  // LIFT-2672: pay a fare the card declined at trip end, on the same or another of the
+  // customer's cards. Any earlier charge still standing is released (or refunded) first;
+  // if it cannot be, nothing new is charged.
+  rpc RidePaymentPayFare(RidePaymentPayFareRequest) returns (RidePaymentPayFareResponse);
 }
 
 service PromoCodeService {
