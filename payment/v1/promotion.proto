@@ -253,6 +253,9 @@ message PromotionOffer {
   int32 max_uses_per_customer = 23;
   // Only the campaign's approved customers can use it.
   bool approved_customers_only = 24;
+  // LIFT-2622: only for a customer's first ride, set by the promo type or
+  // the customer group (a code campaign can be first-ride only too).
+  bool first_ride_only = 25;
 }
 
 message ListPromotionOffersResponse {
