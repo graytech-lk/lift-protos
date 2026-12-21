@@ -152,7 +152,8 @@ message PostWalletEntryRequest {
   string customer_id = 1;
   // Signed and never zero. Credits are above zero, debits below.
   int64 amount_cents = 2;
-  // complaint_credit, complaint_debit, manual_credit, manual_debit.
+  // complaint_credit, complaint_credit_lift (a refund LIFT pays itself),
+  // complaint_debit, manual_credit, manual_debit.
   string entry_type = 3;
   string reference_type = 4;
   string reference_id = 5;
@@ -252,6 +253,46 @@ message MarkWalletChargeDriverPaidResponse {
   bool already_paid = 2;
 }
 
+// A complaint refund sent back to the card that paid the hire, instead of to
+// LIFT Cash (CR section 16, decision 14). Nothing is posted to the wallet.
+message RefundComplaintToCardRequest {
+  string customer_id = 1;
+  // The hire whose card payment is refunded.
+  string service_request_id = 2;
+  // Above zero, and never more than what that card paid for the hire less
+  // what was already refunded to it.
+  int64 amount_cents = 3;
+  // A repeat with the same key returns the first refund; the card is never
+  // refunded twice for one key.
+  string idempotency_key = 4;
+  string complaint_id = 5;
+  WalletActor actor = 6;
+  string approved_by = 7;
+  string note = 8;
+  // Who bears the amount: driver, payment or lift.
+  string funded_by = 9;
+}
+
+message ComplaintCardRefund {
+  string refund_id = 1;
+  string customer_id = 2;
+  string service_request_id = 3;
+  string complaint_id = 4;
+  int64 amount_cents = 5;
+  // refunded: the bank accepted it.
+  // unknown: the bank did not answer; finance must check before anything is
+  //          sent again.
+  string status = 6;
+  string gateway_reference = 7;
+  string funded_by = 8;
+  google.protobuf.Timestamp created_time = 9;
+}
+
+message RefundComplaintToCardResponse {
+  ComplaintCardRefund refund = 1;
+  bool already_done = 2;
+}
+
 service CustomerWalletService {
   // Balance, LIFT Cash toggle and blocked flag. A customer with no entries
   // has a zero wallet.
@@ -276,4 +317,8 @@ service CustomerWalletService {
   // they are paid once.
   rpc MarkChargeDriverPaid(MarkWalletChargeDriverPaidRequest) returns (MarkWalletChargeDriverPaidResponse);
   rpc ListChargesAwaitingDriverPayment(ListChargesAwaitingDriverPaymentRequest) returns (ListChargesAwaitingDriverPaymentResponse);
+  // Refunds part of a hire's card payment for a complaint, once per key.
+  // FailedPrecondition: the hire was not paid by card, or the amount is more
+  // than is left to refund. Nothing was sent to the bank.
+  rpc RefundComplaintToCard(RefundComplaintToCardRequest) returns (RefundComplaintToCardResponse);
 }
