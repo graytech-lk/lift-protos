@@ -30,6 +30,7 @@ const (
 	CustomerWalletService_CollectCharges_FullMethodName                   = "/lift.payment.v1.CustomerWalletService/CollectCharges"
 	CustomerWalletService_MarkChargeDriverPaid_FullMethodName             = "/lift.payment.v1.CustomerWalletService/MarkChargeDriverPaid"
 	CustomerWalletService_ListChargesAwaitingDriverPayment_FullMethodName = "/lift.payment.v1.CustomerWalletService/ListChargesAwaitingDriverPayment"
+	CustomerWalletService_RefundComplaintToCard_FullMethodName            = "/lift.payment.v1.CustomerWalletService/RefundComplaintToCard"
 )
 
 // CustomerWalletServiceClient is the client API for CustomerWalletService service.
@@ -59,6 +60,10 @@ type CustomerWalletServiceClient interface {
 	// they are paid once.
 	MarkChargeDriverPaid(ctx context.Context, in *MarkWalletChargeDriverPaidRequest, opts ...grpc.CallOption) (*MarkWalletChargeDriverPaidResponse, error)
 	ListChargesAwaitingDriverPayment(ctx context.Context, in *ListChargesAwaitingDriverPaymentRequest, opts ...grpc.CallOption) (*ListChargesAwaitingDriverPaymentResponse, error)
+	// Refunds part of a hire's card payment for a complaint, once per key.
+	// FailedPrecondition: the hire was not paid by card, or the amount is more
+	// than is left to refund. Nothing was sent to the bank.
+	RefundComplaintToCard(ctx context.Context, in *RefundComplaintToCardRequest, opts ...grpc.CallOption) (*RefundComplaintToCardResponse, error)
 }
 
 type customerWalletServiceClient struct {
@@ -179,6 +184,16 @@ func (c *customerWalletServiceClient) ListChargesAwaitingDriverPayment(ctx conte
 	return out, nil
 }
 
+func (c *customerWalletServiceClient) RefundComplaintToCard(ctx context.Context, in *RefundComplaintToCardRequest, opts ...grpc.CallOption) (*RefundComplaintToCardResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RefundComplaintToCardResponse)
+	err := c.cc.Invoke(ctx, CustomerWalletService_RefundComplaintToCard_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CustomerWalletServiceServer is the server API for CustomerWalletService service.
 // All implementations must embed UnimplementedCustomerWalletServiceServer
 // for forward compatibility.
@@ -206,6 +221,10 @@ type CustomerWalletServiceServer interface {
 	// they are paid once.
 	MarkChargeDriverPaid(context.Context, *MarkWalletChargeDriverPaidRequest) (*MarkWalletChargeDriverPaidResponse, error)
 	ListChargesAwaitingDriverPayment(context.Context, *ListChargesAwaitingDriverPaymentRequest) (*ListChargesAwaitingDriverPaymentResponse, error)
+	// Refunds part of a hire's card payment for a complaint, once per key.
+	// FailedPrecondition: the hire was not paid by card, or the amount is more
+	// than is left to refund. Nothing was sent to the bank.
+	RefundComplaintToCard(context.Context, *RefundComplaintToCardRequest) (*RefundComplaintToCardResponse, error)
 	mustEmbedUnimplementedCustomerWalletServiceServer()
 }
 
@@ -248,6 +267,9 @@ func (UnimplementedCustomerWalletServiceServer) MarkChargeDriverPaid(context.Con
 }
 func (UnimplementedCustomerWalletServiceServer) ListChargesAwaitingDriverPayment(context.Context, *ListChargesAwaitingDriverPaymentRequest) (*ListChargesAwaitingDriverPaymentResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListChargesAwaitingDriverPayment not implemented")
+}
+func (UnimplementedCustomerWalletServiceServer) RefundComplaintToCard(context.Context, *RefundComplaintToCardRequest) (*RefundComplaintToCardResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RefundComplaintToCard not implemented")
 }
 func (UnimplementedCustomerWalletServiceServer) mustEmbedUnimplementedCustomerWalletServiceServer() {}
 func (UnimplementedCustomerWalletServiceServer) testEmbeddedByValue()                               {}
@@ -468,6 +490,24 @@ func _CustomerWalletService_ListChargesAwaitingDriverPayment_Handler(srv interfa
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CustomerWalletService_RefundComplaintToCard_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RefundComplaintToCardRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CustomerWalletServiceServer).RefundComplaintToCard(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CustomerWalletService_RefundComplaintToCard_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CustomerWalletServiceServer).RefundComplaintToCard(ctx, req.(*RefundComplaintToCardRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CustomerWalletService_ServiceDesc is the grpc.ServiceDesc for CustomerWalletService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -518,6 +558,10 @@ var CustomerWalletService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListChargesAwaitingDriverPayment",
 			Handler:    _CustomerWalletService_ListChargesAwaitingDriverPayment_Handler,
+		},
+		{
+			MethodName: "RefundComplaintToCard",
+			Handler:    _CustomerWalletService_RefundComplaintToCard_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
