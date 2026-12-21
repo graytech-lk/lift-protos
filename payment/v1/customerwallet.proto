@@ -293,6 +293,33 @@ message RefundComplaintToCardResponse {
   bool already_done = 2;
 }
 
+// A message payments wants a customer to get about their wallet (CR section
+// 16, decisions 19 and 21). Payments cannot send a push itself: operations
+// collects these and sends them.
+message WalletNotice {
+  string notice_id = 1;
+  string customer_id = 2;
+  // auto_refill_done: the card was charged and LIFT Cash added.
+  // auto_refill_failed: auto-refill was turned off.
+  // credit_expiring: credit LIFT paid for expires soon.
+  string kind = 3;
+  int64 amount_cents = 4;
+  // auto_refill_failed only: card_declined, card_removed or not_confirmed.
+  string reason = 5;
+  // credit_expiring only: when the credit expires.
+  google.protobuf.Timestamp at = 6;
+  google.protobuf.Timestamp created_time = 7;
+}
+
+message ClaimWalletNoticesRequest {
+  // The most to return. 1 to 200; anything else means 50.
+  int32 limit = 1;
+}
+
+message ClaimWalletNoticesResponse {
+  repeated WalletNotice notices = 1;
+}
+
 service CustomerWalletService {
   // Balance, LIFT Cash toggle and blocked flag. A customer with no entries
   // has a zero wallet.
@@ -321,4 +348,9 @@ service CustomerWalletService {
   // FailedPrecondition: the hire was not paid by card, or the amount is more
   // than is left to refund. Nothing was sent to the bank.
   rpc RefundComplaintToCard(RefundComplaintToCardRequest) returns (RefundComplaintToCardResponse);
+  // Hands over notices not yet handed over, oldest first, and marks them
+  // handed over: each notice is returned once. A notice lost after this call
+  // is not sent again, so use it only for messages the Wallet screen also
+  // shows.
+  rpc ClaimWalletNotices(ClaimWalletNoticesRequest) returns (ClaimWalletNoticesResponse);
 }

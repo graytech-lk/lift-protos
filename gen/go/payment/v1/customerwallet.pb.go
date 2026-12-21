@@ -2196,6 +2196,195 @@ func (x *RefundComplaintToCardResponse) GetAlreadyDone() bool {
 	return false
 }
 
+// A message payments wants a customer to get about their wallet (CR section
+// 16, decisions 19 and 21). Payments cannot send a push itself: operations
+// collects these and sends them.
+type WalletNotice struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	NoticeId   string                 `protobuf:"bytes,1,opt,name=notice_id,json=noticeId,proto3" json:"notice_id,omitempty"`
+	CustomerId string                 `protobuf:"bytes,2,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
+	// auto_refill_done: the card was charged and LIFT Cash added.
+	// auto_refill_failed: auto-refill was turned off.
+	// credit_expiring: credit LIFT paid for expires soon.
+	Kind        string `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	AmountCents int64  `protobuf:"varint,4,opt,name=amount_cents,json=amountCents,proto3" json:"amount_cents,omitempty"`
+	// auto_refill_failed only: card_declined, card_removed or not_confirmed.
+	Reason string `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	// credit_expiring only: when the credit expires.
+	At            *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=at,proto3" json:"at,omitempty"`
+	CreatedTime   *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_time,json=createdTime,proto3" json:"created_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WalletNotice) Reset() {
+	*x = WalletNotice{}
+	mi := &file_payment_v1_customerwallet_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WalletNotice) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WalletNotice) ProtoMessage() {}
+
+func (x *WalletNotice) ProtoReflect() protoreflect.Message {
+	mi := &file_payment_v1_customerwallet_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WalletNotice.ProtoReflect.Descriptor instead.
+func (*WalletNotice) Descriptor() ([]byte, []int) {
+	return file_payment_v1_customerwallet_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *WalletNotice) GetNoticeId() string {
+	if x != nil {
+		return x.NoticeId
+	}
+	return ""
+}
+
+func (x *WalletNotice) GetCustomerId() string {
+	if x != nil {
+		return x.CustomerId
+	}
+	return ""
+}
+
+func (x *WalletNotice) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *WalletNotice) GetAmountCents() int64 {
+	if x != nil {
+		return x.AmountCents
+	}
+	return 0
+}
+
+func (x *WalletNotice) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *WalletNotice) GetAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.At
+	}
+	return nil
+}
+
+func (x *WalletNotice) GetCreatedTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedTime
+	}
+	return nil
+}
+
+type ClaimWalletNoticesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The most to return. 1 to 200; anything else means 50.
+	Limit         int32 `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ClaimWalletNoticesRequest) Reset() {
+	*x = ClaimWalletNoticesRequest{}
+	mi := &file_payment_v1_customerwallet_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClaimWalletNoticesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClaimWalletNoticesRequest) ProtoMessage() {}
+
+func (x *ClaimWalletNoticesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_payment_v1_customerwallet_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClaimWalletNoticesRequest.ProtoReflect.Descriptor instead.
+func (*ClaimWalletNoticesRequest) Descriptor() ([]byte, []int) {
+	return file_payment_v1_customerwallet_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *ClaimWalletNoticesRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type ClaimWalletNoticesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Notices       []*WalletNotice        `protobuf:"bytes,1,rep,name=notices,proto3" json:"notices,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ClaimWalletNoticesResponse) Reset() {
+	*x = ClaimWalletNoticesResponse{}
+	mi := &file_payment_v1_customerwallet_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClaimWalletNoticesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClaimWalletNoticesResponse) ProtoMessage() {}
+
+func (x *ClaimWalletNoticesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_payment_v1_customerwallet_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClaimWalletNoticesResponse.ProtoReflect.Descriptor instead.
+func (*ClaimWalletNoticesResponse) Descriptor() ([]byte, []int) {
+	return file_payment_v1_customerwallet_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *ClaimWalletNoticesResponse) GetNotices() []*WalletNotice {
+	if x != nil {
+		return x.Notices
+	}
+	return nil
+}
+
 var File_payment_v1_customerwallet_proto protoreflect.FileDescriptor
 
 const file_payment_v1_customerwallet_proto_rawDesc = "" +
@@ -2383,8 +2572,20 @@ const file_payment_v1_customerwallet_proto_rawDesc = "" +
 	"\fcreated_time\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\vcreatedTime\"\x80\x01\n" +
 	"\x1dRefundComplaintToCardResponse\x12<\n" +
 	"\x06refund\x18\x01 \x01(\v2$.lift.payment.v1.ComplaintCardRefundR\x06refund\x12!\n" +
-	"\falready_done\x18\x02 \x01(\bR\valreadyDone2\xf4\n" +
-	"\n" +
+	"\falready_done\x18\x02 \x01(\bR\valreadyDone\"\x86\x02\n" +
+	"\fWalletNotice\x12\x1b\n" +
+	"\tnotice_id\x18\x01 \x01(\tR\bnoticeId\x12\x1f\n" +
+	"\vcustomer_id\x18\x02 \x01(\tR\n" +
+	"customerId\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\x12!\n" +
+	"\famount_cents\x18\x04 \x01(\x03R\vamountCents\x12\x16\n" +
+	"\x06reason\x18\x05 \x01(\tR\x06reason\x12*\n" +
+	"\x02at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\x02at\x12=\n" +
+	"\fcreated_time\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\vcreatedTime\"1\n" +
+	"\x19ClaimWalletNoticesRequest\x12\x14\n" +
+	"\x05limit\x18\x01 \x01(\x05R\x05limit\"U\n" +
+	"\x1aClaimWalletNoticesResponse\x127\n" +
+	"\anotices\x18\x01 \x03(\v2\x1d.lift.payment.v1.WalletNoticeR\anotices2\xe3\v\n" +
 	"\x15CustomerWalletService\x12b\n" +
 	"\tGetWallet\x12).lift.payment.v1.GetCustomerWalletRequest\x1a*.lift.payment.v1.GetCustomerWalletResponse\x12a\n" +
 	"\x0eChargeLiftCash\x12&.lift.payment.v1.ChargeLiftCashRequest\x1a'.lift.payment.v1.ChargeLiftCashResponse\x12y\n" +
@@ -2397,7 +2598,8 @@ const file_payment_v1_customerwallet_proto_rawDesc = "" +
 	"\x0eCollectCharges\x12,.lift.payment.v1.CollectWalletChargesRequest\x1a-.lift.payment.v1.CollectWalletChargesResponse\x12\x7f\n" +
 	"\x14MarkChargeDriverPaid\x122.lift.payment.v1.MarkWalletChargeDriverPaidRequest\x1a3.lift.payment.v1.MarkWalletChargeDriverPaidResponse\x12\x97\x01\n" +
 	" ListChargesAwaitingDriverPayment\x128.lift.payment.v1.ListChargesAwaitingDriverPaymentRequest\x1a9.lift.payment.v1.ListChargesAwaitingDriverPaymentResponse\x12v\n" +
-	"\x15RefundComplaintToCard\x12-.lift.payment.v1.RefundComplaintToCardRequest\x1a..lift.payment.v1.RefundComplaintToCardResponseB@Z>github.com/graytech-lk/lift-protos/gen/go/payment/v1;paymentv1b\x06proto3"
+	"\x15RefundComplaintToCard\x12-.lift.payment.v1.RefundComplaintToCardRequest\x1a..lift.payment.v1.RefundComplaintToCardResponse\x12m\n" +
+	"\x12ClaimWalletNotices\x12*.lift.payment.v1.ClaimWalletNoticesRequest\x1a+.lift.payment.v1.ClaimWalletNoticesResponseB@Z>github.com/graytech-lk/lift-protos/gen/go/payment/v1;paymentv1b\x06proto3"
 
 var (
 	file_payment_v1_customerwallet_proto_rawDescOnce sync.Once
@@ -2411,7 +2613,7 @@ func file_payment_v1_customerwallet_proto_rawDescGZIP() []byte {
 	return file_payment_v1_customerwallet_proto_rawDescData
 }
 
-var file_payment_v1_customerwallet_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
+var file_payment_v1_customerwallet_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
 var file_payment_v1_customerwallet_proto_goTypes = []any{
 	(*CustomerWallet)(nil),                           // 0: lift.payment.v1.CustomerWallet
 	(*CustomerWalletEntry)(nil),                      // 1: lift.payment.v1.CustomerWalletEntry
@@ -2443,13 +2645,16 @@ var file_payment_v1_customerwallet_proto_goTypes = []any{
 	(*RefundComplaintToCardRequest)(nil),             // 27: lift.payment.v1.RefundComplaintToCardRequest
 	(*ComplaintCardRefund)(nil),                      // 28: lift.payment.v1.ComplaintCardRefund
 	(*RefundComplaintToCardResponse)(nil),            // 29: lift.payment.v1.RefundComplaintToCardResponse
-	(*timestamppb.Timestamp)(nil),                    // 30: google.protobuf.Timestamp
+	(*WalletNotice)(nil),                             // 30: lift.payment.v1.WalletNotice
+	(*ClaimWalletNoticesRequest)(nil),                // 31: lift.payment.v1.ClaimWalletNoticesRequest
+	(*ClaimWalletNoticesResponse)(nil),               // 32: lift.payment.v1.ClaimWalletNoticesResponse
+	(*timestamppb.Timestamp)(nil),                    // 33: google.protobuf.Timestamp
 }
 var file_payment_v1_customerwallet_proto_depIdxs = []int32{
-	30, // 0: lift.payment.v1.CustomerWallet.updated_time:type_name -> google.protobuf.Timestamp
-	30, // 1: lift.payment.v1.CustomerWalletEntry.created_time:type_name -> google.protobuf.Timestamp
-	30, // 2: lift.payment.v1.CustomerWalletCharge.created_time:type_name -> google.protobuf.Timestamp
-	30, // 3: lift.payment.v1.CustomerWalletCharge.collected_time:type_name -> google.protobuf.Timestamp
+	33, // 0: lift.payment.v1.CustomerWallet.updated_time:type_name -> google.protobuf.Timestamp
+	33, // 1: lift.payment.v1.CustomerWalletEntry.created_time:type_name -> google.protobuf.Timestamp
+	33, // 2: lift.payment.v1.CustomerWalletCharge.created_time:type_name -> google.protobuf.Timestamp
+	33, // 3: lift.payment.v1.CustomerWalletCharge.collected_time:type_name -> google.protobuf.Timestamp
 	0,  // 4: lift.payment.v1.GetCustomerWalletResponse.wallet:type_name -> lift.payment.v1.CustomerWallet
 	3,  // 5: lift.payment.v1.ReverseLiftCashPaymentRequest.actor:type_name -> lift.payment.v1.WalletActor
 	0,  // 6: lift.payment.v1.SetLiftCashPreferenceResponse.wallet:type_name -> lift.payment.v1.CustomerWallet
@@ -2465,37 +2670,42 @@ var file_payment_v1_customerwallet_proto_depIdxs = []int32{
 	2,  // 16: lift.payment.v1.ListChargesAwaitingDriverPaymentResponse.charges:type_name -> lift.payment.v1.CustomerWalletCharge
 	2,  // 17: lift.payment.v1.MarkWalletChargeDriverPaidResponse.charge:type_name -> lift.payment.v1.CustomerWalletCharge
 	3,  // 18: lift.payment.v1.RefundComplaintToCardRequest.actor:type_name -> lift.payment.v1.WalletActor
-	30, // 19: lift.payment.v1.ComplaintCardRefund.created_time:type_name -> google.protobuf.Timestamp
+	33, // 19: lift.payment.v1.ComplaintCardRefund.created_time:type_name -> google.protobuf.Timestamp
 	28, // 20: lift.payment.v1.RefundComplaintToCardResponse.refund:type_name -> lift.payment.v1.ComplaintCardRefund
-	4,  // 21: lift.payment.v1.CustomerWalletService.GetWallet:input_type -> lift.payment.v1.GetCustomerWalletRequest
-	6,  // 22: lift.payment.v1.CustomerWalletService.ChargeLiftCash:input_type -> lift.payment.v1.ChargeLiftCashRequest
-	8,  // 23: lift.payment.v1.CustomerWalletService.ReverseLiftCashPayment:input_type -> lift.payment.v1.ReverseLiftCashPaymentRequest
-	10, // 24: lift.payment.v1.CustomerWalletService.SetLiftCashPreference:input_type -> lift.payment.v1.SetLiftCashPreferenceRequest
-	13, // 25: lift.payment.v1.CustomerWalletService.PostEntry:input_type -> lift.payment.v1.PostWalletEntryRequest
-	15, // 26: lift.payment.v1.CustomerWalletService.ReverseEntry:input_type -> lift.payment.v1.ReverseWalletEntryRequest
-	17, // 27: lift.payment.v1.CustomerWalletService.ListEntries:input_type -> lift.payment.v1.ListWalletEntriesRequest
-	19, // 28: lift.payment.v1.CustomerWalletService.ListOpenCharges:input_type -> lift.payment.v1.ListOpenWalletChargesRequest
-	21, // 29: lift.payment.v1.CustomerWalletService.CollectCharges:input_type -> lift.payment.v1.CollectWalletChargesRequest
-	25, // 30: lift.payment.v1.CustomerWalletService.MarkChargeDriverPaid:input_type -> lift.payment.v1.MarkWalletChargeDriverPaidRequest
-	23, // 31: lift.payment.v1.CustomerWalletService.ListChargesAwaitingDriverPayment:input_type -> lift.payment.v1.ListChargesAwaitingDriverPaymentRequest
-	27, // 32: lift.payment.v1.CustomerWalletService.RefundComplaintToCard:input_type -> lift.payment.v1.RefundComplaintToCardRequest
-	5,  // 33: lift.payment.v1.CustomerWalletService.GetWallet:output_type -> lift.payment.v1.GetCustomerWalletResponse
-	7,  // 34: lift.payment.v1.CustomerWalletService.ChargeLiftCash:output_type -> lift.payment.v1.ChargeLiftCashResponse
-	9,  // 35: lift.payment.v1.CustomerWalletService.ReverseLiftCashPayment:output_type -> lift.payment.v1.ReverseLiftCashPaymentResponse
-	11, // 36: lift.payment.v1.CustomerWalletService.SetLiftCashPreference:output_type -> lift.payment.v1.SetLiftCashPreferenceResponse
-	14, // 37: lift.payment.v1.CustomerWalletService.PostEntry:output_type -> lift.payment.v1.PostWalletEntryResponse
-	16, // 38: lift.payment.v1.CustomerWalletService.ReverseEntry:output_type -> lift.payment.v1.ReverseWalletEntryResponse
-	18, // 39: lift.payment.v1.CustomerWalletService.ListEntries:output_type -> lift.payment.v1.ListWalletEntriesResponse
-	20, // 40: lift.payment.v1.CustomerWalletService.ListOpenCharges:output_type -> lift.payment.v1.ListOpenWalletChargesResponse
-	22, // 41: lift.payment.v1.CustomerWalletService.CollectCharges:output_type -> lift.payment.v1.CollectWalletChargesResponse
-	26, // 42: lift.payment.v1.CustomerWalletService.MarkChargeDriverPaid:output_type -> lift.payment.v1.MarkWalletChargeDriverPaidResponse
-	24, // 43: lift.payment.v1.CustomerWalletService.ListChargesAwaitingDriverPayment:output_type -> lift.payment.v1.ListChargesAwaitingDriverPaymentResponse
-	29, // 44: lift.payment.v1.CustomerWalletService.RefundComplaintToCard:output_type -> lift.payment.v1.RefundComplaintToCardResponse
-	33, // [33:45] is the sub-list for method output_type
-	21, // [21:33] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	33, // 21: lift.payment.v1.WalletNotice.at:type_name -> google.protobuf.Timestamp
+	33, // 22: lift.payment.v1.WalletNotice.created_time:type_name -> google.protobuf.Timestamp
+	30, // 23: lift.payment.v1.ClaimWalletNoticesResponse.notices:type_name -> lift.payment.v1.WalletNotice
+	4,  // 24: lift.payment.v1.CustomerWalletService.GetWallet:input_type -> lift.payment.v1.GetCustomerWalletRequest
+	6,  // 25: lift.payment.v1.CustomerWalletService.ChargeLiftCash:input_type -> lift.payment.v1.ChargeLiftCashRequest
+	8,  // 26: lift.payment.v1.CustomerWalletService.ReverseLiftCashPayment:input_type -> lift.payment.v1.ReverseLiftCashPaymentRequest
+	10, // 27: lift.payment.v1.CustomerWalletService.SetLiftCashPreference:input_type -> lift.payment.v1.SetLiftCashPreferenceRequest
+	13, // 28: lift.payment.v1.CustomerWalletService.PostEntry:input_type -> lift.payment.v1.PostWalletEntryRequest
+	15, // 29: lift.payment.v1.CustomerWalletService.ReverseEntry:input_type -> lift.payment.v1.ReverseWalletEntryRequest
+	17, // 30: lift.payment.v1.CustomerWalletService.ListEntries:input_type -> lift.payment.v1.ListWalletEntriesRequest
+	19, // 31: lift.payment.v1.CustomerWalletService.ListOpenCharges:input_type -> lift.payment.v1.ListOpenWalletChargesRequest
+	21, // 32: lift.payment.v1.CustomerWalletService.CollectCharges:input_type -> lift.payment.v1.CollectWalletChargesRequest
+	25, // 33: lift.payment.v1.CustomerWalletService.MarkChargeDriverPaid:input_type -> lift.payment.v1.MarkWalletChargeDriverPaidRequest
+	23, // 34: lift.payment.v1.CustomerWalletService.ListChargesAwaitingDriverPayment:input_type -> lift.payment.v1.ListChargesAwaitingDriverPaymentRequest
+	27, // 35: lift.payment.v1.CustomerWalletService.RefundComplaintToCard:input_type -> lift.payment.v1.RefundComplaintToCardRequest
+	31, // 36: lift.payment.v1.CustomerWalletService.ClaimWalletNotices:input_type -> lift.payment.v1.ClaimWalletNoticesRequest
+	5,  // 37: lift.payment.v1.CustomerWalletService.GetWallet:output_type -> lift.payment.v1.GetCustomerWalletResponse
+	7,  // 38: lift.payment.v1.CustomerWalletService.ChargeLiftCash:output_type -> lift.payment.v1.ChargeLiftCashResponse
+	9,  // 39: lift.payment.v1.CustomerWalletService.ReverseLiftCashPayment:output_type -> lift.payment.v1.ReverseLiftCashPaymentResponse
+	11, // 40: lift.payment.v1.CustomerWalletService.SetLiftCashPreference:output_type -> lift.payment.v1.SetLiftCashPreferenceResponse
+	14, // 41: lift.payment.v1.CustomerWalletService.PostEntry:output_type -> lift.payment.v1.PostWalletEntryResponse
+	16, // 42: lift.payment.v1.CustomerWalletService.ReverseEntry:output_type -> lift.payment.v1.ReverseWalletEntryResponse
+	18, // 43: lift.payment.v1.CustomerWalletService.ListEntries:output_type -> lift.payment.v1.ListWalletEntriesResponse
+	20, // 44: lift.payment.v1.CustomerWalletService.ListOpenCharges:output_type -> lift.payment.v1.ListOpenWalletChargesResponse
+	22, // 45: lift.payment.v1.CustomerWalletService.CollectCharges:output_type -> lift.payment.v1.CollectWalletChargesResponse
+	26, // 46: lift.payment.v1.CustomerWalletService.MarkChargeDriverPaid:output_type -> lift.payment.v1.MarkWalletChargeDriverPaidResponse
+	24, // 47: lift.payment.v1.CustomerWalletService.ListChargesAwaitingDriverPayment:output_type -> lift.payment.v1.ListChargesAwaitingDriverPaymentResponse
+	29, // 48: lift.payment.v1.CustomerWalletService.RefundComplaintToCard:output_type -> lift.payment.v1.RefundComplaintToCardResponse
+	32, // 49: lift.payment.v1.CustomerWalletService.ClaimWalletNotices:output_type -> lift.payment.v1.ClaimWalletNoticesResponse
+	37, // [37:50] is the sub-list for method output_type
+	24, // [24:37] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_payment_v1_customerwallet_proto_init() }
@@ -2509,7 +2719,7 @@ func file_payment_v1_customerwallet_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_payment_v1_customerwallet_proto_rawDesc), len(file_payment_v1_customerwallet_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   30,
+			NumMessages:   33,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
