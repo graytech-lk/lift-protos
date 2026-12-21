@@ -31,6 +31,7 @@ const (
 	CustomerWalletService_MarkChargeDriverPaid_FullMethodName             = "/lift.payment.v1.CustomerWalletService/MarkChargeDriverPaid"
 	CustomerWalletService_ListChargesAwaitingDriverPayment_FullMethodName = "/lift.payment.v1.CustomerWalletService/ListChargesAwaitingDriverPayment"
 	CustomerWalletService_RefundComplaintToCard_FullMethodName            = "/lift.payment.v1.CustomerWalletService/RefundComplaintToCard"
+	CustomerWalletService_ClaimWalletNotices_FullMethodName               = "/lift.payment.v1.CustomerWalletService/ClaimWalletNotices"
 )
 
 // CustomerWalletServiceClient is the client API for CustomerWalletService service.
@@ -64,6 +65,11 @@ type CustomerWalletServiceClient interface {
 	// FailedPrecondition: the hire was not paid by card, or the amount is more
 	// than is left to refund. Nothing was sent to the bank.
 	RefundComplaintToCard(ctx context.Context, in *RefundComplaintToCardRequest, opts ...grpc.CallOption) (*RefundComplaintToCardResponse, error)
+	// Hands over notices not yet handed over, oldest first, and marks them
+	// handed over: each notice is returned once. A notice lost after this call
+	// is not sent again, so use it only for messages the Wallet screen also
+	// shows.
+	ClaimWalletNotices(ctx context.Context, in *ClaimWalletNoticesRequest, opts ...grpc.CallOption) (*ClaimWalletNoticesResponse, error)
 }
 
 type customerWalletServiceClient struct {
@@ -194,6 +200,16 @@ func (c *customerWalletServiceClient) RefundComplaintToCard(ctx context.Context,
 	return out, nil
 }
 
+func (c *customerWalletServiceClient) ClaimWalletNotices(ctx context.Context, in *ClaimWalletNoticesRequest, opts ...grpc.CallOption) (*ClaimWalletNoticesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ClaimWalletNoticesResponse)
+	err := c.cc.Invoke(ctx, CustomerWalletService_ClaimWalletNotices_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CustomerWalletServiceServer is the server API for CustomerWalletService service.
 // All implementations must embed UnimplementedCustomerWalletServiceServer
 // for forward compatibility.
@@ -225,6 +241,11 @@ type CustomerWalletServiceServer interface {
 	// FailedPrecondition: the hire was not paid by card, or the amount is more
 	// than is left to refund. Nothing was sent to the bank.
 	RefundComplaintToCard(context.Context, *RefundComplaintToCardRequest) (*RefundComplaintToCardResponse, error)
+	// Hands over notices not yet handed over, oldest first, and marks them
+	// handed over: each notice is returned once. A notice lost after this call
+	// is not sent again, so use it only for messages the Wallet screen also
+	// shows.
+	ClaimWalletNotices(context.Context, *ClaimWalletNoticesRequest) (*ClaimWalletNoticesResponse, error)
 	mustEmbedUnimplementedCustomerWalletServiceServer()
 }
 
@@ -270,6 +291,9 @@ func (UnimplementedCustomerWalletServiceServer) ListChargesAwaitingDriverPayment
 }
 func (UnimplementedCustomerWalletServiceServer) RefundComplaintToCard(context.Context, *RefundComplaintToCardRequest) (*RefundComplaintToCardResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RefundComplaintToCard not implemented")
+}
+func (UnimplementedCustomerWalletServiceServer) ClaimWalletNotices(context.Context, *ClaimWalletNoticesRequest) (*ClaimWalletNoticesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ClaimWalletNotices not implemented")
 }
 func (UnimplementedCustomerWalletServiceServer) mustEmbedUnimplementedCustomerWalletServiceServer() {}
 func (UnimplementedCustomerWalletServiceServer) testEmbeddedByValue()                               {}
@@ -508,6 +532,24 @@ func _CustomerWalletService_RefundComplaintToCard_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CustomerWalletService_ClaimWalletNotices_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ClaimWalletNoticesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CustomerWalletServiceServer).ClaimWalletNotices(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CustomerWalletService_ClaimWalletNotices_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CustomerWalletServiceServer).ClaimWalletNotices(ctx, req.(*ClaimWalletNoticesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CustomerWalletService_ServiceDesc is the grpc.ServiceDesc for CustomerWalletService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -562,6 +604,10 @@ var CustomerWalletService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RefundComplaintToCard",
 			Handler:    _CustomerWalletService_RefundComplaintToCard_Handler,
+		},
+		{
+			MethodName: "ClaimWalletNotices",
+			Handler:    _CustomerWalletService_ClaimWalletNotices_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
