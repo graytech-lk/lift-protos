@@ -33,7 +33,8 @@ type CorporatePolicyServiceClient interface {
 	ValidateServiceRequestWithPolicy(ctx context.Context, in *ValidateServiceRequestWithPolicyRequest, opts ...grpc.CallOption) (*ValidateServiceRequestWithPolicyResponse, error)
 	// Aggregates platform ServiceSubCategoryService.GetAllServiceSubCategories (all pages).
 	ListServiceSubCategories(ctx context.Context, in *ListServiceSubCategoriesRequest, opts ...grpc.CallOption) (*ListServiceSubCategoriesResponse, error)
-	// LIFT-2550: the ride types the company may use for company-account hires.
+	// LIFT-2550: the ride types the company may use for company-account hires,
+	// and its own rates on them.
 	GetCorporateRideTypes(ctx context.Context, in *GetCorporateRideTypesRequest, opts ...grpc.CallOption) (*GetCorporateRideTypesResponse, error)
 }
 
@@ -93,7 +94,8 @@ type CorporatePolicyServiceServer interface {
 	ValidateServiceRequestWithPolicy(context.Context, *ValidateServiceRequestWithPolicyRequest) (*ValidateServiceRequestWithPolicyResponse, error)
 	// Aggregates platform ServiceSubCategoryService.GetAllServiceSubCategories (all pages).
 	ListServiceSubCategories(context.Context, *ListServiceSubCategoriesRequest) (*ListServiceSubCategoriesResponse, error)
-	// LIFT-2550: the ride types the company may use for company-account hires.
+	// LIFT-2550: the ride types the company may use for company-account hires,
+	// and its own rates on them.
 	GetCorporateRideTypes(context.Context, *GetCorporateRideTypesRequest) (*GetCorporateRideTypesResponse, error)
 	mustEmbedUnimplementedCorporatePolicyServiceServer()
 }

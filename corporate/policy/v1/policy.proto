@@ -132,6 +132,27 @@ message GetCorporateRideTypesResponse {
   // True: only sub_category_ids, which may be empty (nothing allowed yet).
   bool restricted = 1;
   repeated string sub_category_ids = 2;
+  // The company's own rates, one entry per sub-category that has any. They
+  // apply to its company-account hires only.
+  repeated CorporateSubCategoryRates rates = 3;
+}
+
+// LIFT-2550: a company's own rates on one sub-category. A field that isn't
+// set uses the sub-category's normal value; zero is a real value.
+message CorporateSubCategoryRates {
+  string sub_category_id = 1;
+  // LKR, covering the first base_distance km.
+  optional double minimum_charge = 2;
+  optional double base_distance = 3;
+  // LKR per km beyond base_distance.
+  optional double distance_charge = 4;
+  // LKR per minute.
+  optional double waiting_charge = 5;
+  // LIFT's commission as a fraction (0.2 is 20%).
+  optional double company_rev_share = 6;
+  // LKR per trip, taken out of the fare before the commission.
+  optional double app_charge = 7;
+  optional double passenger_insurance = 8;
 }
 
 service CorporatePolicyService {
@@ -139,7 +160,8 @@ service CorporatePolicyService {
   rpc ValidateServiceRequestWithPolicy(ValidateServiceRequestWithPolicyRequest) returns (ValidateServiceRequestWithPolicyResponse);
   // Aggregates platform ServiceSubCategoryService.GetAllServiceSubCategories (all pages).
   rpc ListServiceSubCategories(ListServiceSubCategoriesRequest) returns (ListServiceSubCategoriesResponse);
-  // LIFT-2550: the ride types the company may use for company-account hires.
+  // LIFT-2550: the ride types the company may use for company-account hires,
+  // and its own rates on them.
   rpc GetCorporateRideTypes(GetCorporateRideTypesRequest) returns (GetCorporateRideTypesResponse);
 }
 
