@@ -62,8 +62,22 @@ message SoftDeleteCorporateUserResponse {
   string status = 1;
 }
 
+// LIFT-2727: one corporate user as stored now, so corporate-service can read a
+// signed-in user's current built-in role (user_sub_type) instead of the one
+// their sign-in token was issued with.
+message GetCorporateUserRequest {
+  string corporate_id = 1;
+  string user_id = 2;
+}
+
+message GetCorporateUserResponse {
+  // Unset when the company has no such user (deleted, or another company's).
+  UserCorporate user = 1;
+}
+
 service CorporateUserService {
   rpc ListCorporateUsersByCorporateId(ListCorporateUsersByCorporateIdRequest) returns (ListCorporateUsersByCorporateIdResponse);
   rpc SoftDeleteCorporateUser(SoftDeleteCorporateUserRequest) returns (SoftDeleteCorporateUserResponse);
+  rpc GetCorporateUser(GetCorporateUserRequest) returns (GetCorporateUserResponse);
 }
 
