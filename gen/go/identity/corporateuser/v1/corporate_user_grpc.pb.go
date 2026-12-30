@@ -21,6 +21,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	CorporateUserService_ListCorporateUsersByCorporateId_FullMethodName = "/lift.identity.corporateuser.v1.CorporateUserService/ListCorporateUsersByCorporateId"
 	CorporateUserService_SoftDeleteCorporateUser_FullMethodName         = "/lift.identity.corporateuser.v1.CorporateUserService/SoftDeleteCorporateUser"
+	CorporateUserService_GetCorporateUser_FullMethodName                = "/lift.identity.corporateuser.v1.CorporateUserService/GetCorporateUser"
 )
 
 // CorporateUserServiceClient is the client API for CorporateUserService service.
@@ -29,6 +30,7 @@ const (
 type CorporateUserServiceClient interface {
 	ListCorporateUsersByCorporateId(ctx context.Context, in *ListCorporateUsersByCorporateIdRequest, opts ...grpc.CallOption) (*ListCorporateUsersByCorporateIdResponse, error)
 	SoftDeleteCorporateUser(ctx context.Context, in *SoftDeleteCorporateUserRequest, opts ...grpc.CallOption) (*SoftDeleteCorporateUserResponse, error)
+	GetCorporateUser(ctx context.Context, in *GetCorporateUserRequest, opts ...grpc.CallOption) (*GetCorporateUserResponse, error)
 }
 
 type corporateUserServiceClient struct {
@@ -59,12 +61,23 @@ func (c *corporateUserServiceClient) SoftDeleteCorporateUser(ctx context.Context
 	return out, nil
 }
 
+func (c *corporateUserServiceClient) GetCorporateUser(ctx context.Context, in *GetCorporateUserRequest, opts ...grpc.CallOption) (*GetCorporateUserResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetCorporateUserResponse)
+	err := c.cc.Invoke(ctx, CorporateUserService_GetCorporateUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CorporateUserServiceServer is the server API for CorporateUserService service.
 // All implementations must embed UnimplementedCorporateUserServiceServer
 // for forward compatibility.
 type CorporateUserServiceServer interface {
 	ListCorporateUsersByCorporateId(context.Context, *ListCorporateUsersByCorporateIdRequest) (*ListCorporateUsersByCorporateIdResponse, error)
 	SoftDeleteCorporateUser(context.Context, *SoftDeleteCorporateUserRequest) (*SoftDeleteCorporateUserResponse, error)
+	GetCorporateUser(context.Context, *GetCorporateUserRequest) (*GetCorporateUserResponse, error)
 	mustEmbedUnimplementedCorporateUserServiceServer()
 }
 
@@ -80,6 +93,9 @@ func (UnimplementedCorporateUserServiceServer) ListCorporateUsersByCorporateId(c
 }
 func (UnimplementedCorporateUserServiceServer) SoftDeleteCorporateUser(context.Context, *SoftDeleteCorporateUserRequest) (*SoftDeleteCorporateUserResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SoftDeleteCorporateUser not implemented")
+}
+func (UnimplementedCorporateUserServiceServer) GetCorporateUser(context.Context, *GetCorporateUserRequest) (*GetCorporateUserResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCorporateUser not implemented")
 }
 func (UnimplementedCorporateUserServiceServer) mustEmbedUnimplementedCorporateUserServiceServer() {}
 func (UnimplementedCorporateUserServiceServer) testEmbeddedByValue()                              {}
@@ -138,6 +154,24 @@ func _CorporateUserService_SoftDeleteCorporateUser_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CorporateUserService_GetCorporateUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetCorporateUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CorporateUserServiceServer).GetCorporateUser(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CorporateUserService_GetCorporateUser_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CorporateUserServiceServer).GetCorporateUser(ctx, req.(*GetCorporateUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CorporateUserService_ServiceDesc is the grpc.ServiceDesc for CorporateUserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -152,6 +186,10 @@ var CorporateUserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SoftDeleteCorporateUser",
 			Handler:    _CorporateUserService_SoftDeleteCorporateUser_Handler,
+		},
+		{
+			MethodName: "GetCorporateUser",
+			Handler:    _CorporateUserService_GetCorporateUser_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

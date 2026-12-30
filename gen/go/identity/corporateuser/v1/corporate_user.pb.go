@@ -495,6 +495,106 @@ func (x *SoftDeleteCorporateUserResponse) GetStatus() string {
 	return ""
 }
 
+// LIFT-2727: one corporate user as stored now, so corporate-service can read a
+// signed-in user's current built-in role (user_sub_type) instead of the one
+// their sign-in token was issued with.
+type GetCorporateUserRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CorporateId   string                 `protobuf:"bytes,1,opt,name=corporate_id,json=corporateId,proto3" json:"corporate_id,omitempty"`
+	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCorporateUserRequest) Reset() {
+	*x = GetCorporateUserRequest{}
+	mi := &file_identity_corporateuser_v1_corporate_user_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCorporateUserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCorporateUserRequest) ProtoMessage() {}
+
+func (x *GetCorporateUserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_corporateuser_v1_corporate_user_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCorporateUserRequest.ProtoReflect.Descriptor instead.
+func (*GetCorporateUserRequest) Descriptor() ([]byte, []int) {
+	return file_identity_corporateuser_v1_corporate_user_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *GetCorporateUserRequest) GetCorporateId() string {
+	if x != nil {
+		return x.CorporateId
+	}
+	return ""
+}
+
+func (x *GetCorporateUserRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type GetCorporateUserResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unset when the company has no such user (deleted, or another company's).
+	User          *UserCorporate `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCorporateUserResponse) Reset() {
+	*x = GetCorporateUserResponse{}
+	mi := &file_identity_corporateuser_v1_corporate_user_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCorporateUserResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCorporateUserResponse) ProtoMessage() {}
+
+func (x *GetCorporateUserResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_corporateuser_v1_corporate_user_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCorporateUserResponse.ProtoReflect.Descriptor instead.
+func (*GetCorporateUserResponse) Descriptor() ([]byte, []int) {
+	return file_identity_corporateuser_v1_corporate_user_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GetCorporateUserResponse) GetUser() *UserCorporate {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
 var File_identity_corporateuser_v1_corporate_user_proto protoreflect.FileDescriptor
 
 const file_identity_corporateuser_v1_corporate_user_proto_rawDesc = "" +
@@ -554,10 +654,16 @@ const file_identity_corporateuser_v1_corporate_user_proto_rawDesc = "" +
 	"\fcorporate_id\x18\x01 \x01(\tR\vcorporateId\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\"9\n" +
 	"\x1fSoftDeleteCorporateUserResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status2\xe8\x02\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\"U\n" +
+	"\x17GetCorporateUserRequest\x12!\n" +
+	"\fcorporate_id\x18\x01 \x01(\tR\vcorporateId\x12\x17\n" +
+	"\auser_id\x18\x02 \x01(\tR\x06userId\"]\n" +
+	"\x18GetCorporateUserResponse\x12A\n" +
+	"\x04user\x18\x01 \x01(\v2-.lift.identity.corporateuser.v1.UserCorporateR\x04user2\xf0\x03\n" +
 	"\x14CorporateUserService\x12\xb2\x01\n" +
 	"\x1fListCorporateUsersByCorporateId\x12F.lift.identity.corporateuser.v1.ListCorporateUsersByCorporateIdRequest\x1aG.lift.identity.corporateuser.v1.ListCorporateUsersByCorporateIdResponse\x12\x9a\x01\n" +
-	"\x17SoftDeleteCorporateUser\x12>.lift.identity.corporateuser.v1.SoftDeleteCorporateUserRequest\x1a?.lift.identity.corporateuser.v1.SoftDeleteCorporateUserResponseBUZSgithub.com/graytech-lk/lift-protos/gen/go/identity/corporateuser/v1;corporateuserv1b\x06proto3"
+	"\x17SoftDeleteCorporateUser\x12>.lift.identity.corporateuser.v1.SoftDeleteCorporateUserRequest\x1a?.lift.identity.corporateuser.v1.SoftDeleteCorporateUserResponse\x12\x85\x01\n" +
+	"\x10GetCorporateUser\x127.lift.identity.corporateuser.v1.GetCorporateUserRequest\x1a8.lift.identity.corporateuser.v1.GetCorporateUserResponseBUZSgithub.com/graytech-lk/lift-protos/gen/go/identity/corporateuser/v1;corporateuserv1b\x06proto3"
 
 var (
 	file_identity_corporateuser_v1_corporate_user_proto_rawDescOnce sync.Once
@@ -571,28 +677,33 @@ func file_identity_corporateuser_v1_corporate_user_proto_rawDescGZIP() []byte {
 	return file_identity_corporateuser_v1_corporate_user_proto_rawDescData
 }
 
-var file_identity_corporateuser_v1_corporate_user_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_identity_corporateuser_v1_corporate_user_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_identity_corporateuser_v1_corporate_user_proto_goTypes = []any{
 	(*ListCorporateUsersByCorporateIdRequest)(nil),  // 0: lift.identity.corporateuser.v1.ListCorporateUsersByCorporateIdRequest
 	(*UserCorporate)(nil),                           // 1: lift.identity.corporateuser.v1.UserCorporate
 	(*ListCorporateUsersByCorporateIdResponse)(nil), // 2: lift.identity.corporateuser.v1.ListCorporateUsersByCorporateIdResponse
 	(*SoftDeleteCorporateUserRequest)(nil),          // 3: lift.identity.corporateuser.v1.SoftDeleteCorporateUserRequest
 	(*SoftDeleteCorporateUserResponse)(nil),         // 4: lift.identity.corporateuser.v1.SoftDeleteCorporateUserResponse
-	(*timestamppb.Timestamp)(nil),                   // 5: google.protobuf.Timestamp
+	(*GetCorporateUserRequest)(nil),                 // 5: lift.identity.corporateuser.v1.GetCorporateUserRequest
+	(*GetCorporateUserResponse)(nil),                // 6: lift.identity.corporateuser.v1.GetCorporateUserResponse
+	(*timestamppb.Timestamp)(nil),                   // 7: google.protobuf.Timestamp
 }
 var file_identity_corporateuser_v1_corporate_user_proto_depIdxs = []int32{
-	5, // 0: lift.identity.corporateuser.v1.UserCorporate.created_time:type_name -> google.protobuf.Timestamp
-	5, // 1: lift.identity.corporateuser.v1.UserCorporate.updated_time:type_name -> google.protobuf.Timestamp
+	7, // 0: lift.identity.corporateuser.v1.UserCorporate.created_time:type_name -> google.protobuf.Timestamp
+	7, // 1: lift.identity.corporateuser.v1.UserCorporate.updated_time:type_name -> google.protobuf.Timestamp
 	1, // 2: lift.identity.corporateuser.v1.ListCorporateUsersByCorporateIdResponse.users:type_name -> lift.identity.corporateuser.v1.UserCorporate
-	0, // 3: lift.identity.corporateuser.v1.CorporateUserService.ListCorporateUsersByCorporateId:input_type -> lift.identity.corporateuser.v1.ListCorporateUsersByCorporateIdRequest
-	3, // 4: lift.identity.corporateuser.v1.CorporateUserService.SoftDeleteCorporateUser:input_type -> lift.identity.corporateuser.v1.SoftDeleteCorporateUserRequest
-	2, // 5: lift.identity.corporateuser.v1.CorporateUserService.ListCorporateUsersByCorporateId:output_type -> lift.identity.corporateuser.v1.ListCorporateUsersByCorporateIdResponse
-	4, // 6: lift.identity.corporateuser.v1.CorporateUserService.SoftDeleteCorporateUser:output_type -> lift.identity.corporateuser.v1.SoftDeleteCorporateUserResponse
-	5, // [5:7] is the sub-list for method output_type
-	3, // [3:5] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	1, // 3: lift.identity.corporateuser.v1.GetCorporateUserResponse.user:type_name -> lift.identity.corporateuser.v1.UserCorporate
+	0, // 4: lift.identity.corporateuser.v1.CorporateUserService.ListCorporateUsersByCorporateId:input_type -> lift.identity.corporateuser.v1.ListCorporateUsersByCorporateIdRequest
+	3, // 5: lift.identity.corporateuser.v1.CorporateUserService.SoftDeleteCorporateUser:input_type -> lift.identity.corporateuser.v1.SoftDeleteCorporateUserRequest
+	5, // 6: lift.identity.corporateuser.v1.CorporateUserService.GetCorporateUser:input_type -> lift.identity.corporateuser.v1.GetCorporateUserRequest
+	2, // 7: lift.identity.corporateuser.v1.CorporateUserService.ListCorporateUsersByCorporateId:output_type -> lift.identity.corporateuser.v1.ListCorporateUsersByCorporateIdResponse
+	4, // 8: lift.identity.corporateuser.v1.CorporateUserService.SoftDeleteCorporateUser:output_type -> lift.identity.corporateuser.v1.SoftDeleteCorporateUserResponse
+	6, // 9: lift.identity.corporateuser.v1.CorporateUserService.GetCorporateUser:output_type -> lift.identity.corporateuser.v1.GetCorporateUserResponse
+	7, // [7:10] is the sub-list for method output_type
+	4, // [4:7] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_identity_corporateuser_v1_corporate_user_proto_init() }
@@ -607,7 +718,7 @@ func file_identity_corporateuser_v1_corporate_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_identity_corporateuser_v1_corporate_user_proto_rawDesc), len(file_identity_corporateuser_v1_corporate_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
