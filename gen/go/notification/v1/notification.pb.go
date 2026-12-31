@@ -32,6 +32,8 @@ const (
 	// It may have been taken (e.g. the gateway timed out): sending again
 	// could deliver it twice.
 	SendAnnouncementSmsResponse_RESULT_UNKNOWN SendAnnouncementSmsResponse_Result = 3
+	// Not sent: an admin switched announcement SMS off in Message Controls.
+	SendAnnouncementSmsResponse_RESULT_SKIPPED SendAnnouncementSmsResponse_Result = 4
 )
 
 // Enum value maps for SendAnnouncementSmsResponse_Result.
@@ -41,12 +43,14 @@ var (
 		1: "RESULT_ACCEPTED",
 		2: "RESULT_FAILED",
 		3: "RESULT_UNKNOWN",
+		4: "RESULT_SKIPPED",
 	}
 	SendAnnouncementSmsResponse_Result_value = map[string]int32{
 		"RESULT_UNSPECIFIED": 0,
 		"RESULT_ACCEPTED":    1,
 		"RESULT_FAILED":      2,
 		"RESULT_UNKNOWN":     3,
+		"RESULT_SKIPPED":     4,
 	}
 )
 
@@ -87,6 +91,10 @@ type SendOTPRequest struct {
 	CorrelationId string                 `protobuf:"bytes,6,opt,name=correlation_id,json=correlationId,proto3" json:"correlation_id,omitempty"`
 	TtlSeconds    int32                  `protobuf:"varint,7,opt,name=ttl_seconds,json=ttlSeconds,proto3" json:"ttl_seconds,omitempty"`
 	Data          map[string]string      `protobuf:"bytes,8,rep,name=data,proto3" json:"data,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"` // {"code":"123456", ...}
+	// Message Controls: which catalog message this is (e.g.
+	// "customer.corporate_profile.profile_code.sms"). Empty for older callers:
+	// the notification service then works it out from the template.
+	MessageKey    string `protobuf:"bytes,9,opt,name=message_key,json=messageKey,proto3" json:"message_key,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -177,8 +185,20 @@ func (x *SendOTPRequest) GetData() map[string]string {
 	return nil
 }
 
+func (x *SendOTPRequest) GetMessageKey() string {
+	if x != nil {
+		return x.MessageKey
+	}
+	return ""
+}
+
 type SendOTPResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// True when the message was not sent because an admin switched it off in
+	// Message Controls. Not an error.
+	Skipped bool `protobuf:"varint,1,opt,name=skipped,proto3" json:"skipped,omitempty"`
+	// Why it was skipped: "switched_off".
+	SkipReason    string `protobuf:"bytes,2,opt,name=skip_reason,json=skipReason,proto3" json:"skip_reason,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -213,13 +233,29 @@ func (*SendOTPResponse) Descriptor() ([]byte, []int) {
 	return file_notification_v1_notification_proto_rawDescGZIP(), []int{1}
 }
 
+func (x *SendOTPResponse) GetSkipped() bool {
+	if x != nil {
+		return x.Skipped
+	}
+	return false
+}
+
+func (x *SendOTPResponse) GetSkipReason() string {
+	if x != nil {
+		return x.SkipReason
+	}
+	return ""
+}
+
 // SendSmsRequest is used for templated SMS (e.g. friend ride tracking).
 // Common SMS method called by lift-operations-service and others.
 type SendSmsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PhoneNumber   string                 `protobuf:"bytes,1,opt,name=phone_number,json=phoneNumber,proto3" json:"phone_number,omitempty"`
-	Template      string                 `protobuf:"bytes,2,opt,name=template,proto3" json:"template,omitempty"`
-	TemplateData  map[string]string      `protobuf:"bytes,3,rep,name=template_data,json=templateData,proto3" json:"template_data,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	PhoneNumber  string                 `protobuf:"bytes,1,opt,name=phone_number,json=phoneNumber,proto3" json:"phone_number,omitempty"`
+	Template     string                 `protobuf:"bytes,2,opt,name=template,proto3" json:"template,omitempty"`
+	TemplateData map[string]string      `protobuf:"bytes,3,rep,name=template_data,json=templateData,proto3" json:"template_data,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// Message Controls: which catalog message this is. Empty for older callers.
+	MessageKey    string `protobuf:"bytes,4,opt,name=message_key,json=messageKey,proto3" json:"message_key,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -275,8 +311,19 @@ func (x *SendSmsRequest) GetTemplateData() map[string]string {
 	return nil
 }
 
+func (x *SendSmsRequest) GetMessageKey() string {
+	if x != nil {
+		return x.MessageKey
+	}
+	return ""
+}
+
 type SendSmsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// True when the SMS was not sent because an admin switched it off.
+	Skipped bool `protobuf:"varint,1,opt,name=skipped,proto3" json:"skipped,omitempty"`
+	// Why it was skipped: "switched_off".
+	SkipReason    string `protobuf:"bytes,2,opt,name=skip_reason,json=skipReason,proto3" json:"skip_reason,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -309,6 +356,20 @@ func (x *SendSmsResponse) ProtoReflect() protoreflect.Message {
 // Deprecated: Use SendSmsResponse.ProtoReflect.Descriptor instead.
 func (*SendSmsResponse) Descriptor() ([]byte, []int) {
 	return file_notification_v1_notification_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *SendSmsResponse) GetSkipped() bool {
+	if x != nil {
+		return x.Skipped
+	}
+	return false
+}
+
+func (x *SendSmsResponse) GetSkipReason() string {
+	if x != nil {
+		return x.SkipReason
+	}
+	return ""
 }
 
 // SendTestEmailRequest carries candidate (possibly unsaved) SMTP settings used
@@ -553,8 +614,12 @@ type SendAnnouncementPushRequest struct {
 	// A UUID, the same when a batch is tried again: OneSignal then sends it
 	// only once.
 	IdempotencyKey string `protobuf:"bytes,6,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Message Controls: the catalog message, for pushes that are not admin
+	// announcements (scheduled hire pushes). Empty means the announcement
+	// switch of the audience, or the one matching data["action"].
+	MessageKey    string `protobuf:"bytes,7,opt,name=message_key,json=messageKey,proto3" json:"message_key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SendAnnouncementPushRequest) Reset() {
@@ -629,14 +694,23 @@ func (x *SendAnnouncementPushRequest) GetIdempotencyKey() string {
 	return ""
 }
 
+func (x *SendAnnouncementPushRequest) GetMessageKey() string {
+	if x != nil {
+		return x.MessageKey
+	}
+	return ""
+}
+
 type SendAnnouncementPushResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// OneSignal's id for the batch. Empty when nobody in it can get a push.
 	ProviderId string `protobuf:"bytes,1,opt,name=provider_id,json=providerId,proto3" json:"provider_id,omitempty"`
 	// People in the batch with no device that can get a push.
 	UnreachableUserIds []string `protobuf:"bytes,2,rep,name=unreachable_user_ids,json=unreachableUserIds,proto3" json:"unreachable_user_ids,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// True when nothing was sent because an admin switched the message off.
+	Skipped       bool `protobuf:"varint,3,opt,name=skipped,proto3" json:"skipped,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SendAnnouncementPushResponse) Reset() {
@@ -683,12 +757,22 @@ func (x *SendAnnouncementPushResponse) GetUnreachableUserIds() []string {
 	return nil
 }
 
+func (x *SendAnnouncementPushResponse) GetSkipped() bool {
+	if x != nil {
+		return x.Skipped
+	}
+	return false
+}
+
 // SendAnnouncementSmsRequest sends one plain text to one number. The caller
 // sets the pace, so OTP messages are not held up.
 type SendAnnouncementSmsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PhoneNumber   string                 `protobuf:"bytes,1,opt,name=phone_number,json=phoneNumber,proto3" json:"phone_number,omitempty"`
-	Text          string                 `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	PhoneNumber string                 `protobuf:"bytes,1,opt,name=phone_number,json=phoneNumber,proto3" json:"phone_number,omitempty"`
+	Text        string                 `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
+	// "driver" or "customer": picks the announcement SMS switch. Empty for
+	// older callers, which are always sent.
+	Audience      string `protobuf:"bytes,3,opt,name=audience,proto3" json:"audience,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -733,6 +817,13 @@ func (x *SendAnnouncementSmsRequest) GetPhoneNumber() string {
 func (x *SendAnnouncementSmsRequest) GetText() string {
 	if x != nil {
 		return x.Text
+	}
+	return ""
+}
+
+func (x *SendAnnouncementSmsRequest) GetAudience() string {
+	if x != nil {
+		return x.Audience
 	}
 	return ""
 }
@@ -790,11 +881,233 @@ func (x *SendAnnouncementSmsResponse) GetError() string {
 	return ""
 }
 
+// CatalogMessage is one switchable message on one channel (Message Controls).
+type CatalogMessage struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// "<audience>.<group>.<name>.<channel>", e.g.
+	// "customer.agent_hire.driver_assigned.sms". Never changes once released.
+	Key string `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	// "driver", "customer" or "other".
+	Audience   string `protobuf:"bytes,2,opt,name=audience,proto3" json:"audience,omitempty"`
+	Group      string `protobuf:"bytes,3,opt,name=group,proto3" json:"group,omitempty"`
+	GroupLabel string `protobuf:"bytes,4,opt,name=group_label,json=groupLabel,proto3" json:"group_label,omitempty"`
+	// Short line shown beside the group name. Optional.
+	GroupNote string `protobuf:"bytes,5,opt,name=group_note,json=groupNote,proto3" json:"group_note,omitempty"`
+	// The message within its group; SMS and push of one message share it.
+	Name     string `protobuf:"bytes,6,opt,name=name,proto3" json:"name,omitempty"`
+	Label    string `protobuf:"bytes,7,opt,name=label,proto3" json:"label,omitempty"`
+	SentWhen string `protobuf:"bytes,8,opt,name=sent_when,json=sentWhen,proto3" json:"sent_when,omitempty"`
+	// "sms" or "push".
+	Channel string `protobuf:"bytes,9,opt,name=channel,proto3" json:"channel,omitempty"`
+	// Always sent; has no switch.
+	Locked bool `protobuf:"varint,10,opt,name=locked,proto3" json:"locked,omitempty"`
+	// Shown to the admin before this message is switched off. Optional.
+	Warning string `protobuf:"bytes,11,opt,name=warning,proto3" json:"warning,omitempty"`
+	// Display order within the audience.
+	Order         int32 `protobuf:"varint,12,opt,name=order,proto3" json:"order,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CatalogMessage) Reset() {
+	*x = CatalogMessage{}
+	mi := &file_notification_v1_notification_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CatalogMessage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CatalogMessage) ProtoMessage() {}
+
+func (x *CatalogMessage) ProtoReflect() protoreflect.Message {
+	mi := &file_notification_v1_notification_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CatalogMessage.ProtoReflect.Descriptor instead.
+func (*CatalogMessage) Descriptor() ([]byte, []int) {
+	return file_notification_v1_notification_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *CatalogMessage) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *CatalogMessage) GetAudience() string {
+	if x != nil {
+		return x.Audience
+	}
+	return ""
+}
+
+func (x *CatalogMessage) GetGroup() string {
+	if x != nil {
+		return x.Group
+	}
+	return ""
+}
+
+func (x *CatalogMessage) GetGroupLabel() string {
+	if x != nil {
+		return x.GroupLabel
+	}
+	return ""
+}
+
+func (x *CatalogMessage) GetGroupNote() string {
+	if x != nil {
+		return x.GroupNote
+	}
+	return ""
+}
+
+func (x *CatalogMessage) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CatalogMessage) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *CatalogMessage) GetSentWhen() string {
+	if x != nil {
+		return x.SentWhen
+	}
+	return ""
+}
+
+func (x *CatalogMessage) GetChannel() string {
+	if x != nil {
+		return x.Channel
+	}
+	return ""
+}
+
+func (x *CatalogMessage) GetLocked() bool {
+	if x != nil {
+		return x.Locked
+	}
+	return false
+}
+
+func (x *CatalogMessage) GetWarning() string {
+	if x != nil {
+		return x.Warning
+	}
+	return ""
+}
+
+func (x *CatalogMessage) GetOrder() int32 {
+	if x != nil {
+		return x.Order
+	}
+	return 0
+}
+
+type GetMessageCatalogRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMessageCatalogRequest) Reset() {
+	*x = GetMessageCatalogRequest{}
+	mi := &file_notification_v1_notification_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMessageCatalogRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMessageCatalogRequest) ProtoMessage() {}
+
+func (x *GetMessageCatalogRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_notification_v1_notification_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMessageCatalogRequest.ProtoReflect.Descriptor instead.
+func (*GetMessageCatalogRequest) Descriptor() ([]byte, []int) {
+	return file_notification_v1_notification_proto_rawDescGZIP(), []int{12}
+}
+
+type GetMessageCatalogResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Messages      []*CatalogMessage      `protobuf:"bytes,1,rep,name=messages,proto3" json:"messages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMessageCatalogResponse) Reset() {
+	*x = GetMessageCatalogResponse{}
+	mi := &file_notification_v1_notification_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMessageCatalogResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMessageCatalogResponse) ProtoMessage() {}
+
+func (x *GetMessageCatalogResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_notification_v1_notification_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMessageCatalogResponse.ProtoReflect.Descriptor instead.
+func (*GetMessageCatalogResponse) Descriptor() ([]byte, []int) {
+	return file_notification_v1_notification_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *GetMessageCatalogResponse) GetMessages() []*CatalogMessage {
+	if x != nil {
+		return x.Messages
+	}
+	return nil
+}
+
 var File_notification_v1_notification_proto protoreflect.FileDescriptor
 
 const file_notification_v1_notification_proto_rawDesc = "" +
 	"\n" +
-	"\"notification/v1/notification.proto\x12\x14lift.notification.v1\"\xdb\x02\n" +
+	"\"notification/v1/notification.proto\x12\x14lift.notification.v1\"\xfc\x02\n" +
 	"\x0eSendOTPRequest\x12\x18\n" +
 	"\achannel\x18\x01 \x01(\tR\achannel\x12\x1c\n" +
 	"\trecipient\x18\x02 \x01(\tR\trecipient\x12\x1a\n" +
@@ -804,19 +1117,29 @@ const file_notification_v1_notification_proto_rawDesc = "" +
 	"\x0ecorrelation_id\x18\x06 \x01(\tR\rcorrelationId\x12\x1f\n" +
 	"\vttl_seconds\x18\a \x01(\x05R\n" +
 	"ttlSeconds\x12B\n" +
-	"\x04data\x18\b \x03(\v2..lift.notification.v1.SendOTPRequest.DataEntryR\x04data\x1a7\n" +
+	"\x04data\x18\b \x03(\v2..lift.notification.v1.SendOTPRequest.DataEntryR\x04data\x12\x1f\n" +
+	"\vmessage_key\x18\t \x01(\tR\n" +
+	"messageKey\x1a7\n" +
 	"\tDataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x11\n" +
-	"\x0fSendOTPResponse\"\xed\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"L\n" +
+	"\x0fSendOTPResponse\x12\x18\n" +
+	"\askipped\x18\x01 \x01(\bR\askipped\x12\x1f\n" +
+	"\vskip_reason\x18\x02 \x01(\tR\n" +
+	"skipReason\"\x8e\x02\n" +
 	"\x0eSendSmsRequest\x12!\n" +
 	"\fphone_number\x18\x01 \x01(\tR\vphoneNumber\x12\x1a\n" +
 	"\btemplate\x18\x02 \x01(\tR\btemplate\x12[\n" +
-	"\rtemplate_data\x18\x03 \x03(\v26.lift.notification.v1.SendSmsRequest.TemplateDataEntryR\ftemplateData\x1a?\n" +
+	"\rtemplate_data\x18\x03 \x03(\v26.lift.notification.v1.SendSmsRequest.TemplateDataEntryR\ftemplateData\x12\x1f\n" +
+	"\vmessage_key\x18\x04 \x01(\tR\n" +
+	"messageKey\x1a?\n" +
 	"\x11TemplateDataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x11\n" +
-	"\x0fSendSmsResponse\"\xb9\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"L\n" +
+	"\x0fSendSmsResponse\x12\x18\n" +
+	"\askipped\x18\x01 \x01(\bR\askipped\x12\x1f\n" +
+	"\vskip_reason\x18\x02 \x01(\tR\n" +
+	"skipReason\"\xb9\x02\n" +
 	"\x14SendTestEmailRequest\x12\x1c\n" +
 	"\trecipient\x18\x01 \x01(\tR\trecipient\x12\x12\n" +
 	"\x04host\x18\x02 \x01(\tR\x04host\x12\x12\n" +
@@ -844,38 +1167,63 @@ const file_notification_v1_notification_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a7\n" +
 	"\tBodyEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xe0\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x81\x03\n" +
 	"\x1bSendAnnouncementPushRequest\x12\x1a\n" +
 	"\baudience\x18\x01 \x01(\tR\baudience\x12\x19\n" +
 	"\buser_ids\x18\x02 \x03(\tR\auserIds\x12:\n" +
 	"\x04text\x18\x03 \x01(\v2&.lift.notification.v1.AnnouncementTextR\x04text\x12\x1b\n" +
 	"\timage_url\x18\x04 \x01(\tR\bimageUrl\x12O\n" +
 	"\x04data\x18\x05 \x03(\v2;.lift.notification.v1.SendAnnouncementPushRequest.DataEntryR\x04data\x12'\n" +
-	"\x0fidempotency_key\x18\x06 \x01(\tR\x0eidempotencyKey\x1a7\n" +
+	"\x0fidempotency_key\x18\x06 \x01(\tR\x0eidempotencyKey\x12\x1f\n" +
+	"\vmessage_key\x18\a \x01(\tR\n" +
+	"messageKey\x1a7\n" +
 	"\tDataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"q\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x8b\x01\n" +
 	"\x1cSendAnnouncementPushResponse\x12\x1f\n" +
 	"\vprovider_id\x18\x01 \x01(\tR\n" +
 	"providerId\x120\n" +
-	"\x14unreachable_user_ids\x18\x02 \x03(\tR\x12unreachableUserIds\"S\n" +
+	"\x14unreachable_user_ids\x18\x02 \x03(\tR\x12unreachableUserIds\x12\x18\n" +
+	"\askipped\x18\x03 \x01(\bR\askipped\"o\n" +
 	"\x1aSendAnnouncementSmsRequest\x12!\n" +
 	"\fphone_number\x18\x01 \x01(\tR\vphoneNumber\x12\x12\n" +
-	"\x04text\x18\x02 \x01(\tR\x04text\"\xe3\x01\n" +
+	"\x04text\x18\x02 \x01(\tR\x04text\x12\x1a\n" +
+	"\baudience\x18\x03 \x01(\tR\baudience\"\xf7\x01\n" +
 	"\x1bSendAnnouncementSmsResponse\x12P\n" +
 	"\x06result\x18\x01 \x01(\x0e28.lift.notification.v1.SendAnnouncementSmsResponse.ResultR\x06result\x12\x14\n" +
-	"\x05error\x18\x02 \x01(\tR\x05error\"\\\n" +
+	"\x05error\x18\x02 \x01(\tR\x05error\"p\n" +
 	"\x06Result\x12\x16\n" +
 	"\x12RESULT_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fRESULT_ACCEPTED\x10\x01\x12\x11\n" +
 	"\rRESULT_FAILED\x10\x02\x12\x12\n" +
-	"\x0eRESULT_UNKNOWN\x10\x032\xaa\x04\n" +
+	"\x0eRESULT_UNKNOWN\x10\x03\x12\x12\n" +
+	"\x0eRESULT_SKIPPED\x10\x04\"\xbd\x02\n" +
+	"\x0eCatalogMessage\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x1a\n" +
+	"\baudience\x18\x02 \x01(\tR\baudience\x12\x14\n" +
+	"\x05group\x18\x03 \x01(\tR\x05group\x12\x1f\n" +
+	"\vgroup_label\x18\x04 \x01(\tR\n" +
+	"groupLabel\x12\x1d\n" +
+	"\n" +
+	"group_note\x18\x05 \x01(\tR\tgroupNote\x12\x12\n" +
+	"\x04name\x18\x06 \x01(\tR\x04name\x12\x14\n" +
+	"\x05label\x18\a \x01(\tR\x05label\x12\x1b\n" +
+	"\tsent_when\x18\b \x01(\tR\bsentWhen\x12\x18\n" +
+	"\achannel\x18\t \x01(\tR\achannel\x12\x16\n" +
+	"\x06locked\x18\n" +
+	" \x01(\bR\x06locked\x12\x18\n" +
+	"\awarning\x18\v \x01(\tR\awarning\x12\x14\n" +
+	"\x05order\x18\f \x01(\x05R\x05order\"\x1a\n" +
+	"\x18GetMessageCatalogRequest\"]\n" +
+	"\x19GetMessageCatalogResponse\x12@\n" +
+	"\bmessages\x18\x01 \x03(\v2$.lift.notification.v1.CatalogMessageR\bmessages2\xa0\x05\n" +
 	"\x13NotificationService\x12V\n" +
 	"\aSendOTP\x12$.lift.notification.v1.SendOTPRequest\x1a%.lift.notification.v1.SendOTPResponse\x12V\n" +
 	"\aSendSms\x12$.lift.notification.v1.SendSmsRequest\x1a%.lift.notification.v1.SendSmsResponse\x12h\n" +
 	"\rSendTestEmail\x12*.lift.notification.v1.SendTestEmailRequest\x1a+.lift.notification.v1.SendTestEmailResponse\x12}\n" +
 	"\x14SendAnnouncementPush\x121.lift.notification.v1.SendAnnouncementPushRequest\x1a2.lift.notification.v1.SendAnnouncementPushResponse\x12z\n" +
-	"\x13SendAnnouncementSms\x120.lift.notification.v1.SendAnnouncementSmsRequest\x1a1.lift.notification.v1.SendAnnouncementSmsResponseBJZHgithub.com/graytech-lk/lift-protos/gen/go/notification/v1;notificationv1b\x06proto3"
+	"\x13SendAnnouncementSms\x120.lift.notification.v1.SendAnnouncementSmsRequest\x1a1.lift.notification.v1.SendAnnouncementSmsResponse\x12t\n" +
+	"\x11GetMessageCatalog\x12..lift.notification.v1.GetMessageCatalogRequest\x1a/.lift.notification.v1.GetMessageCatalogResponseBJZHgithub.com/graytech-lk/lift-protos/gen/go/notification/v1;notificationv1b\x06proto3"
 
 var (
 	file_notification_v1_notification_proto_rawDescOnce sync.Once
@@ -890,7 +1238,7 @@ func file_notification_v1_notification_proto_rawDescGZIP() []byte {
 }
 
 var file_notification_v1_notification_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_notification_v1_notification_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_notification_v1_notification_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
 var file_notification_v1_notification_proto_goTypes = []any{
 	(SendAnnouncementSmsResponse_Result)(0), // 0: lift.notification.v1.SendAnnouncementSmsResponse.Result
 	(*SendOTPRequest)(nil),                  // 1: lift.notification.v1.SendOTPRequest
@@ -904,35 +1252,41 @@ var file_notification_v1_notification_proto_goTypes = []any{
 	(*SendAnnouncementPushResponse)(nil),    // 9: lift.notification.v1.SendAnnouncementPushResponse
 	(*SendAnnouncementSmsRequest)(nil),      // 10: lift.notification.v1.SendAnnouncementSmsRequest
 	(*SendAnnouncementSmsResponse)(nil),     // 11: lift.notification.v1.SendAnnouncementSmsResponse
-	nil,                                     // 12: lift.notification.v1.SendOTPRequest.DataEntry
-	nil,                                     // 13: lift.notification.v1.SendSmsRequest.TemplateDataEntry
-	nil,                                     // 14: lift.notification.v1.AnnouncementText.TitleEntry
-	nil,                                     // 15: lift.notification.v1.AnnouncementText.BodyEntry
-	nil,                                     // 16: lift.notification.v1.SendAnnouncementPushRequest.DataEntry
+	(*CatalogMessage)(nil),                  // 12: lift.notification.v1.CatalogMessage
+	(*GetMessageCatalogRequest)(nil),        // 13: lift.notification.v1.GetMessageCatalogRequest
+	(*GetMessageCatalogResponse)(nil),       // 14: lift.notification.v1.GetMessageCatalogResponse
+	nil,                                     // 15: lift.notification.v1.SendOTPRequest.DataEntry
+	nil,                                     // 16: lift.notification.v1.SendSmsRequest.TemplateDataEntry
+	nil,                                     // 17: lift.notification.v1.AnnouncementText.TitleEntry
+	nil,                                     // 18: lift.notification.v1.AnnouncementText.BodyEntry
+	nil,                                     // 19: lift.notification.v1.SendAnnouncementPushRequest.DataEntry
 }
 var file_notification_v1_notification_proto_depIdxs = []int32{
-	12, // 0: lift.notification.v1.SendOTPRequest.data:type_name -> lift.notification.v1.SendOTPRequest.DataEntry
-	13, // 1: lift.notification.v1.SendSmsRequest.template_data:type_name -> lift.notification.v1.SendSmsRequest.TemplateDataEntry
-	14, // 2: lift.notification.v1.AnnouncementText.title:type_name -> lift.notification.v1.AnnouncementText.TitleEntry
-	15, // 3: lift.notification.v1.AnnouncementText.body:type_name -> lift.notification.v1.AnnouncementText.BodyEntry
+	15, // 0: lift.notification.v1.SendOTPRequest.data:type_name -> lift.notification.v1.SendOTPRequest.DataEntry
+	16, // 1: lift.notification.v1.SendSmsRequest.template_data:type_name -> lift.notification.v1.SendSmsRequest.TemplateDataEntry
+	17, // 2: lift.notification.v1.AnnouncementText.title:type_name -> lift.notification.v1.AnnouncementText.TitleEntry
+	18, // 3: lift.notification.v1.AnnouncementText.body:type_name -> lift.notification.v1.AnnouncementText.BodyEntry
 	7,  // 4: lift.notification.v1.SendAnnouncementPushRequest.text:type_name -> lift.notification.v1.AnnouncementText
-	16, // 5: lift.notification.v1.SendAnnouncementPushRequest.data:type_name -> lift.notification.v1.SendAnnouncementPushRequest.DataEntry
+	19, // 5: lift.notification.v1.SendAnnouncementPushRequest.data:type_name -> lift.notification.v1.SendAnnouncementPushRequest.DataEntry
 	0,  // 6: lift.notification.v1.SendAnnouncementSmsResponse.result:type_name -> lift.notification.v1.SendAnnouncementSmsResponse.Result
-	1,  // 7: lift.notification.v1.NotificationService.SendOTP:input_type -> lift.notification.v1.SendOTPRequest
-	3,  // 8: lift.notification.v1.NotificationService.SendSms:input_type -> lift.notification.v1.SendSmsRequest
-	5,  // 9: lift.notification.v1.NotificationService.SendTestEmail:input_type -> lift.notification.v1.SendTestEmailRequest
-	8,  // 10: lift.notification.v1.NotificationService.SendAnnouncementPush:input_type -> lift.notification.v1.SendAnnouncementPushRequest
-	10, // 11: lift.notification.v1.NotificationService.SendAnnouncementSms:input_type -> lift.notification.v1.SendAnnouncementSmsRequest
-	2,  // 12: lift.notification.v1.NotificationService.SendOTP:output_type -> lift.notification.v1.SendOTPResponse
-	4,  // 13: lift.notification.v1.NotificationService.SendSms:output_type -> lift.notification.v1.SendSmsResponse
-	6,  // 14: lift.notification.v1.NotificationService.SendTestEmail:output_type -> lift.notification.v1.SendTestEmailResponse
-	9,  // 15: lift.notification.v1.NotificationService.SendAnnouncementPush:output_type -> lift.notification.v1.SendAnnouncementPushResponse
-	11, // 16: lift.notification.v1.NotificationService.SendAnnouncementSms:output_type -> lift.notification.v1.SendAnnouncementSmsResponse
-	12, // [12:17] is the sub-list for method output_type
-	7,  // [7:12] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	12, // 7: lift.notification.v1.GetMessageCatalogResponse.messages:type_name -> lift.notification.v1.CatalogMessage
+	1,  // 8: lift.notification.v1.NotificationService.SendOTP:input_type -> lift.notification.v1.SendOTPRequest
+	3,  // 9: lift.notification.v1.NotificationService.SendSms:input_type -> lift.notification.v1.SendSmsRequest
+	5,  // 10: lift.notification.v1.NotificationService.SendTestEmail:input_type -> lift.notification.v1.SendTestEmailRequest
+	8,  // 11: lift.notification.v1.NotificationService.SendAnnouncementPush:input_type -> lift.notification.v1.SendAnnouncementPushRequest
+	10, // 12: lift.notification.v1.NotificationService.SendAnnouncementSms:input_type -> lift.notification.v1.SendAnnouncementSmsRequest
+	13, // 13: lift.notification.v1.NotificationService.GetMessageCatalog:input_type -> lift.notification.v1.GetMessageCatalogRequest
+	2,  // 14: lift.notification.v1.NotificationService.SendOTP:output_type -> lift.notification.v1.SendOTPResponse
+	4,  // 15: lift.notification.v1.NotificationService.SendSms:output_type -> lift.notification.v1.SendSmsResponse
+	6,  // 16: lift.notification.v1.NotificationService.SendTestEmail:output_type -> lift.notification.v1.SendTestEmailResponse
+	9,  // 17: lift.notification.v1.NotificationService.SendAnnouncementPush:output_type -> lift.notification.v1.SendAnnouncementPushResponse
+	11, // 18: lift.notification.v1.NotificationService.SendAnnouncementSms:output_type -> lift.notification.v1.SendAnnouncementSmsResponse
+	14, // 19: lift.notification.v1.NotificationService.GetMessageCatalog:output_type -> lift.notification.v1.GetMessageCatalogResponse
+	14, // [14:20] is the sub-list for method output_type
+	8,  // [8:14] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_notification_v1_notification_proto_init() }
@@ -946,7 +1300,7 @@ func file_notification_v1_notification_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_notification_v1_notification_proto_rawDesc), len(file_notification_v1_notification_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   16,
+			NumMessages:   19,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

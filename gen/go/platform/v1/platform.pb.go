@@ -2231,6 +2231,97 @@ func (x *GetEmailGatewayConfigResponse) GetConfig() *EmailGatewayConfig {
 	return nil
 }
 
+// Message Controls: which SMS and push notifications an admin switched off.
+type GetMessageSwitchesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMessageSwitchesRequest) Reset() {
+	*x = GetMessageSwitchesRequest{}
+	mi := &file_platform_v1_platform_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMessageSwitchesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMessageSwitchesRequest) ProtoMessage() {}
+
+func (x *GetMessageSwitchesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_platform_v1_platform_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMessageSwitchesRequest.ProtoReflect.Descriptor instead.
+func (*GetMessageSwitchesRequest) Descriptor() ([]byte, []int) {
+	return file_platform_v1_platform_proto_rawDescGZIP(), []int{39}
+}
+
+type GetMessageSwitchesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Goes up by one on every save.
+	Version int64 `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
+	// Catalog keys that are off. A key not listed is on.
+	DisabledKeys  []string `protobuf:"bytes,2,rep,name=disabled_keys,json=disabledKeys,proto3" json:"disabled_keys,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMessageSwitchesResponse) Reset() {
+	*x = GetMessageSwitchesResponse{}
+	mi := &file_platform_v1_platform_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMessageSwitchesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMessageSwitchesResponse) ProtoMessage() {}
+
+func (x *GetMessageSwitchesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_platform_v1_platform_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMessageSwitchesResponse.ProtoReflect.Descriptor instead.
+func (*GetMessageSwitchesResponse) Descriptor() ([]byte, []int) {
+	return file_platform_v1_platform_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *GetMessageSwitchesResponse) GetVersion() int64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *GetMessageSwitchesResponse) GetDisabledKeys() []string {
+	if x != nil {
+		return x.DisabledKeys
+	}
+	return nil
+}
+
 type GetOtpSettingsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -2239,7 +2330,7 @@ type GetOtpSettingsRequest struct {
 
 func (x *GetOtpSettingsRequest) Reset() {
 	*x = GetOtpSettingsRequest{}
-	mi := &file_platform_v1_platform_proto_msgTypes[39]
+	mi := &file_platform_v1_platform_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2251,7 +2342,7 @@ func (x *GetOtpSettingsRequest) String() string {
 func (*GetOtpSettingsRequest) ProtoMessage() {}
 
 func (x *GetOtpSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_platform_v1_platform_proto_msgTypes[39]
+	mi := &file_platform_v1_platform_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2264,7 +2355,7 @@ func (x *GetOtpSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOtpSettingsRequest.ProtoReflect.Descriptor instead.
 func (*GetOtpSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_platform_v1_platform_proto_rawDescGZIP(), []int{39}
+	return file_platform_v1_platform_proto_rawDescGZIP(), []int{41}
 }
 
 type OtpSettings struct {
@@ -2281,7 +2372,7 @@ type OtpSettings struct {
 
 func (x *OtpSettings) Reset() {
 	*x = OtpSettings{}
-	mi := &file_platform_v1_platform_proto_msgTypes[40]
+	mi := &file_platform_v1_platform_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2293,7 +2384,7 @@ func (x *OtpSettings) String() string {
 func (*OtpSettings) ProtoMessage() {}
 
 func (x *OtpSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_platform_v1_platform_proto_msgTypes[40]
+	mi := &file_platform_v1_platform_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2306,7 +2397,7 @@ func (x *OtpSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OtpSettings.ProtoReflect.Descriptor instead.
 func (*OtpSettings) Descriptor() ([]byte, []int) {
-	return file_platform_v1_platform_proto_rawDescGZIP(), []int{40}
+	return file_platform_v1_platform_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *OtpSettings) GetOtpLength() int32 {
@@ -2360,7 +2451,7 @@ type GetOtpSettingsResponse struct {
 
 func (x *GetOtpSettingsResponse) Reset() {
 	*x = GetOtpSettingsResponse{}
-	mi := &file_platform_v1_platform_proto_msgTypes[41]
+	mi := &file_platform_v1_platform_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2372,7 +2463,7 @@ func (x *GetOtpSettingsResponse) String() string {
 func (*GetOtpSettingsResponse) ProtoMessage() {}
 
 func (x *GetOtpSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_platform_v1_platform_proto_msgTypes[41]
+	mi := &file_platform_v1_platform_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2385,7 +2476,7 @@ func (x *GetOtpSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOtpSettingsResponse.ProtoReflect.Descriptor instead.
 func (*GetOtpSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_platform_v1_platform_proto_rawDescGZIP(), []int{41}
+	return file_platform_v1_platform_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *GetOtpSettingsResponse) GetSettings() *OtpSettings {
@@ -2404,7 +2495,7 @@ type GetSecurityConfigRequest struct {
 
 func (x *GetSecurityConfigRequest) Reset() {
 	*x = GetSecurityConfigRequest{}
-	mi := &file_platform_v1_platform_proto_msgTypes[42]
+	mi := &file_platform_v1_platform_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2416,7 +2507,7 @@ func (x *GetSecurityConfigRequest) String() string {
 func (*GetSecurityConfigRequest) ProtoMessage() {}
 
 func (x *GetSecurityConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_platform_v1_platform_proto_msgTypes[42]
+	mi := &file_platform_v1_platform_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2429,7 +2520,7 @@ func (x *GetSecurityConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSecurityConfigRequest.ProtoReflect.Descriptor instead.
 func (*GetSecurityConfigRequest) Descriptor() ([]byte, []int) {
-	return file_platform_v1_platform_proto_rawDescGZIP(), []int{42}
+	return file_platform_v1_platform_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *GetSecurityConfigRequest) GetConfigKey() string {
@@ -2450,7 +2541,7 @@ type SessionSettings struct {
 
 func (x *SessionSettings) Reset() {
 	*x = SessionSettings{}
-	mi := &file_platform_v1_platform_proto_msgTypes[43]
+	mi := &file_platform_v1_platform_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2462,7 +2553,7 @@ func (x *SessionSettings) String() string {
 func (*SessionSettings) ProtoMessage() {}
 
 func (x *SessionSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_platform_v1_platform_proto_msgTypes[43]
+	mi := &file_platform_v1_platform_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2475,7 +2566,7 @@ func (x *SessionSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionSettings.ProtoReflect.Descriptor instead.
 func (*SessionSettings) Descriptor() ([]byte, []int) {
-	return file_platform_v1_platform_proto_rawDescGZIP(), []int{43}
+	return file_platform_v1_platform_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *SessionSettings) GetMaxConcurrentSessionsDriver() int32 {
@@ -2510,7 +2601,7 @@ type AdminSecuritySettings struct {
 
 func (x *AdminSecuritySettings) Reset() {
 	*x = AdminSecuritySettings{}
-	mi := &file_platform_v1_platform_proto_msgTypes[44]
+	mi := &file_platform_v1_platform_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2522,7 +2613,7 @@ func (x *AdminSecuritySettings) String() string {
 func (*AdminSecuritySettings) ProtoMessage() {}
 
 func (x *AdminSecuritySettings) ProtoReflect() protoreflect.Message {
-	mi := &file_platform_v1_platform_proto_msgTypes[44]
+	mi := &file_platform_v1_platform_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2535,7 +2626,7 @@ func (x *AdminSecuritySettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminSecuritySettings.ProtoReflect.Descriptor instead.
 func (*AdminSecuritySettings) Descriptor() ([]byte, []int) {
-	return file_platform_v1_platform_proto_rawDescGZIP(), []int{44}
+	return file_platform_v1_platform_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *AdminSecuritySettings) GetMaxFailedLoginAttempts() int32 {
@@ -2568,7 +2659,7 @@ type SecurityConfigResponse struct {
 
 func (x *SecurityConfigResponse) Reset() {
 	*x = SecurityConfigResponse{}
-	mi := &file_platform_v1_platform_proto_msgTypes[45]
+	mi := &file_platform_v1_platform_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2580,7 +2671,7 @@ func (x *SecurityConfigResponse) String() string {
 func (*SecurityConfigResponse) ProtoMessage() {}
 
 func (x *SecurityConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_platform_v1_platform_proto_msgTypes[45]
+	mi := &file_platform_v1_platform_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2593,7 +2684,7 @@ func (x *SecurityConfigResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SecurityConfigResponse.ProtoReflect.Descriptor instead.
 func (*SecurityConfigResponse) Descriptor() ([]byte, []int) {
-	return file_platform_v1_platform_proto_rawDescGZIP(), []int{45}
+	return file_platform_v1_platform_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *SecurityConfigResponse) GetConfig() *structpb.Struct {
@@ -2616,7 +2707,7 @@ type GetRoleMenuActionsRequest struct {
 
 func (x *GetRoleMenuActionsRequest) Reset() {
 	*x = GetRoleMenuActionsRequest{}
-	mi := &file_platform_v1_platform_proto_msgTypes[46]
+	mi := &file_platform_v1_platform_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2628,7 +2719,7 @@ func (x *GetRoleMenuActionsRequest) String() string {
 func (*GetRoleMenuActionsRequest) ProtoMessage() {}
 
 func (x *GetRoleMenuActionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_platform_v1_platform_proto_msgTypes[46]
+	mi := &file_platform_v1_platform_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2641,7 +2732,7 @@ func (x *GetRoleMenuActionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRoleMenuActionsRequest.ProtoReflect.Descriptor instead.
 func (*GetRoleMenuActionsRequest) Descriptor() ([]byte, []int) {
-	return file_platform_v1_platform_proto_rawDescGZIP(), []int{46}
+	return file_platform_v1_platform_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *GetRoleMenuActionsRequest) GetRoleKey() string {
@@ -2672,7 +2763,7 @@ type GetRoleMenuActionsResponse struct {
 
 func (x *GetRoleMenuActionsResponse) Reset() {
 	*x = GetRoleMenuActionsResponse{}
-	mi := &file_platform_v1_platform_proto_msgTypes[47]
+	mi := &file_platform_v1_platform_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2684,7 +2775,7 @@ func (x *GetRoleMenuActionsResponse) String() string {
 func (*GetRoleMenuActionsResponse) ProtoMessage() {}
 
 func (x *GetRoleMenuActionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_platform_v1_platform_proto_msgTypes[47]
+	mi := &file_platform_v1_platform_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2697,7 +2788,7 @@ func (x *GetRoleMenuActionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRoleMenuActionsResponse.ProtoReflect.Descriptor instead.
 func (*GetRoleMenuActionsResponse) Descriptor() ([]byte, []int) {
-	return file_platform_v1_platform_proto_rawDescGZIP(), []int{47}
+	return file_platform_v1_platform_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *GetRoleMenuActionsResponse) GetActions() []string {
@@ -2885,7 +2976,11 @@ const file_platform_v1_platform_proto_rawDesc = "" +
 	"\breply_to\x18\t \x01(\tR\areplyTo\"\x1e\n" +
 	"\x1cGetEmailGatewayConfigRequest\"]\n" +
 	"\x1dGetEmailGatewayConfigResponse\x12<\n" +
-	"\x06config\x18\x01 \x01(\v2$.lift.platform.v1.EmailGatewayConfigR\x06config\"\x17\n" +
+	"\x06config\x18\x01 \x01(\v2$.lift.platform.v1.EmailGatewayConfigR\x06config\"\x1b\n" +
+	"\x19GetMessageSwitchesRequest\"[\n" +
+	"\x1aGetMessageSwitchesResponse\x12\x18\n" +
+	"\aversion\x18\x01 \x01(\x03R\aversion\x12#\n" +
+	"\rdisabled_keys\x18\x02 \x03(\tR\fdisabledKeys\"\x17\n" +
 	"\x15GetOtpSettingsRequest\"\x9d\x02\n" +
 	"\vOtpSettings\x12\x1d\n" +
 	"\n" +
@@ -2937,7 +3032,9 @@ const file_platform_v1_platform_proto_rawDesc = "" +
 	"\x11UpdateVehicleType\x12*.lift.platform.v1.UpdateVehicleTypeRequest\x1a+.lift.platform.v1.UpdateVehicleTypeResponse\x12u\n" +
 	"\x14SetVehicleTypeStatus\x12-.lift.platform.v1.SetVehicleTypeStatusRequest\x1a..lift.platform.v1.SetVehicleTypeStatusResponse2\x8d\x01\n" +
 	"\x17SmsGatewayConfigService\x12r\n" +
-	"\x13GetSmsGatewayConfig\x12,.lift.platform.v1.GetSmsGatewayConfigRequest\x1a-.lift.platform.v1.GetSmsGatewayConfigResponse2\x95\x01\n" +
+	"\x13GetSmsGatewayConfig\x12,.lift.platform.v1.GetSmsGatewayConfigRequest\x1a-.lift.platform.v1.GetSmsGatewayConfigResponse2\x87\x01\n" +
+	"\x14MessageSwitchService\x12o\n" +
+	"\x12GetMessageSwitches\x12+.lift.platform.v1.GetMessageSwitchesRequest\x1a,.lift.platform.v1.GetMessageSwitchesResponse2\x95\x01\n" +
 	"\x19EmailGatewayConfigService\x12x\n" +
 	"\x15GetEmailGatewayConfig\x12..lift.platform.v1.GetEmailGatewayConfigRequest\x1a/.lift.platform.v1.GetEmailGatewayConfigResponse2w\n" +
 	"\x10OtpConfigService\x12c\n" +
@@ -2959,7 +3056,7 @@ func file_platform_v1_platform_proto_rawDescGZIP() []byte {
 	return file_platform_v1_platform_proto_rawDescData
 }
 
-var file_platform_v1_platform_proto_msgTypes = make([]protoimpl.MessageInfo, 48)
+var file_platform_v1_platform_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
 var file_platform_v1_platform_proto_goTypes = []any{
 	(*GetConfigurationByCategoryRequest)(nil),      // 0: lift.platform.v1.GetConfigurationByCategoryRequest
 	(*Configuration)(nil),                          // 1: lift.platform.v1.Configuration
@@ -3000,20 +3097,22 @@ var file_platform_v1_platform_proto_goTypes = []any{
 	(*EmailGatewayConfig)(nil),                     // 36: lift.platform.v1.EmailGatewayConfig
 	(*GetEmailGatewayConfigRequest)(nil),           // 37: lift.platform.v1.GetEmailGatewayConfigRequest
 	(*GetEmailGatewayConfigResponse)(nil),          // 38: lift.platform.v1.GetEmailGatewayConfigResponse
-	(*GetOtpSettingsRequest)(nil),                  // 39: lift.platform.v1.GetOtpSettingsRequest
-	(*OtpSettings)(nil),                            // 40: lift.platform.v1.OtpSettings
-	(*GetOtpSettingsResponse)(nil),                 // 41: lift.platform.v1.GetOtpSettingsResponse
-	(*GetSecurityConfigRequest)(nil),               // 42: lift.platform.v1.GetSecurityConfigRequest
-	(*SessionSettings)(nil),                        // 43: lift.platform.v1.SessionSettings
-	(*AdminSecuritySettings)(nil),                  // 44: lift.platform.v1.AdminSecuritySettings
-	(*SecurityConfigResponse)(nil),                 // 45: lift.platform.v1.SecurityConfigResponse
-	(*GetRoleMenuActionsRequest)(nil),              // 46: lift.platform.v1.GetRoleMenuActionsRequest
-	(*GetRoleMenuActionsResponse)(nil),             // 47: lift.platform.v1.GetRoleMenuActionsResponse
-	(*structpb.Struct)(nil),                        // 48: google.protobuf.Struct
-	(*emptypb.Empty)(nil),                          // 49: google.protobuf.Empty
+	(*GetMessageSwitchesRequest)(nil),              // 39: lift.platform.v1.GetMessageSwitchesRequest
+	(*GetMessageSwitchesResponse)(nil),             // 40: lift.platform.v1.GetMessageSwitchesResponse
+	(*GetOtpSettingsRequest)(nil),                  // 41: lift.platform.v1.GetOtpSettingsRequest
+	(*OtpSettings)(nil),                            // 42: lift.platform.v1.OtpSettings
+	(*GetOtpSettingsResponse)(nil),                 // 43: lift.platform.v1.GetOtpSettingsResponse
+	(*GetSecurityConfigRequest)(nil),               // 44: lift.platform.v1.GetSecurityConfigRequest
+	(*SessionSettings)(nil),                        // 45: lift.platform.v1.SessionSettings
+	(*AdminSecuritySettings)(nil),                  // 46: lift.platform.v1.AdminSecuritySettings
+	(*SecurityConfigResponse)(nil),                 // 47: lift.platform.v1.SecurityConfigResponse
+	(*GetRoleMenuActionsRequest)(nil),              // 48: lift.platform.v1.GetRoleMenuActionsRequest
+	(*GetRoleMenuActionsResponse)(nil),             // 49: lift.platform.v1.GetRoleMenuActionsResponse
+	(*structpb.Struct)(nil),                        // 50: google.protobuf.Struct
+	(*emptypb.Empty)(nil),                          // 51: google.protobuf.Empty
 }
 var file_platform_v1_platform_proto_depIdxs = []int32{
-	48, // 0: lift.platform.v1.Configuration.parameters:type_name -> google.protobuf.Struct
+	50, // 0: lift.platform.v1.Configuration.parameters:type_name -> google.protobuf.Struct
 	1,  // 1: lift.platform.v1.GetConfigurationByCategoryResponse.configuration:type_name -> lift.platform.v1.Configuration
 	4,  // 2: lift.platform.v1.ServiceSubCategory.sub_service_parameters:type_name -> lift.platform.v1.ServiceSubParameters
 	6,  // 3: lift.platform.v1.ListVehicleTypesResponse.vehicle_types:type_name -> lift.platform.v1.VehicleType
@@ -3027,19 +3126,19 @@ var file_platform_v1_platform_proto_depIdxs = []int32{
 	5,  // 11: lift.platform.v1.GetAllServiceSubCategoriesResponse.content:type_name -> lift.platform.v1.ServiceSubCategory
 	19, // 12: lift.platform.v1.GetAllServiceSubCategoriesResponse.pagination:type_name -> lift.platform.v1.Pagination
 	24, // 13: lift.platform.v1.GetTaxAmountsResponse.tax_amounts:type_name -> lift.platform.v1.TaxAmounts
-	48, // 14: lift.platform.v1.CustomerAppConfig.properties:type_name -> google.protobuf.Struct
+	50, // 14: lift.platform.v1.CustomerAppConfig.properties:type_name -> google.protobuf.Struct
 	26, // 15: lift.platform.v1.GetCustomerAppConfigByCategoryResponse.config:type_name -> lift.platform.v1.CustomerAppConfig
-	48, // 16: lift.platform.v1.CorporateBookingConfig.properties:type_name -> google.protobuf.Struct
+	50, // 16: lift.platform.v1.CorporateBookingConfig.properties:type_name -> google.protobuf.Struct
 	30, // 17: lift.platform.v1.GetCorporateBookingConfigResponse.config:type_name -> lift.platform.v1.CorporateBookingConfig
 	33, // 18: lift.platform.v1.GetSmsGatewayConfigResponse.config:type_name -> lift.platform.v1.SmsGatewayConfig
 	36, // 19: lift.platform.v1.GetEmailGatewayConfigResponse.config:type_name -> lift.platform.v1.EmailGatewayConfig
-	40, // 20: lift.platform.v1.GetOtpSettingsResponse.settings:type_name -> lift.platform.v1.OtpSettings
-	48, // 21: lift.platform.v1.SecurityConfigResponse.config:type_name -> google.protobuf.Struct
+	42, // 20: lift.platform.v1.GetOtpSettingsResponse.settings:type_name -> lift.platform.v1.OtpSettings
+	50, // 21: lift.platform.v1.SecurityConfigResponse.config:type_name -> google.protobuf.Struct
 	0,  // 22: lift.platform.v1.ConfigurationService.GetConfigurationByCategory:input_type -> lift.platform.v1.GetConfigurationByCategoryRequest
 	27, // 23: lift.platform.v1.CustomerAppConfigService.GetCustomerAppConfigByCategory:input_type -> lift.platform.v1.GetCustomerAppConfigByCategoryRequest
 	29, // 24: lift.platform.v1.CustomerAppConfigService.GetCorporateBookingConfig:input_type -> lift.platform.v1.GetCorporateBookingConfigRequest
-	49, // 25: lift.platform.v1.CustomerAppConfigService.GetCorporateContactConfig:input_type -> google.protobuf.Empty
-	49, // 26: lift.platform.v1.TaxConfigService.GetTaxAmounts:input_type -> google.protobuf.Empty
+	51, // 25: lift.platform.v1.CustomerAppConfigService.GetCorporateContactConfig:input_type -> google.protobuf.Empty
+	51, // 26: lift.platform.v1.TaxConfigService.GetTaxAmounts:input_type -> google.protobuf.Empty
 	20, // 27: lift.platform.v1.ServiceCategoryService.GetAllServiceCategories:input_type -> lift.platform.v1.GetAllServiceCategoriesRequest
 	3,  // 28: lift.platform.v1.ServiceSubCategoryService.GetServiceSubCategory:input_type -> lift.platform.v1.GetServiceSubCategoryRequest
 	22, // 29: lift.platform.v1.ServiceSubCategoryService.GetAllServiceSubCategories:input_type -> lift.platform.v1.GetAllServiceSubCategoriesRequest
@@ -3049,30 +3148,32 @@ var file_platform_v1_platform_proto_depIdxs = []int32{
 	13, // 33: lift.platform.v1.VehicleTypeService.UpdateVehicleType:input_type -> lift.platform.v1.UpdateVehicleTypeRequest
 	15, // 34: lift.platform.v1.VehicleTypeService.SetVehicleTypeStatus:input_type -> lift.platform.v1.SetVehicleTypeStatusRequest
 	34, // 35: lift.platform.v1.SmsGatewayConfigService.GetSmsGatewayConfig:input_type -> lift.platform.v1.GetSmsGatewayConfigRequest
-	37, // 36: lift.platform.v1.EmailGatewayConfigService.GetEmailGatewayConfig:input_type -> lift.platform.v1.GetEmailGatewayConfigRequest
-	39, // 37: lift.platform.v1.OtpConfigService.GetOtpSettings:input_type -> lift.platform.v1.GetOtpSettingsRequest
-	42, // 38: lift.platform.v1.SecurityConfigService.GetSecurityConfig:input_type -> lift.platform.v1.GetSecurityConfigRequest
-	46, // 39: lift.platform.v1.AdminRbacService.GetRoleMenuActions:input_type -> lift.platform.v1.GetRoleMenuActionsRequest
-	2,  // 40: lift.platform.v1.ConfigurationService.GetConfigurationByCategory:output_type -> lift.platform.v1.GetConfigurationByCategoryResponse
-	28, // 41: lift.platform.v1.CustomerAppConfigService.GetCustomerAppConfigByCategory:output_type -> lift.platform.v1.GetCustomerAppConfigByCategoryResponse
-	31, // 42: lift.platform.v1.CustomerAppConfigService.GetCorporateBookingConfig:output_type -> lift.platform.v1.GetCorporateBookingConfigResponse
-	32, // 43: lift.platform.v1.CustomerAppConfigService.GetCorporateContactConfig:output_type -> lift.platform.v1.GetCorporateContactConfigResponse
-	25, // 44: lift.platform.v1.TaxConfigService.GetTaxAmounts:output_type -> lift.platform.v1.GetTaxAmountsResponse
-	21, // 45: lift.platform.v1.ServiceCategoryService.GetAllServiceCategories:output_type -> lift.platform.v1.GetAllServiceCategoriesResponse
-	17, // 46: lift.platform.v1.ServiceSubCategoryService.GetServiceSubCategory:output_type -> lift.platform.v1.GetServiceSubCategoryResponse
-	23, // 47: lift.platform.v1.ServiceSubCategoryService.GetAllServiceSubCategories:output_type -> lift.platform.v1.GetAllServiceSubCategoriesResponse
-	8,  // 48: lift.platform.v1.VehicleTypeService.ListVehicleTypes:output_type -> lift.platform.v1.ListVehicleTypesResponse
-	10, // 49: lift.platform.v1.VehicleTypeService.GetVehicleType:output_type -> lift.platform.v1.GetVehicleTypeResponse
-	12, // 50: lift.platform.v1.VehicleTypeService.CreateVehicleType:output_type -> lift.platform.v1.CreateVehicleTypeResponse
-	14, // 51: lift.platform.v1.VehicleTypeService.UpdateVehicleType:output_type -> lift.platform.v1.UpdateVehicleTypeResponse
-	16, // 52: lift.platform.v1.VehicleTypeService.SetVehicleTypeStatus:output_type -> lift.platform.v1.SetVehicleTypeStatusResponse
-	35, // 53: lift.platform.v1.SmsGatewayConfigService.GetSmsGatewayConfig:output_type -> lift.platform.v1.GetSmsGatewayConfigResponse
-	38, // 54: lift.platform.v1.EmailGatewayConfigService.GetEmailGatewayConfig:output_type -> lift.platform.v1.GetEmailGatewayConfigResponse
-	41, // 55: lift.platform.v1.OtpConfigService.GetOtpSettings:output_type -> lift.platform.v1.GetOtpSettingsResponse
-	45, // 56: lift.platform.v1.SecurityConfigService.GetSecurityConfig:output_type -> lift.platform.v1.SecurityConfigResponse
-	47, // 57: lift.platform.v1.AdminRbacService.GetRoleMenuActions:output_type -> lift.platform.v1.GetRoleMenuActionsResponse
-	40, // [40:58] is the sub-list for method output_type
-	22, // [22:40] is the sub-list for method input_type
+	39, // 36: lift.platform.v1.MessageSwitchService.GetMessageSwitches:input_type -> lift.platform.v1.GetMessageSwitchesRequest
+	37, // 37: lift.platform.v1.EmailGatewayConfigService.GetEmailGatewayConfig:input_type -> lift.platform.v1.GetEmailGatewayConfigRequest
+	41, // 38: lift.platform.v1.OtpConfigService.GetOtpSettings:input_type -> lift.platform.v1.GetOtpSettingsRequest
+	44, // 39: lift.platform.v1.SecurityConfigService.GetSecurityConfig:input_type -> lift.platform.v1.GetSecurityConfigRequest
+	48, // 40: lift.platform.v1.AdminRbacService.GetRoleMenuActions:input_type -> lift.platform.v1.GetRoleMenuActionsRequest
+	2,  // 41: lift.platform.v1.ConfigurationService.GetConfigurationByCategory:output_type -> lift.platform.v1.GetConfigurationByCategoryResponse
+	28, // 42: lift.platform.v1.CustomerAppConfigService.GetCustomerAppConfigByCategory:output_type -> lift.platform.v1.GetCustomerAppConfigByCategoryResponse
+	31, // 43: lift.platform.v1.CustomerAppConfigService.GetCorporateBookingConfig:output_type -> lift.platform.v1.GetCorporateBookingConfigResponse
+	32, // 44: lift.platform.v1.CustomerAppConfigService.GetCorporateContactConfig:output_type -> lift.platform.v1.GetCorporateContactConfigResponse
+	25, // 45: lift.platform.v1.TaxConfigService.GetTaxAmounts:output_type -> lift.platform.v1.GetTaxAmountsResponse
+	21, // 46: lift.platform.v1.ServiceCategoryService.GetAllServiceCategories:output_type -> lift.platform.v1.GetAllServiceCategoriesResponse
+	17, // 47: lift.platform.v1.ServiceSubCategoryService.GetServiceSubCategory:output_type -> lift.platform.v1.GetServiceSubCategoryResponse
+	23, // 48: lift.platform.v1.ServiceSubCategoryService.GetAllServiceSubCategories:output_type -> lift.platform.v1.GetAllServiceSubCategoriesResponse
+	8,  // 49: lift.platform.v1.VehicleTypeService.ListVehicleTypes:output_type -> lift.platform.v1.ListVehicleTypesResponse
+	10, // 50: lift.platform.v1.VehicleTypeService.GetVehicleType:output_type -> lift.platform.v1.GetVehicleTypeResponse
+	12, // 51: lift.platform.v1.VehicleTypeService.CreateVehicleType:output_type -> lift.platform.v1.CreateVehicleTypeResponse
+	14, // 52: lift.platform.v1.VehicleTypeService.UpdateVehicleType:output_type -> lift.platform.v1.UpdateVehicleTypeResponse
+	16, // 53: lift.platform.v1.VehicleTypeService.SetVehicleTypeStatus:output_type -> lift.platform.v1.SetVehicleTypeStatusResponse
+	35, // 54: lift.platform.v1.SmsGatewayConfigService.GetSmsGatewayConfig:output_type -> lift.platform.v1.GetSmsGatewayConfigResponse
+	40, // 55: lift.platform.v1.MessageSwitchService.GetMessageSwitches:output_type -> lift.platform.v1.GetMessageSwitchesResponse
+	38, // 56: lift.platform.v1.EmailGatewayConfigService.GetEmailGatewayConfig:output_type -> lift.platform.v1.GetEmailGatewayConfigResponse
+	43, // 57: lift.platform.v1.OtpConfigService.GetOtpSettings:output_type -> lift.platform.v1.GetOtpSettingsResponse
+	47, // 58: lift.platform.v1.SecurityConfigService.GetSecurityConfig:output_type -> lift.platform.v1.SecurityConfigResponse
+	49, // 59: lift.platform.v1.AdminRbacService.GetRoleMenuActions:output_type -> lift.platform.v1.GetRoleMenuActionsResponse
+	41, // [41:60] is the sub-list for method output_type
+	22, // [22:41] is the sub-list for method input_type
 	22, // [22:22] is the sub-list for extension type_name
 	22, // [22:22] is the sub-list for extension extendee
 	0,  // [0:22] is the sub-list for field type_name
@@ -3091,9 +3192,9 @@ func file_platform_v1_platform_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_platform_v1_platform_proto_rawDesc), len(file_platform_v1_platform_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   48,
+			NumMessages:   50,
 			NumExtensions: 0,
-			NumServices:   11,
+			NumServices:   12,
 		},
 		GoTypes:           file_platform_v1_platform_proto_goTypes,
 		DependencyIndexes: file_platform_v1_platform_proto_depIdxs,

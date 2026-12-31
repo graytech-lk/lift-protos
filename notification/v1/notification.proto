@@ -18,9 +18,19 @@ message SendOTPRequest {
   string correlation_id = 6;
   int32 ttl_seconds = 7;
   map<string, string> data = 8; // {"code":"123456", ...}
+  // Message Controls: which catalog message this is (e.g.
+  // "customer.corporate_profile.profile_code.sms"). Empty for older callers:
+  // the notification service then works it out from the template.
+  string message_key = 9;
 }
 
-message SendOTPResponse {}
+message SendOTPResponse {
+  // True when the message was not sent because an admin switched it off in
+  // Message Controls. Not an error.
+  bool skipped = 1;
+  // Why it was skipped: "switched_off".
+  string skip_reason = 2;
+}
 
 // SendSmsRequest is used for templated SMS (e.g. friend ride tracking).
 // Common SMS method called by lift-operations-service and others.
@@ -28,9 +38,16 @@ message SendSmsRequest {
   string phone_number = 1;
   string template = 2;
   map<string, string> template_data = 3;
+  // Message Controls: which catalog message this is. Empty for older callers.
+  string message_key = 4;
 }
 
-message SendSmsResponse {}
+message SendSmsResponse {
+  // True when the SMS was not sent because an admin switched it off.
+  bool skipped = 1;
+  // Why it was skipped: "switched_off".
+  string skip_reason = 2;
+}
 
 // SendTestEmailRequest carries candidate (possibly unsaved) SMTP settings used
 // to send a one-off test email from the admin panel. The notification-service
@@ -76,6 +93,10 @@ message SendAnnouncementPushRequest {
   // A UUID, the same when a batch is tried again: OneSignal then sends it
   // only once.
   string idempotency_key = 6;
+  // Message Controls: the catalog message, for pushes that are not admin
+  // announcements (scheduled hire pushes). Empty means the announcement
+  // switch of the audience, or the one matching data["action"].
+  string message_key = 7;
 }
 
 message SendAnnouncementPushResponse {
@@ -83,6 +104,8 @@ message SendAnnouncementPushResponse {
   string provider_id = 1;
   // People in the batch with no device that can get a push.
   repeated string unreachable_user_ids = 2;
+  // True when nothing was sent because an admin switched the message off.
+  bool skipped = 3;
 }
 
 // SendAnnouncementSmsRequest sends one plain text to one number. The caller
@@ -90,6 +113,9 @@ message SendAnnouncementPushResponse {
 message SendAnnouncementSmsRequest {
   string phone_number = 1;
   string text = 2;
+  // "driver" or "customer": picks the announcement SMS switch. Empty for
+  // older callers, which are always sent.
+  string audience = 3;
 }
 
 message SendAnnouncementSmsResponse {
@@ -102,10 +128,43 @@ message SendAnnouncementSmsResponse {
     // It may have been taken (e.g. the gateway timed out): sending again
     // could deliver it twice.
     RESULT_UNKNOWN = 3;
+    // Not sent: an admin switched announcement SMS off in Message Controls.
+    RESULT_SKIPPED = 4;
   }
   Result result = 1;
   // Why it was not accepted.
   string error = 2;
+}
+
+// CatalogMessage is one switchable message on one channel (Message Controls).
+message CatalogMessage {
+  // "<audience>.<group>.<name>.<channel>", e.g.
+  // "customer.agent_hire.driver_assigned.sms". Never changes once released.
+  string key = 1;
+  // "driver", "customer" or "other".
+  string audience = 2;
+  string group = 3;
+  string group_label = 4;
+  // Short line shown beside the group name. Optional.
+  string group_note = 5;
+  // The message within its group; SMS and push of one message share it.
+  string name = 6;
+  string label = 7;
+  string sent_when = 8;
+  // "sms" or "push".
+  string channel = 9;
+  // Always sent; has no switch.
+  bool locked = 10;
+  // Shown to the admin before this message is switched off. Optional.
+  string warning = 11;
+  // Display order within the audience.
+  int32 order = 12;
+}
+
+message GetMessageCatalogRequest {}
+
+message GetMessageCatalogResponse {
+  repeated CatalogMessage messages = 1;
 }
 
 service NotificationService {
@@ -115,6 +174,8 @@ service NotificationService {
   // Announcements (LIFT-2546).
   rpc SendAnnouncementPush(SendAnnouncementPushRequest) returns (SendAnnouncementPushResponse);
   rpc SendAnnouncementSms(SendAnnouncementSmsRequest) returns (SendAnnouncementSmsResponse);
+  // Message Controls: every switchable SMS and push.
+  rpc GetMessageCatalog(GetMessageCatalogRequest) returns (GetMessageCatalogResponse);
 }
 
 

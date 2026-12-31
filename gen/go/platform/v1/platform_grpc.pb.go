@@ -1008,6 +1008,108 @@ var SmsGatewayConfigService_ServiceDesc = grpc.ServiceDesc{
 }
 
 const (
+	MessageSwitchService_GetMessageSwitches_FullMethodName = "/lift.platform.v1.MessageSwitchService/GetMessageSwitches"
+)
+
+// MessageSwitchServiceClient is the client API for MessageSwitchService service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type MessageSwitchServiceClient interface {
+	GetMessageSwitches(ctx context.Context, in *GetMessageSwitchesRequest, opts ...grpc.CallOption) (*GetMessageSwitchesResponse, error)
+}
+
+type messageSwitchServiceClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewMessageSwitchServiceClient(cc grpc.ClientConnInterface) MessageSwitchServiceClient {
+	return &messageSwitchServiceClient{cc}
+}
+
+func (c *messageSwitchServiceClient) GetMessageSwitches(ctx context.Context, in *GetMessageSwitchesRequest, opts ...grpc.CallOption) (*GetMessageSwitchesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMessageSwitchesResponse)
+	err := c.cc.Invoke(ctx, MessageSwitchService_GetMessageSwitches_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// MessageSwitchServiceServer is the server API for MessageSwitchService service.
+// All implementations must embed UnimplementedMessageSwitchServiceServer
+// for forward compatibility.
+type MessageSwitchServiceServer interface {
+	GetMessageSwitches(context.Context, *GetMessageSwitchesRequest) (*GetMessageSwitchesResponse, error)
+	mustEmbedUnimplementedMessageSwitchServiceServer()
+}
+
+// UnimplementedMessageSwitchServiceServer must be embedded to have
+// forward compatible implementations.
+//
+// NOTE: this should be embedded by value instead of pointer to avoid a nil
+// pointer dereference when methods are called.
+type UnimplementedMessageSwitchServiceServer struct{}
+
+func (UnimplementedMessageSwitchServiceServer) GetMessageSwitches(context.Context, *GetMessageSwitchesRequest) (*GetMessageSwitchesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMessageSwitches not implemented")
+}
+func (UnimplementedMessageSwitchServiceServer) mustEmbedUnimplementedMessageSwitchServiceServer() {}
+func (UnimplementedMessageSwitchServiceServer) testEmbeddedByValue()                              {}
+
+// UnsafeMessageSwitchServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to MessageSwitchServiceServer will
+// result in compilation errors.
+type UnsafeMessageSwitchServiceServer interface {
+	mustEmbedUnimplementedMessageSwitchServiceServer()
+}
+
+func RegisterMessageSwitchServiceServer(s grpc.ServiceRegistrar, srv MessageSwitchServiceServer) {
+	// If the following call panics, it indicates UnimplementedMessageSwitchServiceServer was
+	// embedded by pointer and is nil.  This will cause panics if an
+	// unimplemented method is ever invoked, so we test this at initialization
+	// time to prevent it from happening at runtime later due to I/O.
+	if t, ok := srv.(interface{ testEmbeddedByValue() }); ok {
+		t.testEmbeddedByValue()
+	}
+	s.RegisterService(&MessageSwitchService_ServiceDesc, srv)
+}
+
+func _MessageSwitchService_GetMessageSwitches_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMessageSwitchesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageSwitchServiceServer).GetMessageSwitches(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MessageSwitchService_GetMessageSwitches_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageSwitchServiceServer).GetMessageSwitches(ctx, req.(*GetMessageSwitchesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// MessageSwitchService_ServiceDesc is the grpc.ServiceDesc for MessageSwitchService service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var MessageSwitchService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "lift.platform.v1.MessageSwitchService",
+	HandlerType: (*MessageSwitchServiceServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetMessageSwitches",
+			Handler:    _MessageSwitchService_GetMessageSwitches_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "platform/v1/platform.proto",
+}
+
+const (
 	EmailGatewayConfigService_GetEmailGatewayConfig_FullMethodName = "/lift.platform.v1.EmailGatewayConfigService/GetEmailGatewayConfig"
 )
 
