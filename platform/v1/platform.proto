@@ -277,6 +277,20 @@ message GetEmailGatewayConfigResponse {
   EmailGatewayConfig config = 1;
 }
 
+// Message Controls: which SMS and push notifications an admin switched off.
+message GetMessageSwitchesRequest {}
+
+message GetMessageSwitchesResponse {
+  // Goes up by one on every save.
+  int64 version = 1;
+  // Catalog keys that are off. A key not listed is on.
+  repeated string disabled_keys = 2;
+}
+
+service MessageSwitchService {
+  rpc GetMessageSwitches(GetMessageSwitchesRequest) returns (GetMessageSwitchesResponse);
+}
+
 service EmailGatewayConfigService {
   rpc GetEmailGatewayConfig(GetEmailGatewayConfigRequest) returns (GetEmailGatewayConfigResponse);
 }

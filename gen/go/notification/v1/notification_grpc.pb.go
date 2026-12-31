@@ -24,6 +24,7 @@ const (
 	NotificationService_SendTestEmail_FullMethodName        = "/lift.notification.v1.NotificationService/SendTestEmail"
 	NotificationService_SendAnnouncementPush_FullMethodName = "/lift.notification.v1.NotificationService/SendAnnouncementPush"
 	NotificationService_SendAnnouncementSms_FullMethodName  = "/lift.notification.v1.NotificationService/SendAnnouncementSms"
+	NotificationService_GetMessageCatalog_FullMethodName    = "/lift.notification.v1.NotificationService/GetMessageCatalog"
 )
 
 // NotificationServiceClient is the client API for NotificationService service.
@@ -36,6 +37,8 @@ type NotificationServiceClient interface {
 	// Announcements (LIFT-2546).
 	SendAnnouncementPush(ctx context.Context, in *SendAnnouncementPushRequest, opts ...grpc.CallOption) (*SendAnnouncementPushResponse, error)
 	SendAnnouncementSms(ctx context.Context, in *SendAnnouncementSmsRequest, opts ...grpc.CallOption) (*SendAnnouncementSmsResponse, error)
+	// Message Controls: every switchable SMS and push.
+	GetMessageCatalog(ctx context.Context, in *GetMessageCatalogRequest, opts ...grpc.CallOption) (*GetMessageCatalogResponse, error)
 }
 
 type notificationServiceClient struct {
@@ -96,6 +99,16 @@ func (c *notificationServiceClient) SendAnnouncementSms(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *notificationServiceClient) GetMessageCatalog(ctx context.Context, in *GetMessageCatalogRequest, opts ...grpc.CallOption) (*GetMessageCatalogResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMessageCatalogResponse)
+	err := c.cc.Invoke(ctx, NotificationService_GetMessageCatalog_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // NotificationServiceServer is the server API for NotificationService service.
 // All implementations must embed UnimplementedNotificationServiceServer
 // for forward compatibility.
@@ -106,6 +119,8 @@ type NotificationServiceServer interface {
 	// Announcements (LIFT-2546).
 	SendAnnouncementPush(context.Context, *SendAnnouncementPushRequest) (*SendAnnouncementPushResponse, error)
 	SendAnnouncementSms(context.Context, *SendAnnouncementSmsRequest) (*SendAnnouncementSmsResponse, error)
+	// Message Controls: every switchable SMS and push.
+	GetMessageCatalog(context.Context, *GetMessageCatalogRequest) (*GetMessageCatalogResponse, error)
 	mustEmbedUnimplementedNotificationServiceServer()
 }
 
@@ -130,6 +145,9 @@ func (UnimplementedNotificationServiceServer) SendAnnouncementPush(context.Conte
 }
 func (UnimplementedNotificationServiceServer) SendAnnouncementSms(context.Context, *SendAnnouncementSmsRequest) (*SendAnnouncementSmsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendAnnouncementSms not implemented")
+}
+func (UnimplementedNotificationServiceServer) GetMessageCatalog(context.Context, *GetMessageCatalogRequest) (*GetMessageCatalogResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMessageCatalog not implemented")
 }
 func (UnimplementedNotificationServiceServer) mustEmbedUnimplementedNotificationServiceServer() {}
 func (UnimplementedNotificationServiceServer) testEmbeddedByValue()                             {}
@@ -242,6 +260,24 @@ func _NotificationService_SendAnnouncementSms_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _NotificationService_GetMessageCatalog_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMessageCatalogRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NotificationServiceServer).GetMessageCatalog(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: NotificationService_GetMessageCatalog_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NotificationServiceServer).GetMessageCatalog(ctx, req.(*GetMessageCatalogRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // NotificationService_ServiceDesc is the grpc.ServiceDesc for NotificationService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -268,6 +304,10 @@ var NotificationService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendAnnouncementSms",
 			Handler:    _NotificationService_SendAnnouncementSms_Handler,
+		},
+		{
+			MethodName: "GetMessageCatalog",
+			Handler:    _NotificationService_GetMessageCatalog_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
